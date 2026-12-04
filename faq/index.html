@@ -193,6 +193,24 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<style id="v2p">
+.x-pstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.25rem 0 .5rem}
+.x-pstrip figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.5rem;min-width:0}
+.x-pstrip img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#eef2f1;border-radius:10px}
+.x-pstrip figcaption{font-size:.85rem;font-weight:600;color:var(--muted);padding:.5rem .2rem .1rem}
+.x-steps{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));counter-reset:s;padding:0;margin:0;list-style:none}
+.x-steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.1rem 1.2rem;counter-increment:s;line-height:1.6;color:var(--ink)}
+.x-steps li::before{content:counter(s,decimal-leading-zero);font:600 .85rem var(--mono,monospace);color:var(--accent);display:block;margin-bottom:.45rem}
+.card .x-cth{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#eef2f1;border-radius:10px;margin-bottom:.6rem}
+main .wrap.stack>section.stack{padding-top:1rem}
+@media (max-width:760px){
+ .x-pstrip{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}
+ .x-pstrip figure{scroll-snap-align:start}
+ .x-steps li{padding:.9rem 1rem 1rem}
+ .x-steps li::before{display:inline;margin:0 .6rem 0 0}
+ .card .x-cth{display:none}
+}
+</style>
 </head>
 <body>
 <div class="strip"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
@@ -207,6 +225,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://chn-boiler.pages.dev/"},{"@type":"ListItem","position":2,"name":"\ubcf4\uc77c\ub7ec \uad50\uccb4 \uc790\uc8fc \ubb3b\ub294 \uc9c8\ubb38","item":"https://chn-boiler.pages.dev/faq/"}]}</script>
 <div class="wrap stack" style="gap:1.5rem">
   <div class="stack" style="gap:.75rem"><p class="label">FAQ</p><h1>자주 묻는 질문</h1></div>
+<!--v2p--><div class="x-pstrip" aria-label="현장 사진"><figure><img src="../products/rinnai-rc620/rinnai-rc620-640.webp" alt="콘덴싱 보일러 사진" loading="lazy" width="640" height="400"><figcaption>콘덴싱 보일러</figcaption></figure><figure><img src="../products/individual-manifold/individual-manifold-1-640.webp" alt="세대 분배기 사진" loading="lazy" width="640" height="400"><figcaption>세대 분배기</figcaption></figure><figure><img src="../products/seyoung-thermostat/seyoung-thermostat-640.webp" alt="각방 온도조절기 사진" loading="lazy" width="640" height="400"><figcaption>각방 온도조절기</figcaption></figure></div><!--/v2p-->
   <div><details open><summary>보일러 교체는 하루면 끝나나요?</summary><p>일반 가정용 교체는 대부분 당일에 철거부터 시운전까지 마칩니다. 설치 위치나 배관 상태에 따라 달라질 수 있어 견적 때 미리 안내드립니다.</p></details><details><summary>어떤 브랜드가 우리 집에 맞나요?</summary><p>평형, 온수 사용량, 설치 공간, 예산에 따라 다릅니다. 3분 견적에 답해 주시면 맞는 모델 2~3개를 비교해 드립니다.</p></details><details><summary>스마트스토어에서 산 보일러도 설치해 주나요?</summary><p>네. 정품 등록 페이지에서 구매 정보를 남기시면 설치 일정과 보증을 함께 안내드립니다.</p></details><details><summary>친환경 콘덴싱 보일러 지원금을 받을 수 있나요?</summary><p>지자체별 지원 사업이 있는 경우가 많습니다. 거주 지역의 지원 대상 여부와 신청 방법을 견적 때 함께 안내드립니다.</p></details><details><summary>욕실 공사와 보일러 교체를 같이 할 수 있나요?</summary><p>같은 회사의 인테리어 팀이 욕실·방수·타일·배관을 함께 시공해 일정과 비용을 한 번에 정리해 드립니다.</p></details></div>
   <div class="row"><a class="btn" href="../replace/index.html">3분 견적</a><a class="btn ghost" href="tel:1577-9450">전화 1577-9450</a></div>
   
