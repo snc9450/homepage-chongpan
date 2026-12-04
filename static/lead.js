@@ -1,5 +1,19 @@
-/* 다단계 상담 폼 → /api/lead (Cloudflare Pages Function) → 구글 시트 고객 DB */
+/* 다단계 상담 폼 → Supabase leads (공통 설정 chn-heating.pages.dev/static/config.js 의 공개 키로 '추가만')
+   설정이 비어 있으면 예전처럼 /api/lead 로 보내고, 그것도 안 되면 전화 안내 */
 (function () {
+  if (!window.ONLOOP) { const sc = document.createElement("script"); sc.src = "https://chn-heating.pages.dev/static/config.js"; document.head.appendChild(sc); }
+  const DBSITE = location.hostname.indexOf("chn-boiler") > -1 ? "chongpan" : "bonsa";
+  async function save(body) {
+    const c = window.ONLOOP || {};
+    if (c.url && c.anon) {
+      const r = await fetch(c.url.replace(/\/$/, "") + "/rest/v1/leads", { method: "POST",
+        headers: { apikey: c.anon, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ site: DBSITE, payload: body }) });
+      if (r.ok) return;
+    }
+    const r2 = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r2.ok) throw new Error(r2.status);
+  }
   const qs = new URLSearchParams(location.search);
   const utm = {};
   ["utm_source", "utm_medium", "utm_campaign", "utm_term"].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
@@ -85,10 +99,8 @@
       if (d.website) return; // 스팸 봇
       send.disabled = true; msg.textContent = "접수 중…";
       try {
-        const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ form: form.dataset.form, site: form.dataset.site, page: location.pathname,
-                                 referrer: document.referrer, utm, data: d }) });
-        if (!r.ok) throw new Error(r.status);
+        await save({ form: form.dataset.form, site: form.dataset.site, page: location.pathname,
+                     referrer: document.referrer, utm, data: d, agree: true });
         done(d);
       } catch (err) {
         send.disabled = false;
