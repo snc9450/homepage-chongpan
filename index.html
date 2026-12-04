@@ -1,17 +1,18 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="v2">
-.x-hero{position:relative;margin:-2rem calc(50% - 50vw) 0;min-height:min(78vh,640px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#0b1413}
-.x-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:.62}
-.x-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.25) 40%,rgba(5,12,11,.88) 100%)}
-.x-hero .in{position:relative;z-index:1;width:min(var(--w),100% - 2.5rem);margin:0 auto;padding:7rem 0 3rem}
-.x-hero .k{display:inline-block;font:600 .85rem/1 var(--body);letter-spacing:.02em;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:.55rem .8rem;border-radius:999px}
-.x-hero h1{font:var(--display-w) clamp(2.1rem,5.4vw,3.9rem)/1.12 var(--display);letter-spacing:-.02em;margin:1rem 0 1rem;max-width:16em;color:#fff}
-.x-hero p.l{font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.7;max-width:34em;color:rgba(255,255,255,.88);margin:0 0 1.6rem}
+.x-hero{margin:-2rem calc(50% - 50vw) 0;background:linear-gradient(180deg,var(--accent-soft) 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+.x-hero .in{width:min(var(--w),100% - 2.5rem);margin:0 auto;padding:4.5rem 0 4rem;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.x-hero .ph{background:var(--surface);border-radius:20px;padding:.75rem;box-shadow:0 24px 60px rgba(15,40,38,.14);border:1px solid var(--line)}
+.x-hero .ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef2f1;border-radius:14px}
+.x-hero .ph figcaption{font-size:.85rem;color:var(--muted);padding:.6rem .25rem 0}
+.x-hero .k{display:inline-block;font:600 .85rem/1 var(--body);color:var(--accent-ink);background:var(--surface);border:1px solid var(--line);padding:.55rem .8rem;border-radius:999px}
+.x-hero h1{font:var(--display-w) clamp(2rem,4.4vw,3.4rem)/1.15 var(--display);letter-spacing:-.02em;margin:1.1rem 0 1rem;color:var(--ink)}
+.x-hero p.l{font-size:clamp(1rem,1.5vw,1.15rem);line-height:1.75;color:var(--muted);margin:0 0 1.6rem;max-width:32em}
 .x-cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 .x-btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.4rem;border-radius:10px;font:700 1.05rem/1 var(--body);text-decoration:none;background:var(--accent);color:#fff;border:1px solid transparent}
-.x-btn.w{background:#fff;color:var(--ink)}
-.x-btn.g{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
-.x-chips{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1.6rem;font-size:.95rem;color:rgba(255,255,255,.85)}
-.x-chips b{color:#fff}
+.x-btn.w{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.x-btn.g{background:transparent;color:var(--accent-ink);border-color:var(--line)}
+.x-chips{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1.6rem;font-size:.95rem;color:var(--muted)}
+.x-chips b{color:var(--ink)}
 .x-sec{padding:4.5rem 0 0}
 .x-sec>.h{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
 .x-sec h2{font:var(--display-w) clamp(1.6rem,3.2vw,2.4rem)/1.2 var(--display);letter-spacing:-.015em;margin:.3rem 0 0}
@@ -20,18 +21,15 @@
 .x-tiles{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
 .x-tile{position:relative;display:block;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
 .x-tile:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
-.x-tile img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top}
+.x-tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef2f1;padding:.5rem}
 .x-tiles.c3{grid-template-columns:repeat(3,1fr)}
 .x-tile .t{padding:1rem 1.1rem 1.15rem}
 .x-tile b{display:block;font-size:1.1rem;margin-bottom:.3rem}
 .x-tile small{color:var(--muted);font-size:.93rem;line-height:1.55;display:block}
-.x-gal{display:grid;gap:.75rem;grid-template-columns:repeat(6,1fr);grid-auto-rows:11rem}
-.x-gal figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#ddd}
-.x-gal figure:nth-child(1){grid-column:span 3;grid-row:span 2}
-.x-gal figure:nth-child(2),.x-gal figure:nth-child(3){grid-column:span 3}
-.x-gal figure:nth-child(n+4){grid-column:span 2}
-.x-gal img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.x-gal figcaption{position:absolute;left:.6rem;bottom:.6rem;background:rgba(0,0,0,.62);color:#fff;font-size:.85rem;padding:.35rem .6rem;border-radius:6px}
+.x-gal{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr)}
+.x-gal figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.6rem}
+.x-gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef2f1;border-radius:10px}
+.x-gal figcaption{font-size:.9rem;font-weight:600;padding:.6rem .2rem .15rem}
 .x-steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));counter-reset:s;padding:0;list-style:none}
 .x-steps li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.25rem;counter-increment:s}
 .x-steps li::before{content:counter(s,decimal-leading-zero);font:600 .9rem var(--mono);color:var(--accent);display:block;margin-bottom:.6rem}
@@ -43,7 +41,7 @@
 .x-band small{display:block;color:rgba(255,255,255,.6);font-size:.85rem;margin-bottom:.4rem}
 .x-band b{font-size:1.15rem;line-height:1.45}
 .x-split{display:grid;gap:2rem;grid-template-columns:1.1fr 1fr;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.x-split img{width:100%;height:100%;min-height:20rem;max-height:30rem;object-fit:cover;object-position:center top}
+.x-split img{width:100%;height:100%;max-height:26rem;object-fit:contain;background:#eef2f1;padding:1rem}
 .x-split .t{padding:2rem 2rem 2rem 0}
 .x-split ul{padding-left:1.1rem;line-height:1.9;color:var(--muted)}
 .x-brands{display:flex;flex-wrap:wrap;gap:.6rem}
@@ -52,9 +50,8 @@
 .x-faq summary{font-weight:700;font-size:1.05rem;cursor:pointer}
 .x-faq p{color:var(--muted);line-height:1.7}
 @media (max-width:760px){
- .x-hero{min-height:auto}.x-hero .in{padding:5rem 0 2.25rem}
- .x-gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:9.5rem}
- .x-gal figure:nth-child(n){grid-column:span 1;grid-row:span 1}.x-gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+ .x-hero .in{grid-template-columns:1fr;gap:1.75rem;padding:3.5rem 0 2.5rem}
+ .x-gal{grid-template-columns:repeat(2,1fr);gap:.6rem}
  .x-split{grid-template-columns:1fr}.x-split .t{padding:0 1.25rem 1.5rem}
  .x-btn{flex:1 1 auto;justify-content:center}
  .x-tiles,.x-tiles.c3{grid-template-columns:repeat(2,1fr);gap:.6rem}.x-tile .t{padding:.7rem .75rem .85rem}.x-tile b{font-size:.98rem}.x-tile small{font-size:.82rem}
@@ -296,14 +293,13 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
   <a class="btn" href="replace/index.html">3분 견적</a>
 </div></header>
 <main><section class="x-hero" aria-label="첫 화면">
-  <img src="products/rinnai-rc620/rinnai-rc620-1200.webp" alt="중앙난방 보일러총판이 설치한 콘덴싱 보일러" fetchpriority="high">
-  <div class="in">
+  <div class="in"><div>
     <span class="k">보일러·난방자재 인터넷 총판 · 서울·경기·인천 시공</span>
     <h1>보일러 교체,<br>브랜드 비교부터 설치까지 한 곳에서</h1>
     <p class="l">린나이·경동나비엔·귀뚜라미·대성쎌틱을 한 번에 비교하고, 견적부터 시공·A/S까지 한 팀이 맡습니다. 욕실·배관 공사도 함께 하면 한 번에 끝납니다.</p>
-    <div class="x-cta"><a class="x-btn w" href="replace/index.html">3분 견적 받기</a><a class="x-btn g" href="tel:1577-9450">전화 1577-9450</a><a class="x-btn g" href="errors/index.html">에러코드 찾기</a></div>
+    <div class="x-cta"><a class="x-btn" href="replace/index.html">3분 견적 받기</a><a class="x-btn g" href="tel:1577-9450">전화 1577-9450</a><a class="x-btn g" href="errors/index.html">에러코드 찾기</a></div>
     <div class="x-chips"><span><b>18년</b> 난방 현장 기술진</span><span><b>당일</b> 교체 상담</span><span>시공 이력·<b>A/S 보증</b> 관리</span></div>
-  </div></section>
+  </div><figure class="ph"><img src="products/rinnai-rc620/rinnai-rc620-1200.webp" alt="중앙난방 보일러총판이 설치한 콘덴싱 보일러" fetchpriority="high"><figcaption>실제 시공 현장 · 콘덴싱 보일러 교체</figcaption></figure></div></section>
 <div class="wrap">
   <section class="x-sec"><div class="h"><div><p class="lab">지금 상황</p><h2>어떤 일로 오셨나요?</h2></div></div><div class="x-tiles"><a class="x-tile" href="replace/index.html"><img src="products/rinnai-r331s/rinnai-r331s-640.webp" alt="온수가 안 나오거나 에러가 반복된다" loading="lazy" width="640" height="480"><div class="t"><b>온수가 안 나오거나 에러가 반복된다</b><small>교체 견적 →</small></div></a><a class="x-tile" href="services/repair/index.html"><img src="products/rinnai-rw/rinnai-rw-640.webp" alt="보일러 밑에 물이 샌다" loading="lazy" width="640" height="480"><div class="t"><b>보일러 밑에 물이 샌다</b><small>수리 상담 →</small></div></a><a class="x-tile" href="services/remodel/index.html"><img src="products/rinnai-electric-water-heater-down/rinnai-electric-water-heater-down-640.webp" alt="욕실 공사하면서 보일러도" loading="lazy" width="640" height="480"><div class="t"><b>욕실 공사하면서 보일러도</b><small>원스톱 시공 →</small></div></a><a class="x-tile" href="register/index.html"><img src="products/rinnai-iot-zone/rinnai-iot-zone-640.webp" alt="온라인으로 샀는데 설치가 필요하다" loading="lazy" width="640" height="480"><div class="t"><b>온라인으로 샀는데 설치가 필요하다</b><small>설치 예약 →</small></div></a></div></section>
   <section class="x-sec"><div class="h"><div><p class="lab">제품관</p><h2>지금 공급·시공 중인 제품</h2></div><a class="more" href="products/index.html">제품 전체 보기 →</a></div><div class="x-tiles"><a class="x-tile" href="products/rinnai-rc620/index.html"><img src="products/rinnai-rc620/rinnai-rc620-640.webp" alt="린나이 콘덴싱 보일러 RC620" loading="lazy" width="640" height="480"><div class="t"><b>린나이 콘덴싱 보일러 RC620</b><small>친환경 콘덴싱, 교체 수요 1순위</small></div></a><a class="x-tile" href="products/rinnai-r331s/index.html"><img src="products/rinnai-r331s/rinnai-r331s-640.webp" alt="린나이 일반형 보일러 R331S" loading="lazy" width="640" height="480"><div class="t"><b>린나이 일반형 보일러 R331S</b><small>설치 공간이 좁은 현장</small></div></a><a class="x-tile" href="products/rinnai-rw/index.html"><img src="products/rinnai-rw/rinnai-rw-640.webp" alt="린나이 가스온수기 RW" loading="lazy" width="640" height="480"><div class="t"><b>린나이 가스온수기 RW</b><small>상가·주방 온수</small></div></a><a class="x-tile" href="products/rinnai-electric-water-heater-up/index.html"><img src="products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-640.webp" alt="린나이 전기온수기" loading="lazy" width="640" height="480"><div class="t"><b>린나이 전기온수기</b><small>15~100L, 상향·하향식</small></div></a><a class="x-tile" href="products/navien-cascade/index.html"><img src="products/navien-cascade/navien-cascade-640.webp" alt="경동나비엔 캐스케이드" loading="lazy" width="640" height="480"><div class="t"><b>경동나비엔 캐스케이드</b><small>상업·대용량 연결 설치</small></div></a><a class="x-tile" href="products/rinnai-iot-zone/index.html"><img src="products/rinnai-iot-zone/rinnai-iot-zone-640.webp" alt="린나이 IoT 유선 각방" loading="lazy" width="640" height="480"><div class="t"><b>린나이 IoT 유선 각방</b><small>방마다 온도, 휴대폰으로</small></div></a><a class="x-tile" href="products/honeywell-zone-lighting/index.html"><img src="products/honeywell-zone-lighting/honeywell-zone-lighting-640.webp" alt="하니웰 조명제어 각방" loading="lazy" width="640" height="480"><div class="t"><b>하니웰 조명제어 각방</b><small>조명·난방 함께 제어</small></div></a><a class="x-tile" href="products/valcon-thermostat/index.html"><img src="products/valcon-thermostat/valcon-thermostat-640.webp" alt="밸콘 각방 온도조절기" loading="lazy" width="640" height="480"><div class="t"><b>밸콘 각방 온도조절기</b><small>방별 온도 조절</small></div></a></div></section>
@@ -318,7 +314,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
   <div class="c"><small>보증</small><b>제품 제조사 3년 · 각방 1년<br>시공 서비스 6개월</b></div>
 </div></section>
 <div class="wrap">
-  <section class="x-sec"><div class="x-split"><img src="products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-1200.webp" alt="욕실·온수 공사" loading="lazy"><div class="t"><p class="lab">원스톱 리모델링</p><h2>욕실 공사할 때 보일러까지,<br>한 번에 끝내세요</h2><ul><li>욕실·방수·타일·배관 공사와 보일러 교체를 한 팀이</li><li>업체를 따로 찾을 필요 없이 일정 한 번에</li></ul><div class="x-cta"><a class="x-btn" href="services/remodel/index.html">원스톱 상담</a><a class="x-btn w" style="border-color:var(--line)" href="wholesale/index.html">설비·인테리어 업체 공급</a></div></div></div></section>
+  <section class="x-sec"><div class="x-split"><img src="products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-1200.webp" alt="욕실·온수 공사" loading="lazy"><div class="t"><p class="lab">원스톱 리모델링</p><h2>욕실 공사할 때 보일러까지,<br>한 번에 끝내세요</h2><ul><li>욕실·방수·타일·배관 공사와 보일러 교체를 한 팀이</li><li>업체를 따로 찾을 필요 없이 일정 한 번에</li></ul><div class="x-cta"><a class="x-btn" href="services/remodel/index.html">원스톱 상담</a><a class="x-btn w" href="wholesale/index.html">설비·인테리어 업체 공급</a></div></div></div></section>
   <section class="x-sec x-faq"><div class="h"><div><p class="lab">FAQ</p><h2>자주 묻는 질문</h2></div></div><details open><summary>보일러 교체는 하루면 끝나나요?</summary><p>일반 가정용 교체는 대부분 당일에 철거부터 시운전까지 마칩니다. 설치 위치나 배관 상태에 따라 달라질 수 있어 견적 때 미리 안내드립니다.</p></details><details><summary>어떤 브랜드가 우리 집에 맞나요?</summary><p>평형, 온수 사용량, 설치 공간, 예산에 따라 다릅니다. 3분 견적에 답해 주시면 맞는 모델 2~3개를 비교해 드립니다.</p></details><details><summary>스마트스토어에서 산 보일러도 설치해 주나요?</summary><p>네. 정품 등록 페이지에서 구매 정보를 남기시면 설치 일정과 보증을 함께 안내드립니다.</p></details><details><summary>친환경 콘덴싱 보일러 지원금을 받을 수 있나요?</summary><p>지자체별 지원 사업이 있는 경우가 많습니다. 거주 지역의 지원 대상 여부와 신청 방법을 견적 때 함께 안내드립니다.</p></details></section>
   <div style="height:4rem"></div>
 </div></main>
