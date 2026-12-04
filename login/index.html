@@ -236,7 +236,7 @@ f.onsubmit = async e => {
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
   const sb = createClient(cfg.url, cfg.anon);
   msg.textContent = '보내는 중…';
-  const { error } = await sb.auth.signInWithOtp({ email: f.email.value, options: { shouldCreateUser: false, emailRedirectTo: (cfg.app || location.origin) + (role === 'office' ? '/office' : '/field') } });
+  const { error } = await sb.auth.signInWithOtp({ email: f.email.value, options: { shouldCreateUser: false, emailRedirectTo: (cfg.app || 'https://chn-heating.pages.dev/app/') + (role === 'office' ? '?from=b2b' : '') } });
   msg.textContent = error ? '등록되지 않은 이메일이거나 잠시 문제가 있습니다.' : '메일함을 확인해 주세요. 로그인 링크를 보냈습니다.';
 };
 </script>
