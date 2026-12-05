@@ -42,7 +42,8 @@
   --ease: cubic-bezier(.2,.7,.2,1);
 }
 
-/* ---------- 기본 ---------- */
+/* ---------- 기본 ----------
+   글자·링크·제목 기본값은 :where() 로 우선순위를 낮춰 둔다 — 리뉴얼 전 페이지의 클래스 규칙(.nav a 등)이 이기도록. */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-h) + 16px); }
 body.v2 {
@@ -52,21 +53,21 @@ body.v2 {
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 @media (min-width: 1024px) { body.v2 { font-size: 18px; } }
-.v2 img { max-width: 100%; height: auto; display: block; }
-.v2 svg:not(.ic) { max-width: 100%; height: auto; display: block; }
-.v2 a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
-.v2 a:hover { text-decoration-thickness: 2px; }
+:where(.v2) img { max-width: 100%; height: auto; display: block; }
+:where(.v2) svg:not(.ic) { max-width: 100%; height: auto; display: block; }
+:where(.v2) a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+:where(.v2) a:hover { text-decoration-thickness: 2px; }
 .v2 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-.v2 p { margin: 0 0 1em; }
+:where(.v2) p { margin: 0 0 1em; }
 .v2 .num, .v2 table { font-variant-numeric: tabular-nums; }
 .v2 code, .v2 .model { font-family: var(--mono); font-size: .92em; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: var(--bg) !important; padding: 10px 16px; border-radius: var(--r-btn); }
 .skip:focus { left: 8px; }
 
 /* ---------- 글씨 위계 ---------- */
-.v2 h1, .v2 .h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 var(--s3); }
-.v2 h2, .v2 .h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -.025em; line-height: 1.3; margin: 0 0 var(--s2); }
-.v2 h3, .v2 .h3 { font-size: 20px; font-weight: 650; letter-spacing: -.015em; line-height: 1.4; margin: 0 0 var(--s1); }
+:where(.v2) h1, .v2 .h1 { font-size: clamp(32px, 5vw, 56px); font-weight: 750; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 var(--s3); }
+:where(.v2) h2, .v2 .h2 { font-size: clamp(24px, 3.2vw, 36px); font-weight: 700; letter-spacing: -.025em; line-height: 1.3; margin: 0 0 var(--s2); }
+:where(.v2) h3, .v2 .h3 { font-size: 20px; font-weight: 650; letter-spacing: -.015em; line-height: 1.4; margin: 0 0 var(--s1); }
 .label { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: var(--s2); }
 .lead { font-size: 1.12em; color: var(--muted); max-width: 52ch; }
 .muted { color: var(--muted); }
