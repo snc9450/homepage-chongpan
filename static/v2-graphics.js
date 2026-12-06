@@ -111,14 +111,18 @@
     var btn = hdr.querySelector('.hdr-menu');
     var drawer = document.getElementById(btn ? btn.getAttribute('aria-controls') : '');
     if (btn && drawer) {
-      btn.addEventListener('click', function () {
-        var open = drawer.classList.toggle('open');
+      // 열림/닫힘에 따라 아이콘(☰ ↔ ✕)과 읽어 주는 이름도 함께 바꿈
+      var use = btn.querySelector('use');
+      var setState = function (open) {
+        drawer.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+        if (use) { var h = (use.getAttribute('href') || '').replace(/#i-(menu|close)$/, open ? '#i-close' : '#i-menu'); use.setAttribute('href', h); }
         document.body.style.overflow = open ? 'hidden' : '';
-      });
-      drawer.addEventListener('click', function (e) {
-        if (e.target.closest('a')) { drawer.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
-      });
+      };
+      btn.addEventListener('click', function () { setState(!drawer.classList.contains('open')); });
+      drawer.addEventListener('click', function (e) { if (e.target.closest('a')) setState(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) { setState(false); btn.focus(); } });
     }
   }
 
