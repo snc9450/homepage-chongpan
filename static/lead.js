@@ -100,7 +100,7 @@
       send.disabled = true; msg.textContent = "접수 중…";
       try {
         await save({ form: form.dataset.form, site: form.dataset.site, page: location.pathname,
-                     referrer: document.referrer, utm, data: d, agree: true });
+                     referrer: document.referrer, utm, track: (window.LeadTrack?window.LeadTrack.get():{}), data: d, agree: true });
         done(d);
       } catch (err) {
         send.disabled = false;
