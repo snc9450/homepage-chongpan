@@ -165,6 +165,13 @@ body.v2 {
 .svc h3 { margin: 4px 0 0; }
 .svc p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
 .svc .more { margin-top: auto; padding-top: 8px; font-size: 15px; font-weight: 650; color: var(--accent-ink); }
+/* 첫 화면 서비스 4장(D3): 휴대폰 2×2 · PC 4칸 — 4장이 항상 함께 보이게 */
+.v2 .x-sec.svc4-sec { padding-top: var(--s4); padding-bottom: var(--s3); }
+.svc4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.svc4 .svc { padding: 18px 16px; gap: 8px; height: 100%; }
+.svc4 .svc h3 { font-size: 18px; line-height: 1.35; }
+.svc4 .svc p { font-size: 15px; line-height: 1.55; }
+@media (min-width: 900px) { .svc4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); } .svc4 .svc { padding: var(--s3); } .svc4 .svc p { font-size: 16px; } }
 
 /* ---------- 진행 순서 .steps ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }

@@ -119,7 +119,7 @@ body.v2 { background: var(--bg); color: var(--ink); }
 
 /* 12) 모바일 하단 고정 바 — 높이 64px + 안전영역 */
 .v2 .dock { background: var(--hdr-bg-scrolled); border-top-color: var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px); }
-.v2 .dock a { min-height: 48px; border-radius: var(--r-btn); font-weight: 650; font-size: 16px; }
+.v2 .dock a { min-height: 48px; border-radius: var(--r-btn); font-weight: 650; font-size: 17px; } /* 어르신 기준 17px 이상(D3) */
 .v2 .dock .main { background: var(--accent-strong); color: #fff; }
 .v2 .dock .sub { border-color: var(--line-strong); color: var(--ink); background: var(--card); }
 .v2 .mcall a { border-radius: var(--r-btn); }
