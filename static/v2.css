@@ -109,11 +109,18 @@ body.v2 {
 .hdr-nav a { color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 550; padding: 8px 14px; border-radius: 8px; }
 .hdr-nav a:hover, .hdr-nav a[aria-current="page"] { background: var(--surface); }
 .hdr-tel { display: none; }
+.hdr-phone { display: none; } /* D5: PC 헤더 전화번호(1200px 이상 — 1024px 에선 메뉴가 줄바뀜) */
 .hdr-menu { margin-left: auto; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--ink); border-radius: 10px; cursor: pointer; }
 @media (min-width: 1024px) {
   .hdr-nav { display: flex; }
   .hdr-tel { display: inline-flex; min-height: 44px; padding: 0 18px; font-size: 16px; }
+  .hdr-nav a { white-space: nowrap; }
   .hdr-menu { display: none; }
+}
+@media (min-width: 1200px) {
+  .hdr-phone { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font-size: 16px; font-weight: 650; color: var(--ink) !important; text-decoration: none !important; white-space: nowrap; border-radius: 8px; }
+  .hdr-phone:hover { background: var(--surface); }
+  .hdr-phone .ic { width: 18px; height: 18px; }
 }
 .hdr-drawer { position: fixed; inset: var(--hdr-h) 0 0 0; background: var(--bg); padding: var(--s3) 20px; display: none; flex-direction: column; gap: 4px; z-index: 49; overflow-y: auto; }
 .hdr-drawer.open { display: flex; }
