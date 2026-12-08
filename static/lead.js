@@ -14,6 +14,26 @@
     const r2 = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r2.ok) throw new Error(r2.status);
   }
+  // 긴급도(M4): 가스 냄새·일산화탄소·아래층 누수 낱말이 보이면 119·도시가스 신고 안내를 먼저 보여 줌 (분류만, 외부 전송 없음)
+  let URG = null;
+  import("/static/urgency-lib.js").then(m => { URG = m; document.querySelectorAll("form.lf").forEach(f => f.dispatchEvent(new Event("change"))); }).catch(() => {});
+  function urgencyBox(form, d) {
+    if (!URG) return null;
+    const u = URG.classify(d);
+    let box = form.querySelector(".urgent-box");
+    if (u.level !== "red") { if (box) box.remove(); return u; }
+    if (!box) {
+      box = document.createElement("div"); box.className = "urgent-box"; box.setAttribute("role", "alert");
+      box.style.cssText = "margin:.8rem 0;padding:.9rem 1rem;border:2px solid #c62828;border-radius:12px;background:#fff4f4;color:#1a1a1a;font-size:15px;line-height:1.6";
+      const m = form.querySelector(".msg"); (m || form.lastElementChild).before(box);
+    }
+    const tel = (form.dataset.phone || "").replace(/[^0-9-]/g, "");
+    box.innerHTML = '<strong style="color:#b71c1c;display:block;margin-bottom:.3rem">위험할 수 있습니다 — 접수보다 먼저 해 주세요</strong>'
+      + URG.safetyNotice(u.reasons).map(t => '<p style="margin:.3rem 0">' + t + "</p>").join("")
+      + '<p style="margin:.5rem 0 0"><a href="tel:119" style="display:inline-block;min-height:44px;line-height:44px;padding:0 1rem;margin:.2rem .4rem .2rem 0;border-radius:10px;background:#c62828;color:#fff;font-weight:700;text-decoration:none">119 전화</a>'
+      + (tel ? '<a href="tel:' + tel + '" style="display:inline-block;min-height:44px;line-height:44px;padding:0 1rem;margin:.2rem 0;border-radius:10px;border:1.5px solid #c62828;color:#b71c1c;font-weight:700;text-decoration:none">대표 전화 ' + form.dataset.phone + "</a>" : "") + "</p>";
+    return u;
+  }
   const qs = new URLSearchParams(location.search);
   const utm = {};
   ["utm_source", "utm_medium", "utm_campaign", "utm_term"].forEach(k => { if (qs.get(k)) utm[k] = qs.get(k); });
@@ -73,7 +93,20 @@
       return d;
     }
 
+    form.addEventListener("change", () => urgencyBox(form, data()));
+    form.addEventListener("input", () => urgencyBox(form, data()));
+
     function done(d) {
+      const u = URG ? URG.classify(d) : null;
+      if (u && u.level === "red") {
+        // 긴급 접수는 감사 페이지로 넘기지 않고 안전 안내를 그대로 보여 줌
+        const tel = (form.dataset.phone || "").replace(/[^0-9-]/g, "");
+        form.innerHTML = '<div class="done"><strong>접수되었습니다. 대표가 바로 전화드립니다.</strong>'
+          + '<div class="urgent-box" role="alert" style="margin:.8rem 0;padding:.9rem 1rem;border:2px solid #c62828;border-radius:12px;background:#fff4f4;color:#1a1a1a;font-size:15px;line-height:1.6">'
+          + URG.safetyNotice(u.reasons).map(t => '<p style="margin:.3rem 0">' + t + "</p>").join("")
+          + '<p style="margin:.5rem 0 0"><a href="tel:119" style="font-weight:700;color:#b71c1c">119 전화</a>' + (tel ? ' · <a href="tel:' + tel + '" style="font-weight:700;color:#b71c1c">대표 전화 ' + form.dataset.phone + "</a>" : "") + "</p></div></div>";
+        return;
+      }
       // 감사 페이지로 이동 (구글 애널리틱스 전환 측정용). 지역난방 세대는 무상점검 안내를 함께 보여 줌
       if (form.dataset.thanks) {
         const sib = form.dataset.site === "boiler" && d.heating_type === "지역난방·중앙난방 아파트" ? "&sib=1" : "";
@@ -100,7 +133,8 @@
       send.disabled = true; msg.textContent = "접수 중…";
       try {
         await save({ form: form.dataset.form, site: form.dataset.site, page: location.pathname,
-                     referrer: document.referrer, utm, track: (window.LeadTrack?window.LeadTrack.get():{}), data: d, agree: true });
+                     referrer: document.referrer, utm, track: (window.LeadTrack?window.LeadTrack.get():{}), data: d, agree: true,
+                     urgency: URG ? (u => ({ level: u.level, reasons: u.reasons.map(r => r.key) }))(URG.classify(d)) : undefined });
         done(d);
       } catch (err) {
         send.disabled = false;
