@@ -60,6 +60,8 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 .chip { font: 600 13px/1 var(--font); border-radius: 6px; padding: 6px 10px; background: var(--accent-soft); color: var(--ink); }
 .v2 .chip.ok { background: transparent; }
 .v2 .pcard .opts i { font-family: var(--font); border-radius: 6px; }
+/* 제품 카드 사진: 사진 아래 제품 이름 글자가 4:3 자르기로 잘리지 않게 — 사진 전체를 보이고 남는 칸은 옅은 바탕 (2026-12-08 18시 디자인 다듬기) */
+.v2 .pcard img { object-fit: contain; background: var(--bg); border-radius: 6px; }
 .v2 .proof, .v2 .brands, .v2 .shopbox, .v2 .cross, .v2 .eband { border-radius: var(--r-card); }
 .v2 .shopbox, .v2 .eband { background: var(--accent-soft); border-color: transparent; }
 
