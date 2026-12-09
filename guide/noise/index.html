@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보일러 소음, 덜컹·웅웅·물소리가 날 때 먼저 볼 3곳 | 중앙난방 보일러총판</title>
+<meta name="description" content="보일러나 난방 배관에서 소리가 나면 보일러 고정, 연통(급배기통) 흔들림, 배관 속 공기 세 곳을 먼저 봅니다. 집에서 해 볼 것과 바로 점검을 불러야 하는 소리, 하면 안 되는 것을 정리했습니다.">
+<link rel="canonical" href="https://chn-boiler.pages.dev/guide/noise/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보일러 소음, 덜컹·웅웅·물소리가 날 때 먼저 볼 3곳 | 중앙난방 보일러총판">
+<meta property="og:description" content="보일러나 난방 배관에서 소리가 나면 보일러 고정, 연통(급배기통) 흔들림, 배관 속 공기 세 곳을 먼저 봅니다. 집에서 해 볼 것과 바로 점검을 불러야 하는 소리, 하면 안 되는 것을 정리했습니다.">
+<meta property="og:url" content="https://chn-boiler.pages.dev/guide/noise/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="중앙난방 보일러총판">
+<meta property="og:image" content="https://chn-boiler.pages.dev/static/og-boiler.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../static/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../static/logo.png">
+
+
+
+
+<link rel="alternate" type="application/rss+xml" title="중앙난방 보일러총판 시공사례" href="https://chn-boiler.pages.dev/feed.xml">
+<style>
+/* Layout: 현장 기록표 — 좁은 본문 칼럼, 단계 칩, 고정 상담 바. 사이트별 강조색 하나 */
+:root{
+  --bg:#f2f4f6;
+  --surface:#ffffff;
+  --ink:#16202a;
+  --muted:#56626e;
+  --line:#d3d9df;
+  --accent:#1f3f73;
+  --accent-ink:#19345e;
+  --accent-soft:#e4e8ee;
+  --warm:#1f3f73;
+  --ok:#2c7653;
+  --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display-w:700;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --w:70rem; --text:42rem; --r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151b;
+  --surface:#17202a;
+  --ink:#e7ecf0;
+  --muted:#9ba8b4;
+  --line:#2a3642;
+  --accent:#86a8de;
+  --accent-ink:#aac2e8;
+  --accent-soft:#242f3e;
+  --warm:#86a8de;
+  --ok:#5cc08f;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151b;
+  --surface:#17202a;
+  --ink:#e7ecf0;
+  --muted:#9ba8b4;
+  --line:#2a3642;
+  --accent:#86a8de;
+  --accent-ink:#aac2e8;
+  --accent-soft:#242f3e;
+  --warm:#86a8de;
+  --ok:#5cc08f;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.grid4{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.75 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+img{max-width:100%;height:auto;display:block;border-radius:var(--r)}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:1rem}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+h1{font:var(--display-w) clamp(2rem,5vw,3.25rem)/1.2 var(--display);letter-spacing:-.015em}
+h2{font:var(--display-w) clamp(1.5rem,3vw,2rem)/1.3 var(--display);letter-spacing:-.01em}
+h3{font-size:1.125rem;font-weight:600}
+.label{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:var(--text);margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.25rem;min-height:3.75rem;flex-wrap:wrap}
+.brand{font:var(--display-w) 1.3rem var(--display);color:var(--ink);text-decoration:none;padding-block:.5rem;display:inline-block}
+.nav{display:flex;gap:1rem;flex:1;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding-block:.65rem;display:inline-block}
+.nav a:hover{color:var(--accent-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer;
+  font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
+.btn:hover{background:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+main{padding-block:2rem 6rem}
+section{padding-block:3.5rem}
+section + section{border-top:1px solid var(--line)}
+.stack{display:grid;gap:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.prose{max-width:var(--text)}
+.prose p{margin:0 0 1.1em}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;display:grid;gap:.5rem;align-content:start;min-width:0}
+.card a{text-decoration:none;color:inherit}
+a.card:hover,.card a:hover h3{color:var(--accent-ink)}
+.chip{display:inline-block;font:500 .75rem/1 var(--mono);padding:.35rem .55rem;border-radius:3px;background:var(--accent-soft);color:var(--accent-ink);text-decoration:none}
+.chip.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}
+.case-card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.sym{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;color:var(--muted);font-size:.95rem}
+.sym li::before{content:"· ";color:var(--warm)}
+.split{display:grid;gap:2rem;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.cross{border:1px dashed var(--line);border-radius:var(--r);padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
+.foot{border-top:1px solid var(--line);padding-block:2rem 7rem;color:var(--muted);font-size:.9rem}
+.foot .wrap{display:grid;gap:.5rem}
+.foot a{color:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:.5rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));
+  background:var(--surface);border-top:1px solid var(--line)}
+.dock a{flex:1;text-align:center;padding:.9rem .4rem;min-height:3.25rem;display:flex;align-items:center;justify-content:center;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem}
+.dock .main{background:var(--accent);color:#fff}
+.dock .sub{border:1px solid var(--line);color:var(--ink)}
+@media (max-width:760px){.dock{display:flex}.top .btn{display:none}.top .wrap{gap:.25rem 1rem;padding-block:.5rem}.nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:1rem;padding-bottom:.25rem;scrollbar-width:none;padding-right:2.5rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent)}.nav a{font-size:.9rem;white-space:nowrap}}
+details{border-top:1px solid var(--line);padding-block:1rem}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
+details[open] summary::after{content:"−"}
+details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
+/* 상담 폼 */
+.lf{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;display:grid;gap:1rem;min-width:0}
+.lf .prog{display:flex;gap:.35rem}
+.lf .prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.lf .prog i.on{background:var(--accent)}
+.lf fieldset{border:0;margin:0;padding:0;display:grid;gap:.9rem;min-width:0}
+.lf legend{font-weight:600;font-size:1.1rem;padding:0;margin-bottom:.25rem}
+.lf .f{display:grid;gap:.4rem}
+.lf .f > span{font-size:.9rem;color:var(--muted)}
+.lf input[type=text],.lf input[type=tel]{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);width:100%}
+.lf .opts{display:flex;flex-wrap:wrap;gap:.45rem}
+.lf .opts label{position:relative;cursor:pointer}
+.lf .opts input{position:absolute;opacity:0;inset:0}
+.lf .opts span{display:inline-block;padding:.5rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--bg)}
+.lf .opts input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.lf .nav-btns{display:flex;gap:.5rem;justify-content:space-between}
+.lf .msg{font-size:.92rem;color:var(--muted);margin:0}
+.lf .done{display:grid;gap:.6rem}
+.lf .done ol{margin:0;padding-left:1.2rem;color:var(--muted)}
+.hp{position:absolute;left:-9999px}
+.shopbox{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.25rem}
+.shoplink{font-weight:600;font-size:.9rem;color:var(--accent-ink);text-decoration:none;white-space:nowrap;padding-block:.7rem;display:inline-block}
+/* PC·모바일 각각 설계: 같은 페이지에 두 화면을 두고 폭에 맞는 쪽만 보임 */
+@media (min-width:761px){.m-only{display:none!important}}
+@media (max-width:760px){.pc-only{display:none!important}}
+.mhero{padding-block:1.25rem 1.75rem;display:grid;gap:.9rem;border-bottom:1px solid var(--line)}
+.mhero .mh1{font:var(--display-w) 1.7rem/1.3 var(--display);margin:0;letter-spacing:-.01em;color:var(--ink)}
+.mhero .lead{margin:0;font-size:1rem}
+.mcall{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mcall a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:4.25rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:1.05rem}
+.mcall a small{font-weight:500;font-size:.78rem;opacity:.85}
+.mcall .call{background:var(--ink);color:var(--bg)}
+.mcall .web{background:var(--accent);color:#fff}
+.mhero .more{font-weight:600;text-decoration:none;color:var(--accent-ink)}
+/* 근거 줄: 면허·보험·업력·보증 (확인된 값만) */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-block:2rem}
+.proof div{padding:1rem 1.1rem;border-right:1px solid var(--line);display:grid;gap:.2rem;align-content:start}
+.proof div:last-child{border-right:0}
+.proof b{font-size:1rem}.proof small{color:var(--muted);line-height:1.5}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div{border-right:0;border-bottom:1px solid var(--line)}}
+/* 사업 영역 (본사만) */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.areas a{display:grid;gap:.35rem;padding:1.25rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-decoration:none;color:var(--ink)}
+.areas a:hover{border-color:var(--accent)}
+.areas small{color:var(--muted)}
+/* 신뢰 영역 */
+.strip{background:var(--ink);color:var(--bg);font-size:.85rem}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding-block:.45rem;align-items:center}
+.strip a{color:inherit;font-weight:600;text-decoration:none;display:inline-block;padding-block:.6rem}
+.trust{display:grid;gap:1.75rem}
+.trust-grid{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.trust-grid{grid-template-columns:1fr}}
+.facts-table{margin:0;display:grid;border-top:1px solid var(--line)}
+.facts-table div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding-block:.7rem;border-bottom:1px solid var(--line)}
+.facts-table dt{color:var(--muted);font-size:.92rem}.facts-table dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.facts-table a{text-decoration:none}
+.promise-list{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;counter-reset:p}
+.promise-list li{display:grid;grid-template-columns:2.25rem 1fr;gap:.15rem 1rem;counter-increment:p}
+.promise-list li::before{content:counter(p);grid-row:span 2;width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:600 .95rem var(--mono)}
+.promise-list span{color:var(--muted)}
+.refs{margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.strip span{display:none}.strip .wrap{justify-content:space-between;padding-block:0}.strip .wrap::before{content:attr(data-m)}}
+
+.eform{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;padding:1rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.eform label{display:grid;gap:.25rem;font-size:.85rem;color:var(--muted)}
+.eform select,.eform input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.6rem .75rem;min-height:2.9rem;min-width:8rem}
+.eform input{width:7rem;font-family:var(--mono);text-transform:uppercase}
+.elist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.elist li a{display:grid;grid-template-columns:6rem 5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:baseline}
+.elist code{font:600 1.05rem var(--mono);color:var(--accent-ink)}
+.elist small{color:var(--muted)}
+@media (max-width:760px){.elist li a{grid-template-columns:4.5rem 1fr}.elist li a .br{display:none}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!-- v2 --><link rel="stylesheet" href="/static/v2.css"><link rel="stylesheet" href="/static/v2-legacy.css">
+<script src="/static/track.js" defer></script>
+<style id="g44-css">
+.g44-ans{background:var(--accent-soft);border-radius:var(--r);padding:1rem 1.15rem;display:grid;gap:.35rem}
+.g44-ans p{margin:0}
+.g44-warn{border-left:4px solid #b3261e;background:var(--surface);padding:1rem 1.1rem;border-radius:var(--r)}
+.g44-warn p{margin:0}
+.g44-steps{margin:0;padding-left:1.4rem;display:grid;gap:.8rem}
+.g44-steps b{display:block}
+.g44-tbl{width:100%;border-collapse:collapse;font-size:.97rem}
+.g44-tbl th,.g44-tbl td{border-bottom:1px solid var(--line);padding:.65rem .5rem;text-align:left;vertical-align:top}
+.g44-tbl th{color:var(--muted);font-weight:600;font-size:.88rem;white-space:nowrap}
+@media (max-width:640px){.g44-tbl thead{display:none}.g44-tbl tr{display:grid;padding-block:.5rem;border-bottom:1px solid var(--line)}.g44-tbl td{border:0;padding:.2rem 0}.g44-tbl td:first-child{font-weight:700}}
+.g44-cta{display:flex;flex-wrap:wrap;gap:.6rem}
+.checked-on{font-size:.85rem;color:var(--muted);margin:0}
+.g44 h2{margin-bottom:.6rem}
+.g44 section{padding-block:2rem}
+</style>
+</head>
+<body class="v2">
+<div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../index.html">중앙난방 보일러총판</a>
+  <nav class="nav" aria-label="주요 메뉴"><a href="../../products/index.html">제품관</a><a href="../../replace/index.html">보일러 교체</a><a href="../../errors/index.html">에러코드</a><a href="../../services/remodel/index.html">욕실·배관</a><a href="../../cases/index.html">시공사례</a><a href="../../wholesale/index.html">업체 공급</a><a href="../../register/index.html">정품등록</a><a data-enh="blog" href="../../blog/index.html">현장 일지</a></nav>
+  <a class="shoplink" data-enh="login" href="../../login/index.html">로그인</a>
+  <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
+  <a class="btn" href="../../replace/index.html">3분 견적</a>
+</div></header>
+<main><nav class="wrap label crumb" aria-label="경로" style="text-transform:none;letter-spacing:0;padding-bottom:.5rem"><a href="../../index.html">홈</a> / <span aria-current="page">보일러 소음</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chn-boiler.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "보일러 소음", "item": "https://chn-boiler.pages.dev/guide/noise/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "보일러에서 덜컹거리는 소리가 나요. 고장인가요?", "acceptedAnswer": {"@type": "Answer", "text": "먼저 보일러가 벽에 단단히 붙어 있는지 봅니다. 흔들리면 진동이 벽을 타고 소리로 들릴 수 있어 고정나사를 조이면 줄어드는 경우가 있습니다. 연통 쪽에서 나는 소리라면 직접 손대지 말고 점검을 부르세요."}}, {"@type": "Question", "name": "난방을 켜면 바닥에서 물 흐르는 소리가 나요.", "acceptedAnswer": {"@type": "Answer", "text": "난방 배관에 공기가 찬 경우가 많습니다. 각방 분배기 위 공기빼기밸브를 조금 열어 공기를 빼고, 물이 나오기 시작하면 바로 잠급니다. 뺀 뒤 물 부족 표시가 뜨면 물보충 안내를 보세요."}}, {"@type": "Question", "name": "공기를 빼도 소리가 금방 다시 나요.", "acceptedAnswer": {"@type": "Answer", "text": "배관으로 공기가 들어오거나 물이 새는 곳이 있을 수 있습니다. 보충과 공기빼기만 반복하지 말고 점검을 요청하세요."}}, {"@type": "Question", "name": "연통에서 소리가 나는데 테이프로 감아도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "안 됩니다. 연통은 배기가스가 나가는 길이라 이음부가 벌어지면 가스가 실내로 샐 수 있습니다. 점검을 부르세요."}}, {"@type": "Question", "name": "소리와 함께 냄새가 나요.", "acceptedAnswer": {"@type": "Answer", "text": "소리보다 안전이 먼저입니다. 보일러 전원을 끄고 환기한 뒤 가스 냄새면 밸브를 잠그고 가스 공급처에, 두통·어지러움이 있으면 밖으로 나가 119에 연락하세요."}}]}</script>
+<div class="wrap stack g44" style="gap:1.25rem;max-width:52rem">
+<div class="stack" style="gap:.5rem"><p class="label">보일러 소음</p><h1>보일러 소음, 덜컹·웅웅·물소리가 날 때 먼저 볼 3곳</h1><p class="checked-on">내용 확인일 2026-12-09</p></div>
+<div class="g44-ans"><span class="label">먼저 결론</span><p><b>보일러 소음은 대개 세 곳에서 납니다.</b> ① 보일러가 벽에 단단히 붙어 있지 않아 흔들릴 때 ② 연통(급배기통)이 흔들릴 때 ③ 난방 배관에 공기가 차서 물 흐르는 소리가 클 때입니다.</p><p>고정나사 조이기와 분배기 공기빼기는 집에서 해 볼 수 있지만, <b>연통 쪽 소리는 직접 손대지 말고 점검</b>을 부르세요. 소리와 함께 <b>냄새·두통</b>이 있으면 전원을 끄고 환기부터 합니다.</p></div>
+<div class="g44-warn"><p><b>가스 냄새가 나거나 일산화탄소 경보기가 울리면 다른 것보다 대피가 먼저입니다.</b> 가스 밸브를 잠그고 창문을 연 뒤, 전기 스위치·불꽃을 쓰지 말고 밖으로 나가 도시가스 회사나 119에 연락하세요.</p></div><div class="g44-cta"><a class="btn" href="../../services/repair/index.html">수리·점검 접수</a><a class="btn ghost" href="tel:1577-9450">전화 1577-9450</a></div>
+<section><h2>소리가 날 때 집에서 볼 곳 (순서대로)</h2>
+<ol class="g44-steps">
+<li><b>보일러가 벽에서 흔들리나요?</b>본체를 살짝 밀어 흔들리면 돌아갈 때 진동이 벽을 타고 덜컹거립니다. 벽 고정나사를 조여 흔들리지 않게 합니다. 나사가 헛돌거나 벽이 상했으면 무리하지 말고 점검을 부르세요.</li>
+<li><b>연통(급배기통)이 흔들리거나 떨리나요?</b>보일러 위에서 밖으로 나가는 통입니다. 배기가스가 나가는 길이라 테이프로 감거나 직접 끼워 맞추지 말고 점검을 부릅니다. <a href="../flue/index.html">연통 안내</a>도 함께 보세요.</li>
+<li><b>배관에서 물 흐르는 소리가 크게 나나요?</b>난방을 켤 때 '쏴아', '꾸르륵' 소리가 크면 배관에 공기가 찬 경우가 많습니다. 각방 분배기 위 공기빼기밸브를 조금 열어 공기를 빼고, 물이 나오기 시작하면 바로 잠급니다.</li>
+</ol></section>
+<section><h2>소리별로 보면</h2>
+<table class="g44-tbl"><thead><tr><th>소리</th><th>먼저 볼 곳과 할 일</th></tr></thead><tbody>
+<tr><td>돌아갈 때 덜컹·웅웅 진동</td><td>보일러 고정 상태. 고정나사를 조여 봅니다.</td></tr>
+<tr><td>위쪽 연통에서 떨림·덜컹</td><td>연통 이음부·고정. 직접 손대지 말고 점검 요청.</td></tr>
+<tr><td>바닥·분배기 쪽 물 흐르는 소리</td><td>배관 속 공기. 분배기 공기빼기밸브로 공기 빼기.</td></tr>
+<tr><td>공기를 빼도 며칠 안에 다시 남</td><td>배관으로 공기가 들어오거나 물이 새는 것일 수 있어 점검 요청.</td></tr>
+<tr><td>소리와 함께 과열·냄새·에러 표시</td><td>전원을 끄고 점검 요청. 냄새가 나면 환기부터.</td></tr>
+</tbody></table></section>
+<section><h2>공기를 뺀 다음에는</h2>
+<p>공기를 빼면 난방수가 줄어 <b>물 부족·압력 낮음</b> 표시가 뜰 수 있습니다. 그때는 <a href="../refill/index.html">보일러 물보충 안내</a>를 보세요. 공기를 충분히 빼지 않으면 난방 압력이 갑자기 오를 수 있다고 제조사 설명서는 안내합니다.</p></section>
+<section><h2>하면 안 되는 것</h2>
+<ul class="sym">
+<li>소리를 잡겠다고 보일러 덮개를 열고 안쪽을 만지기</li>
+<li>연통 이음부를 테이프로 감거나 억지로 끼워 넣기</li>
+<li>공기빼기밸브를 끝까지 열어 둔 채 자리를 비우기 — 물이 계속 나옵니다</li>
+<li>냄새·두통이 있는데 소리만 보고 계속 켜 두기</li>
+</ul></section>
+<section><h2>고장이 아니라 설치 위치 때문일 때</h2>
+<p>집이 조용한데 보일러 돌아가는 소리가 크게 들린다면 설치 벽 때문일 수 있습니다. 제조사 설명서는 얇은 경량 벽체에 달면 가동음이 실내로 전해질 수 있다고 안내합니다. 보일러를 바꿀 때 설치 위치와 벽 상태를 같이 보는 이유입니다.</p></section>
+<section><h2>상담 전에 찍어 두면 빠릅니다</h2>
+<ol class="g44-steps">
+<li><b>소리 날 때 10초 영상</b>어디서 나는지 소리가 들리게(얼굴·집 안은 안 나오게)</li>
+<li><b>보일러 아래 배관과 연통 전체 사진</b></li>
+<li><b>보일러 명판 사진</b>모델명 스티커</li>
+<li><b>에러 표시가 있으면 화면 사진</b>번호 뜻은 <a href="../../errors/index.html">브랜드별 에러코드집</a></li>
+</ol></section>
+<section><h2>참고한 곳 (확인일 2026-12-09)</h2>
+<ul class="sym">
+<li><a href="https://static.navienhouse.com/data/navienhouse/bbsupload/20260930/eq54xQGvV.pdf" rel="noopener">경동나비엔 · 콘덴싱 가스보일러 NCB311 사용·설치설명서(PDF)</a> — 25쪽 '이상한 소음' 확인 항목(고정나사 / 급배기통 흔들림·소음은 서비스센터 / 배관 물소리는 분배기 공기빼기), 34쪽 경량 벽체 가동음</li>
+<li><a href="https://static.navienhouse.com/data/navienhouse/bbsupload/20260930/4xR3lEvOy.pdf" rel="noopener">경동나비엔 · 콘덴싱 가스보일러 NCB314 사용·설치설명서(PDF)</a> — 19쪽 같은 세 항목, 43쪽 배관 공기를 충분히 빼지 않으면 난방 압력 급상승</li>
+<li>다른 브랜드는 제품 설명서의 '고장 신고 전 확인' 쪽을 함께 보세요.</li>
+</ul></section>
+<section><h2>자주 묻는 질문</h2><div><details><summary>보일러에서 덜컹거리는 소리가 나요. 고장인가요?</summary><p>먼저 보일러가 벽에 단단히 붙어 있는지 봅니다. 흔들리면 진동이 벽을 타고 소리로 들릴 수 있어 고정나사를 조이면 줄어드는 경우가 있습니다. 연통 쪽에서 나는 소리라면 직접 손대지 말고 점검을 부르세요.</p></details><details><summary>난방을 켜면 바닥에서 물 흐르는 소리가 나요.</summary><p>난방 배관에 공기가 찬 경우가 많습니다. 각방 분배기 위 공기빼기밸브를 조금 열어 공기를 빼고, 물이 나오기 시작하면 바로 잠급니다. 뺀 뒤 물 부족 표시가 뜨면 물보충 안내를 보세요.</p></details><details><summary>공기를 빼도 소리가 금방 다시 나요.</summary><p>배관으로 공기가 들어오거나 물이 새는 곳이 있을 수 있습니다. 보충과 공기빼기만 반복하지 말고 점검을 요청하세요.</p></details><details><summary>연통에서 소리가 나는데 테이프로 감아도 되나요?</summary><p>안 됩니다. 연통은 배기가스가 나가는 길이라 이음부가 벌어지면 가스가 실내로 샐 수 있습니다. 점검을 부르세요.</p></details><details><summary>소리와 함께 냄새가 나요.</summary><p>소리보다 안전이 먼저입니다. 보일러 전원을 끄고 환기한 뒤 가스 냄새면 밸브를 잠그고 가스 공급처에, 두통·어지러움이 있으면 밖으로 나가 119에 연락하세요.</p></details></div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <strong>중앙난방 보일러총판</strong>
+  
+  <span>상호 중앙난방시설관리 · 대표 송보랑</span>
+  <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
+  <span>대표번호 1577-9450 · 출동 서울·경기·인천 전 지역</span>
+  <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
+  <span><a href="../../about/index.html">회사소개</a> · <a href="../../faq/index.html">자주 묻는 질문</a> · <a href="../../privacy/index.html"><b>개인정보처리방침</b></a> · <a href="../../cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
+  <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
+</div></footer>
+<div class="dock" role="navigation" aria-label="빠른 상담"><a class="sub" href="tel:1577-9450">전화</a><a class="main" href="../../services/repair/index.html">수리 접수</a></div>
+
+<script src="/static/site-slots.js" defer></script>
+</body>
+</html>
