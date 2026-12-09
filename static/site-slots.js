@@ -1,7 +1,7 @@
 /* D2 — 하단 바 카톡 자리 · 대리점 표기 자리 · 운영 한 줄 (chongpan·bonsa 공통, 원본은 chongpan/static, tools/apply_d2.py 가 bonsa 로 복사)
    값은 chn-heating 의 static/config.js (window.ONLOOP) 에서 읽는다. 대표님이 채우는 칸:
      kakaoChannelUrl : 카카오톡 채널 주소(https://pf.kakao.com/… 처럼 https 로 시작) → 하단 바 3칸(전화·카톡·견적)
-     dealerLabel     : 대리점 증빙에 적힌 정확한 이름 → 첫 화면 제목 위 작은 표기
+     dealerLabel     : 쓰지 않음(W9, 12/9 대표님 — 대리점은 별도 사업자, 중앙난방 사이트엔 대리점 표기 안 함). 채워도 화면에 안 나온다.
      operatorLine    : 예) '운영: 중앙난방시설관리' → 바닥글·회사 소개에 한 줄
    비어 있으면 아무것도 바꾸지 않는다(지금 화면 그대로).
    '공식' 이 들어간 표기는 화면에 내지 않는다(규칙 4 — 증빙 확인 전 금지, audit.py 도 경고). */
@@ -18,7 +18,6 @@
     s.id = "d2-slots-css";
     s.textContent =
       ".dock.dock-3 a.kakao.sub{background:#FEE500;color:#191919;border-color:#FEE500}" +
-      ".dealer-tag{display:inline-block;margin:0 0 .5rem;padding:.25rem .7rem;border:1px solid currentColor;border-radius:999px;font-size:.9rem;font-weight:600;line-height:1.4;opacity:.92}" +
       ".foot .op-line{display:block}";
     document.head.appendChild(s);
   }
@@ -38,19 +37,6 @@
       if (tel && tel.nextSibling) d.insertBefore(a, tel.nextSibling); else if (tel) d.appendChild(a); else d.insertBefore(a, d.firstChild);
       d.classList.add("dock-3");
     }
-  }
-
-  function dealer(label) {
-    if (BANNED.test(label)) { console.warn("[D2] dealerLabel 에 '공식' 이 있어 표시하지 않습니다(증빙 확인 전 금지)"); return; }
-    if (document.querySelector(".dealer-tag")) return;
-    var hero = document.querySelector('section[aria-label="첫 화면"], .v3-hero');
-    if (!hero) return; // 첫 화면(히어로)이 있는 쪽에만
-    var h1 = hero.querySelector("h1");
-    if (!h1) return;
-    var p = document.createElement("p");
-    p.className = "dealer-tag";
-    p.textContent = label;
-    h1.parentNode.insertBefore(p, h1);
   }
 
   function operator(line) {
@@ -86,10 +72,10 @@
   function run() {
     var c = window.ONLOOP || {};
     var k = txt(c.kakaoChannelUrl), dl = txt(c.dealerLabel), op = txt(c.operatorLine);
-    if (!k && !dl && !op) return; // 비어 있으면 지금 화면 그대로
+    if (dl) console.warn("[W9] dealerLabel 은 쓰지 않습니다 — 중앙난방 사이트에는 대리점 표기를 내지 않습니다(대리점은 별도 사업자)");
+    if (!k && !op) return; // 비어 있으면 지금 화면 그대로
     css();
     if (k) kakao(k);
-    if (dl) dealer(dl);
     if (op) operator(op);
   }
 
