@@ -163,4 +163,6 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 dd > a:only-child,
 .v2 li > span > a[href^="tel:"]:only-child,
 .v2 p.lead > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
-.v2 .row:has(> a.chip) > .chip { display: inline-flex; align-items: center; min-height: 44px; }
+.v2 .row:has(> a.chip) > .chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+/* 12/9 TAP4: 현장 일지 목록 — 제목이 한 줄이면 30px → 누름 칸 44px */
+.v2 li.card > a:first-child { display: inline-flex; align-items: center; min-height: 44px; }
