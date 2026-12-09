@@ -79,7 +79,32 @@
     if (op) operator(op);
   }
 
+  // U1 — 하단 바 '견적' 옆에 '예약'(/booking/). 설정값과 상관없이 늘 붙임, 예약 쪽 자신에는 안 붙임.
+  function booking() {
+    if (/\/booking\/?(index\.html)?$/.test(location.pathname)) return;
+    var docks = document.querySelectorAll(".dock");
+    for (var i = 0; i < docks.length; i++) {
+      var d = docks[i];
+      if (d.querySelector("a.book")) continue;
+      var a = document.createElement("a");
+      a.className = "sub book";
+      a.href = "/booking/";
+      a.textContent = "예약";
+      a.setAttribute("aria-label", "방문 예약");
+      var main = d.querySelector("a.main");
+      if (main) d.insertBefore(a, main); else d.appendChild(a);
+      d.classList.add("dock-book");
+    }
+    if (!document.getElementById("u1-book-css")) {
+      var s = document.createElement("style");
+      s.id = "u1-book-css";
+      s.textContent = ".dock.dock-book a{padding-inline:.3rem;white-space:nowrap}.dock.dock-book a.book{flex:.8}";
+      document.head.appendChild(s);
+    }
+  }
+
   function start() {
+    booking();
     if (window.ONLOOP) { run(); return; }
     var have = document.querySelector('script[src*="static/config.js"]');
     if (have) { have.addEventListener("load", run); setTimeout(run, 1500); return; }

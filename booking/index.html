@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>보일러 방문 예약 — 날짜·오전/오후 고르기 | 중앙난방 보일러총판</title>
+<meta name="description" content="보일러 고장·교체 상담 방문을 온라인으로 예약하세요. 증상과 날짜·오전/오후를 고르고 연락처를 남기면 사무실이 전화로 확정합니다. 가스 냄새·일산화탄소 경보·누수·동파는 예약 말고 바로 전화.">
+<link rel="canonical" href="https://chn-boiler.pages.dev/booking/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보일러 방문 예약 — 날짜·오전/오후 고르기 | 중앙난방 보일러총판">
+<meta property="og:description" content="보일러 고장·교체 상담 방문을 온라인으로 예약하세요. 증상과 날짜·오전/오후를 고르고 연락처를 남기면 사무실이 전화로 확정합니다. 가스 냄새·일산화탄소 경보·누수·동파는 예약 말고 바로 전화.">
+<meta property="og:url" content="https://chn-boiler.pages.dev/booking/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="중앙난방 보일러총판">
+<meta property="og:image" content="https://chn-boiler.pages.dev/static/og-boiler.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../static/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../static/logo.png">
+
+
+
+
+<link rel="alternate" type="application/rss+xml" title="중앙난방 보일러총판 시공사례" href="https://chn-boiler.pages.dev/feed.xml">
+<style>
+/* Layout: 현장 기록표 — 좁은 본문 칼럼, 단계 칩, 고정 상담 바. 사이트별 강조색 하나 */
+:root{
+  --bg:#f2f4f6;
+  --surface:#ffffff;
+  --ink:#16202a;
+  --muted:#56626e;
+  --line:#d3d9df;
+  --accent:#1f3f73;
+  --accent-ink:#19345e;
+  --accent-soft:#e4e8ee;
+  --warm:#1f3f73;
+  --ok:#2c7653;
+  --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display-w:700;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --w:70rem; --text:42rem; --r:6px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151b;
+  --surface:#17202a;
+  --ink:#e7ecf0;
+  --muted:#9ba8b4;
+  --line:#2a3642;
+  --accent:#86a8de;
+  --accent-ink:#aac2e8;
+  --accent-soft:#242f3e;
+  --warm:#86a8de;
+  --ok:#5cc08f;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f151b;
+  --surface:#17202a;
+  --ink:#e7ecf0;
+  --muted:#9ba8b4;
+  --line:#2a3642;
+  --accent:#86a8de;
+  --accent-ink:#aac2e8;
+  --accent-soft:#242f3e;
+  --warm:#86a8de;
+  --ok:#5cc08f;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.grid4{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.75 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+img{max-width:100%;height:auto;display:block;border-radius:var(--r)}
+.wrap{max-width:var(--w);margin:0 auto;padding-inline:1rem}
+h1,h2,h3{text-wrap:balance;line-height:1.3;margin:0}
+h1{font:var(--display-w) clamp(2rem,5vw,3.25rem)/1.2 var(--display);letter-spacing:-.015em}
+h2{font:var(--display-w) clamp(1.5rem,3vw,2rem)/1.3 var(--display);letter-spacing:-.01em}
+h3{font-size:1.125rem;font-weight:600}
+.label{font:500 .75rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:var(--text);margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:1.25rem;min-height:3.75rem;flex-wrap:wrap}
+.brand{font:var(--display-w) 1.3rem var(--display);color:var(--ink);text-decoration:none;padding-block:.5rem;display:inline-block}
+.nav{display:flex;gap:1rem;flex:1;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding-block:.65rem;display:inline-block}
+.nav a:hover{color:var(--accent-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer;
+  font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
+.btn:hover{background:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+main{padding-block:2rem 6rem}
+section{padding-block:3.5rem}
+section + section{border-top:1px solid var(--line)}
+.stack{display:grid;gap:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.prose{max-width:var(--text)}
+.prose p{margin:0 0 1.1em}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;display:grid;gap:.5rem;align-content:start;min-width:0}
+.card a{text-decoration:none;color:inherit}
+a.card:hover,.card a:hover h3{color:var(--accent-ink)}
+.chip{display:inline-block;font:500 .75rem/1 var(--mono);padding:.35rem .55rem;border-radius:3px;background:var(--accent-soft);color:var(--accent-ink);text-decoration:none}
+.chip.ok{background:transparent;border:1px solid var(--ok);color:var(--ok)}
+.case-card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.sym{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;color:var(--muted);font-size:.95rem}
+.sym li::before{content:"· ";color:var(--warm)}
+.split{display:grid;gap:2rem;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.cross{border:1px dashed var(--line);border-radius:var(--r);padding:1rem 1.25rem;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;justify-content:space-between}
+.foot{border-top:1px solid var(--line);padding-block:2rem 7rem;color:var(--muted);font-size:.9rem}
+.foot .wrap{display:grid;gap:.5rem}
+.foot a{color:var(--muted)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:.5rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));
+  background:var(--surface);border-top:1px solid var(--line)}
+.dock a{flex:1;text-align:center;padding:.9rem .4rem;min-height:3.25rem;display:flex;align-items:center;justify-content:center;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem}
+.dock .main{background:var(--accent);color:#fff}
+.dock .sub{border:1px solid var(--line);color:var(--ink)}
+@media (max-width:760px){.dock{display:flex}.top .btn{display:none}.top .wrap{gap:.25rem 1rem;padding-block:.5rem}.nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:1rem;padding-bottom:.25rem;scrollbar-width:none;padding-right:2.5rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent)}.nav a{font-size:.9rem;white-space:nowrap}}
+details{border-top:1px solid var(--line);padding-block:1rem}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent)}
+details[open] summary::after{content:"−"}
+details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
+/* 상담 폼 */
+.lf{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;display:grid;gap:1rem;min-width:0}
+.lf .prog{display:flex;gap:.35rem}
+.lf .prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.lf .prog i.on{background:var(--accent)}
+.lf fieldset{border:0;margin:0;padding:0;display:grid;gap:.9rem;min-width:0}
+.lf legend{font-weight:600;font-size:1.1rem;padding:0;margin-bottom:.25rem}
+.lf .f{display:grid;gap:.4rem}
+.lf .f > span{font-size:.9rem;color:var(--muted)}
+.lf input[type=text],.lf input[type=tel]{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);width:100%}
+.lf .opts{display:flex;flex-wrap:wrap;gap:.45rem}
+.lf .opts label{position:relative;cursor:pointer}
+.lf .opts input{position:absolute;opacity:0;inset:0}
+.lf .opts span{display:inline-block;padding:.5rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--bg)}
+.lf .opts input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.lf .nav-btns{display:flex;gap:.5rem;justify-content:space-between}
+.lf .msg{font-size:.92rem;color:var(--muted);margin:0}
+.lf .done{display:grid;gap:.6rem}
+.lf .done ol{margin:0;padding-left:1.2rem;color:var(--muted)}
+.hp{position:absolute;left:-9999px}
+.shopbox{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.25rem}
+.shoplink{font-weight:600;font-size:.9rem;color:var(--accent-ink);text-decoration:none;white-space:nowrap;padding-block:.7rem;display:inline-block}
+/* PC·모바일 각각 설계: 같은 페이지에 두 화면을 두고 폭에 맞는 쪽만 보임 */
+@media (min-width:761px){.m-only{display:none!important}}
+@media (max-width:760px){.pc-only{display:none!important}}
+.mhero{padding-block:1.25rem 1.75rem;display:grid;gap:.9rem;border-bottom:1px solid var(--line)}
+.mhero .mh1{font:var(--display-w) 1.7rem/1.3 var(--display);margin:0;letter-spacing:-.01em;color:var(--ink)}
+.mhero .lead{margin:0;font-size:1rem}
+.mcall{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.mcall a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:4.25rem;border-radius:10px;text-decoration:none;font-weight:700;font-size:1.05rem}
+.mcall a small{font-weight:500;font-size:.78rem;opacity:.85}
+.mcall .call{background:var(--ink);color:var(--bg)}
+.mcall .web{background:var(--accent);color:#fff}
+.mhero .more{font-weight:600;text-decoration:none;color:var(--accent-ink)}
+/* 근거 줄: 면허·보험·업력·보증 (확인된 값만) */
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-block:2rem}
+.proof div{padding:1rem 1.1rem;border-right:1px solid var(--line);display:grid;gap:.2rem;align-content:start}
+.proof div:last-child{border-right:0}
+.proof b{font-size:1rem}.proof small{color:var(--muted);line-height:1.5}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof div{border-right:0;border-bottom:1px solid var(--line)}}
+/* 사업 영역 (본사만) */
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem}
+.areas a{display:grid;gap:.35rem;padding:1.25rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-decoration:none;color:var(--ink)}
+.areas a:hover{border-color:var(--accent)}
+.areas small{color:var(--muted)}
+/* 신뢰 영역 */
+.strip{background:var(--ink);color:var(--bg);font-size:.85rem}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding-block:.45rem;align-items:center}
+.strip a{color:inherit;font-weight:600;text-decoration:none;display:inline-block;padding-block:.6rem}
+.trust{display:grid;gap:1.75rem}
+.trust-grid{display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+@media (max-width:860px){.trust-grid{grid-template-columns:1fr}}
+.facts-table{margin:0;display:grid;border-top:1px solid var(--line)}
+.facts-table div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding-block:.7rem;border-bottom:1px solid var(--line)}
+.facts-table dt{color:var(--muted);font-size:.92rem}.facts-table dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.facts-table a{text-decoration:none}
+.promise-list{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem;counter-reset:p}
+.promise-list li{display:grid;grid-template-columns:2.25rem 1fr;gap:.15rem 1rem;counter-increment:p}
+.promise-list li::before{content:counter(p);grid-row:span 2;width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:600 .95rem var(--mono)}
+.promise-list span{color:var(--muted)}
+.refs{margin:0;color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.strip span{display:none}.strip .wrap{justify-content:space-between;padding-block:0}.strip .wrap::before{content:attr(data-m)}}
+
+.eform{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;padding:1rem;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.eform label{display:grid;gap:.25rem;font-size:.85rem;color:var(--muted)}
+.eform select,.eform input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.6rem .75rem;min-height:2.9rem;min-width:8rem}
+.eform input{width:7rem;font-family:var(--mono);text-transform:uppercase}
+.elist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.elist li a{display:grid;grid-template-columns:6rem 5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:baseline}
+.elist code{font:600 1.05rem var(--mono);color:var(--accent-ink)}
+.elist small{color:var(--muted)}
+@media (max-width:760px){.elist li a{grid-template-columns:4.5rem 1fr}.elist li a .br{display:none}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!-- v2 --><link rel="stylesheet" href="/static/v2.css"><link rel="stylesheet" href="/static/v2-legacy.css">
+<script src="/static/track.js" defer></script>
+<style id="g44-css">
+.g44-ans{background:var(--accent-soft);border-radius:var(--r);padding:1rem 1.15rem;display:grid;gap:.35rem}
+.g44-ans p{margin:0}
+.g44-warn{border-left:4px solid #b3261e;background:var(--surface);padding:1rem 1.1rem;border-radius:var(--r)}
+.g44-warn p{margin:0}
+.g44-steps{margin:0;padding-left:1.4rem;display:grid;gap:.8rem}
+.g44-steps b{display:block}
+.g44-tbl{width:100%;border-collapse:collapse;font-size:.97rem}
+.g44-tbl th,.g44-tbl td{border-bottom:1px solid var(--line);padding:.65rem .5rem;text-align:left;vertical-align:top}
+.g44-tbl th{color:var(--muted);font-weight:600;font-size:.88rem;white-space:nowrap}
+@media (max-width:640px){.g44-tbl thead{display:none}.g44-tbl tr{display:grid;padding-block:.5rem;border-bottom:1px solid var(--line)}.g44-tbl td{border:0;padding:.2rem 0}.g44-tbl td:first-child{font-weight:700}}
+.g44-cta{display:flex;flex-wrap:wrap;gap:.6rem}
+.checked-on{font-size:.85rem;color:var(--muted);margin:0}
+.g44 h2{margin-bottom:.6rem}
+.g44 section{padding-block:2rem}
+</style>
+<style id="as-css">
+.as-rule{border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:var(--r);padding:.9rem 1rem;font-size:.97rem}
+.as-rule p{margin:0}
+.as-rule ul{margin:.5rem 0;padding-left:1.2rem}
+.as-rule li{margin:.2rem 0}
+.as-rule .as-fee{color:var(--muted);font-size:.92rem}
+.as-steps{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin:0;padding:0;list-style:none;counter-reset:s}
+.as-steps li{border:1px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;background:var(--surface);counter-increment:s}
+.as-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;margin-right:.45rem}
+.as-steps b{font-size:1.02rem}
+.as-steps p{margin:.35rem 0 0;color:var(--muted)}
+.as-form{display:grid;gap:1rem;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;background:var(--surface)}
+.as-form .lb,.as-form legend{font-weight:700;display:block;margin-bottom:.4rem}
+.as-form .lb b,.as-form legend b{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem;margin-right:.4rem}
+.as-form .lb small{font-weight:400;color:var(--muted)}
+.as-form fieldset{border:0;margin:0;padding:0}
+.as-form select,.as-form input[type=tel],.as-form input[type=text],.as-form textarea{width:100%;min-height:48px;font-size:17px;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.as-form textarea{min-height:6rem;resize:vertical}
+.as-opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.as-opts label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.35rem .8rem;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:#1a1a1a;cursor:pointer}
+.as-opts input{width:1.1rem;height:1.1rem;margin:0}
+.as-two{display:grid;gap:.8rem;grid-template-columns:1fr}
+@media(min-width:40rem){.as-two{grid-template-columns:1fr 1fr}}
+.as-form .agree{display:flex;gap:.5rem;align-items:flex-start;margin-top:.6rem;font-size:.92rem}
+.as-form .agree input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none}
+.as-urg{border:2px solid #b3261e;background:#fdecea;color:#5c0d08;border-radius:var(--r);padding:.8rem 1rem}
+.as-urg p{margin:.3rem 0}
+.as-send{min-height:52px;font-size:17px;width:100%}
+.as-msg{min-height:1.4em;margin:0;font-size:.95rem;color:var(--muted)}
+.as-msg.bad{color:#b3261e;font-weight:600}
+.as-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.as-done{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;background:var(--accent-soft)}
+.as-done p{margin:.4rem 0 0}
+.as-done .as-warn{color:#8a1c14;font-weight:600}
+</style>
+<style id="bk-css">
+.bk-urgent{border:2px solid #b3261e;background:var(--surface);border-radius:var(--r);padding:1rem;display:grid;gap:.75rem}
+.bk-urgent h2{font-size:1.15rem;color:#8a1c14;margin:0}
+.bk-urgent p{margin:0}
+.bk-urgent .btn{background:#b3261e;width:100%;min-height:56px;font-size:18px}
+.bk-urgent .btn:hover{background:#8a1c14}
+.bk-uopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.bk-uopts button{min-height:48px;border:1.5px solid #e3b4af;background:#fdf3f2;color:#5c0d08;border-radius:10px;font:600 15px/1.3 inherit;padding:.4rem .6rem;cursor:pointer;text-align:center}
+.bk-say{border-left:4px solid #b3261e;background:#fdecea;color:#5c0d08;border-radius:var(--r);padding:.9rem 1rem;display:grid;gap:.5rem}
+.bk-say p{margin:0}
+.bk-say:focus{outline:3px solid #b3261e;outline-offset:2px}
+.bk-call{background:#b3261e!important}
+.bk-form{display:grid;gap:1.5rem;border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;background:var(--surface)}
+.bk-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.bk-form legend,.bk-form .lb{font-weight:700;display:block;margin-bottom:.5rem;padding:0}
+.bk-form legend b,.bk-form .lb b{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem;margin-right:.4rem}
+.bk-form .lb small,.bk-form legend small{font-weight:400;color:var(--muted)}
+.bk-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.bk-opts label,.bk-days label,.bk-parts label{position:relative;display:block;cursor:pointer}
+.bk-opts input,.bk-days input,.bk-parts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bk-opts span,.bk-days span,.bk-parts span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.1rem;min-height:52px;padding:.45rem .5rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#1a1a1a;text-align:center;font-weight:600;line-height:1.3}
+.bk-opts input:checked+span,.bk-days input:checked+span,.bk-parts input:checked+span{border-color:var(--accent);background:var(--accent);color:#fff}
+.bk-opts input:focus-visible+span,.bk-days input:focus-visible+span,.bk-parts input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.bk-days{display:grid;grid-auto-flow:column;grid-auto-columns:7.2rem;gap:.5rem;overflow-x:auto;padding:.2rem .1rem .6rem;scroll-snap-type:x mandatory}
+.bk-days label{scroll-snap-align:start}
+.bk-parts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
+.bk-parts p{grid-column:1/-1;margin:0}
+.bk-opts label:focus-within,.bk-days label:focus-within,.bk-parts label:focus-within{outline:none}
+.bk-parts small,.bk-days small{font-weight:500;font-size:.8rem;opacity:.85}
+.bk-days .off span,.bk-parts .off span{background:#eceff2;color:#5f6b76;border-style:dashed}
+.bk-note{font-size:.9rem;color:var(--muted);margin:.5rem 0 0}
+.bk-form select,.bk-form input[type=tel],.bk-form textarea{width:100%;min-height:48px;font-size:17px;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#1a1a1a;box-sizing:border-box}
+.bk-form textarea{min-height:5.5rem;resize:vertical}
+.bk-form input[type=file]{font-size:15px;max-width:100%}
+.bk-form .agree{display:flex;gap:.5rem;align-items:flex-start;margin-top:.7rem;font-size:.92rem}
+.bk-form .agree input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none}
+.bk-send{min-height:56px;font-size:18px;width:100%}
+.bk-msg{min-height:1.4em;margin:0;font-size:.95rem;color:var(--muted)}
+.bk-msg.bad{color:#b3261e;font-weight:600}
+.bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bk-done{border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;background:var(--accent-soft);display:grid;gap:.6rem}
+.bk-done p{margin:0}
+.bk-done:focus{outline:3px solid var(--accent);outline-offset:2px}
+.bk-steps{margin:0;padding-left:1.3rem;display:grid;gap:.5rem}
+@media(min-width:48rem){.bk-opts{grid-template-columns:repeat(3,1fr)}.bk-uopts{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bk-days .off span,:root:not([data-theme="light"]) .bk-parts .off span{background:#2a3642;color:#c3ccd5}}
+</style>
+</head>
+<body class="v2">
+<div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">중앙난방 보일러총판</a>
+  <nav class="nav" aria-label="주요 메뉴"><a href="../products/index.html">제품관</a><a href="../replace/index.html">보일러 교체</a><a href="../errors/index.html">에러코드</a><a href="../services/remodel/index.html">욕실·배관</a><a href="../cases/index.html">시공사례</a><a href="../wholesale/index.html">업체 공급</a><a href="../register/index.html">정품등록</a><a data-enh="blog" href="../blog/index.html">현장 일지</a></nav>
+  <a class="shoplink" data-enh="login" href="../login/index.html">로그인</a>
+  <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
+  <a class="btn" href="../replace/index.html">3분 견적</a>
+</div></header>
+<main><nav class="wrap label crumb" aria-label="경로" style="text-transform:none;letter-spacing:0;padding-bottom:.5rem"><a href="../index.html">홈</a> / <span aria-current="page">방문 예약</span></nav>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chn-boiler.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "방문 예약", "item": "https://chn-boiler.pages.dev/booking/"}]}</script>
+<div class="wrap stack" style="gap:1.25rem;max-width:44rem">
+<section class="bk-urgent" aria-labelledby="bk-u-h" style="padding-block:1rem;border-top:2px solid #b3261e"><h2 id="bk-u-h">이런 경우는 예약 말고 지금 전화</h2>
+<a class="btn" href="tel:1577-9450">지금 전화 1577-9450</a>
+<p>가스 냄새·일산화탄소 경보·아래층까지 새는 누수·동파는 기다리면 위험하거나 피해가 커집니다. 해당하면 눌러서 먼저 할 일을 보세요.</p>
+<div class="bk-uopts"><button type="button" data-urgent="gas">가스 냄새</button><button type="button" data-urgent="co">일산화탄소 경보기가 울림</button><button type="button" data-urgent="leak">물이 새서 아래층까지</button><button type="button" data-urgent="freeze">얼어서 물·난방이 멈춤(동파)</button></div>
+<div class="bk-say" id="bk-urgent-say" role="alert" tabindex="-1" hidden></div></section>
+<div class="stack" style="gap:.5rem"><p class="label">온라인 방문 예약</p><h1>보일러 방문 예약</h1>
+<p class="lead">증상 → 날짜·오전/오후 → 연락처. 1분이면 됩니다. 고르신 시간은 <b>예약 요청</b>이고, 사무실이 전화로 확정합니다.</p></div>
+<form class="bk-form" data-site="chongpan" data-dbsite="chongpan" data-phone="1577-9450" novalidate>
+<fieldset><legend><b>1</b>어떤 일인가요?</legend><div class="bk-opts" id="bk-sym"></div></fieldset>
+<fieldset><legend><b>2</b>언제 오면 될까요?</legend><div class="bk-days" id="bk-days" role="group" aria-label="날짜"></div>
+<div class="bk-parts" id="bk-parts" role="group" aria-label="오전·오후"></div><p class="bk-note" id="bk-slot-note" aria-live="polite"></p></fieldset>
+<div><label class="lb" for="bk-region"><b>3</b>지역</label><select id="bk-region" name="region" autocomplete="address-level2"><option value="">구·시를 고르세요</option><optgroup label="서울"><option value="서울 강남구">강남구</option><option value="서울 강동구">강동구</option><option value="서울 강북구">강북구</option><option value="서울 강서구">강서구</option><option value="서울 관악구">관악구</option><option value="서울 광진구">광진구</option><option value="서울 구로구">구로구</option><option value="서울 금천구">금천구</option><option value="서울 노원구">노원구</option><option value="서울 도봉구">도봉구</option><option value="서울 동대문구">동대문구</option><option value="서울 동작구">동작구</option><option value="서울 마포구">마포구</option><option value="서울 서대문구">서대문구</option><option value="서울 서초구">서초구</option><option value="서울 성동구">성동구</option><option value="서울 성북구">성북구</option><option value="서울 송파구">송파구</option><option value="서울 양천구">양천구</option><option value="서울 영등포구">영등포구</option><option value="서울 용산구">용산구</option><option value="서울 은평구">은평구</option><option value="서울 종로구">종로구</option><option value="서울 중구">중구</option><option value="서울 중랑구">중랑구</option></optgroup><optgroup label="경기"><option value="경기 가평군">가평군</option><option value="경기 고양시">고양시</option><option value="경기 과천시">과천시</option><option value="경기 광명시">광명시</option><option value="경기 광주시">광주시</option><option value="경기 구리시">구리시</option><option value="경기 군포시">군포시</option><option value="경기 김포시">김포시</option><option value="경기 남양주시">남양주시</option><option value="경기 동두천시">동두천시</option><option value="경기 부천시">부천시</option><option value="경기 성남시">성남시</option><option value="경기 수원시">수원시</option><option value="경기 시흥시">시흥시</option><option value="경기 안산시">안산시</option><option value="경기 안성시">안성시</option><option value="경기 안양시">안양시</option><option value="경기 양주시">양주시</option><option value="경기 양평군">양평군</option><option value="경기 여주시">여주시</option><option value="경기 연천군">연천군</option><option value="경기 오산시">오산시</option><option value="경기 용인시">용인시</option><option value="경기 의왕시">의왕시</option><option value="경기 의정부시">의정부시</option><option value="경기 이천시">이천시</option><option value="경기 파주시">파주시</option><option value="경기 평택시">평택시</option><option value="경기 포천시">포천시</option><option value="경기 하남시">하남시</option><option value="경기 화성시">화성시</option></optgroup><optgroup label="인천"><option value="인천 강화군">강화군</option><option value="인천 계양구">계양구</option><option value="인천 남동구">남동구</option><option value="인천 동구">동구</option><option value="인천 미추홀구">미추홀구</option><option value="인천 부평구">부평구</option><option value="인천 서구">서구</option><option value="인천 연수구">연수구</option><option value="인천 옹진군">옹진군</option><option value="인천 중구">중구</option></optgroup><optgroup label="그 밖"><option value="기타 지역">그 밖의 지역</option></optgroup></select></div>
+<div><label class="lb" for="bk-phone"><b>4</b>연락처</label><input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+<label class="agree"><input type="checkbox" data-consent><span>연락처 수집·이용 동의(이 예약 연락에만 씀) · <a href="../privacy/index.html">개인정보처리방침</a></span></label></div>
+<div><label class="lb" for="bk-msg">더 알려 주실 것 <small>(선택 — 에러코드, 언제부터 등. 이름·동호수는 적지 마세요)</small></label><textarea id="bk-msg" name="message" maxlength="300"></textarea></div>
+<div><label class="lb" for="bk-photo">사진 <small>(선택 — 보일러 이름표·에러 화면)</small></label><input id="bk-photo" type="file" accept="image/*" multiple><p class="bk-note" id="bk-photo-n" aria-live="polite"></p></div>
+<div class="bk-hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn bk-send" type="submit">예약 요청 보내기</button><p class="bk-msg" aria-live="polite"></p>
+<a class="btn ghost bk-fallcall" href="tel:1577-9450" hidden>전화 1577-9450</a></form>
+<section style="padding-block:1rem"><h2>예약 뒤 진행</h2><ol class="bk-steps"><li><b>사무실 확인 전화</b> — 증상을 다시 여쭙고 도착 시간을 확정합니다.</li><li><b>방문</b> — 확정한 날 오전 또는 오후에 기사가 갑니다.</li><li><b>비용 먼저</b> — 작업 전에 비용을 말씀드리고, 동의하시기 전에는 진행하지 않습니다.</li></ol>
+<p class="bk-note">접수만 받고 결제는 받지 않습니다. 문자·알림이 자동으로 가지 않습니다.</p></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <strong>중앙난방 보일러총판</strong>
+  
+  <span>상호 중앙난방시설관리 · 대표 송보랑</span>
+  <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
+  <span>대표번호 1577-9450 · 출동 서울·경기·인천 전 지역</span>
+  <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
+  <span><a href="../about/index.html">회사소개</a> · <a href="../faq/index.html">자주 묻는 질문</a> · <a href="../privacy/index.html"><b>개인정보처리방침</b></a> · <a href="../cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
+  <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
+</div></footer>
+<div class="dock" role="navigation" aria-label="빠른 상담"><a class="sub" href="tel:1577-9450">전화</a><a class="main" href="#bk-sym">예약하기</a></div>
+
+<script src="/static/site-slots.js" defer></script>
+<script type="module" src="/static/booking.js"></script>
+</body>
+</html>
