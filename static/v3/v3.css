@@ -123,7 +123,7 @@ body.v3 {
 /* ---------- 2. 히어로 공통 + 키네틱 타이포 ---------- */
 .v3-hero { position: relative; padding: var(--s6) 0 var(--s5); overflow: clip; }
 @media (min-width: 1024px) { .v3-hero { padding: var(--s7) 0 var(--s7); min-height: min(86vh, 860px); display: flex; align-items: center; } }
-.v3-hero .v3-wrap { position: relative; display: grid; gap: var(--s5); align-items: center; }
+.v3-hero .v3-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); align-items: center; }
 @media (min-width: 1024px) { .v3-hero .v3-wrap { grid-template-columns: 1.05fr 1fr; gap: var(--s6); } }
 .v3-kinetic { font-size: clamp(38px, 7.2vw, 88px); font-weight: 800; letter-spacing: -.045em; line-height: 1.08; margin: 0; }
 .v3-kinetic .ln { display: block; overflow: clip; padding-bottom: .04em; }
@@ -172,6 +172,9 @@ body.v3 {
 
 /* ---------- 4. 서울 격자 지도 .v3-gumap (25개 구, 7칸 × 5줄) ---------- */
 .v3-gumap { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; position: relative; }
+/* 작은 휴대폰(320px): 칸이 글자 폭에 밀려 화면 밖으로 나가지 않게 — 칸 최소폭 0, 지도 상자 안쪽 여백·칸 사이 줄임 (12/9 4호기) */
+.v3-gu { min-width: 0; }
+@media (max-width: 374px) { .v3-gumap { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .v3-hero--b .v3-hero-side { padding: var(--s2); } .v3-gu { letter-spacing: -.06em; } }
 .v3-gu { grid-column: calc(var(--c) + 1); grid-row: calc(var(--r) + 1); aspect-ratio: 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: clamp(10px, 1.7vw, 13px); font-weight: 650; line-height: 1.15; letter-spacing: -.03em; background: var(--tile-off); color: var(--muted); border: 1px solid var(--line); transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
 .v3-gu[data-on] { background: var(--accent-strong); color: #fff; border-color: transparent; }
 .js .v3-gumap:not(.is-on) .v3-gu[data-on] { background: var(--tile-off); color: var(--muted); border-color: var(--line); }
