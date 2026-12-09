@@ -121,6 +121,8 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 .foot strong { color: var(--ftr-strong); font-size: 17px; font-weight: 750; }
 .v2 .foot a { color: var(--ftr-ink); }
 .v2 .foot b { color: var(--ftr-strong); }
+/* 12/10 0-2: 휴대폰에서 바닥글 링크 줄(회사소개·자주 묻는 질문…)이 17px 높이로 붙어 있어 손가락으로 누르기 어려움 → 누르는 칸만 세로로 넓힘(글자·색 그대로) */
+@media (max-width: 760px) { .v2 .foot span:not(.grp) a { display: inline-block; padding-block: 8px; } }
 
 /* 12) 모바일 하단 고정 바 — 높이 64px + 안전영역 */
 .v2 .dock { background: var(--hdr-bg-scrolled); border-top-color: var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px); }
