@@ -105,6 +105,7 @@ body.v2 {
 .hdr .wrap { height: 100%; display: flex; align-items: center; gap: var(--s3); }
 .hdr-logo { font-weight: 750; font-size: 19px; letter-spacing: -.03em; color: var(--ink) !important; text-decoration: none !important; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .hdr-logo img { width: 28px; height: 28px; }
+.hdr-logo { min-height: 44px; }   /* 12/9 OV4: 누름 칸 44px */
 .hdr-nav { display: none; margin-left: auto; gap: 4px; }
 .hdr-nav a { color: var(--ink); text-decoration: none; font-size: 16px; font-weight: 550; padding: 8px 14px; border-radius: 8px; }
 .hdr-nav a:hover, .hdr-nav a[aria-current="page"] { background: var(--surface); }
@@ -267,7 +268,7 @@ body.v2 {
 .ftr .ftr-top { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); justify-content: space-between; margin-bottom: var(--s3); font-size: 15px; }
 .ftr .ftr-name { font-weight: 750; font-size: 17px; color: var(--ftr-strong); }
 .ftr .ftr-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-.ftr .ftr-links a { text-decoration: none; font-weight: 600; }
+.ftr .ftr-links a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 44px; }   /* 12/9 OV4: 누름 칸 44px */
 .ftr dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; }
 .ftr dt { color: var(--ftr-ink); opacity: .85; }
 .ftr dd { margin: 0; }

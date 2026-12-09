@@ -155,3 +155,12 @@ body.v2 { background: var(--bg); color: var(--ink); }
   .v2 .top .nav::-webkit-scrollbar { display: none; }
   .v2 .top .nav a { white-space: nowrap; font-size: 15px; }
 }
+
+/* 16) 작은 휴대폰 누름 칸 44px (12/9 5호기 OV4 — OV3 남은 것)
+   목록 한 줄짜리 링크(참고한 곳·출처·연락처 칸), 제품 쪽 브랜드 칩, 지역 안내 링크가 높이 17~25px 로 손가락에 작던 것.
+   글자 크기·색은 그대로 두고 누르는 높이만 44px 로. 문장 속 링크는 건드리지 않음(목록·칸에 링크 하나만 있을 때만). */
+.v2 li > a:only-child,
+.v2 dd > a:only-child,
+.v2 li > span > a[href^="tel:"]:only-child,
+.v2 p.lead > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+.v2 .row:has(> a.chip) > .chip { display: inline-flex; align-items: center; min-height: 44px; }
