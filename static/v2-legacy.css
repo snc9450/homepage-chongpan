@@ -115,6 +115,8 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 .lf .opts input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .v2 .lf .prog i.on { background: var(--accent-strong); }
 .v2 .eform input { font-family: var(--mono); }
+/* 에러코드 찾기 결과 개수: 제목용 자간(.16em) 때문에 '3 3 개'로 벌어져 보이던 것 → 보통 글자 간격·차분한 색 */
+.v2 .eform #ef-n { letter-spacing: 0; font-size: 14px; font-weight: 500; color: var(--muted); align-self: flex-end; padding-bottom: 14px; margin-bottom: 0; }
 
 /* 11) 바닥글 — 남색 바탕, 작은 글씨도 대비 유지 */
 .v2 .foot { background: var(--ftr-bg); color: var(--ftr-ink); border-top: 0; font-size: 14px; line-height: 1.7; padding-top: var(--s6); }
