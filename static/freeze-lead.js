@@ -2,7 +2,8 @@
    묻는 순서는 docs/동파_접수_대응.md 1번과 같음: 찬물 → 온수·난방 → 물 샘(🔴) → 어느 배관 → 사진 3장 → 연락처.
    → Supabase leads (payload.type 'freeze', M4 긴급도 함께 저장). 설정이 비면 /api/lead, 그것도 안 되면 전화 안내.
    물이 샌다고 고르면 '배관 터짐 의심' 으로 적혀 urgency-lib 이 🔴 로 분류 → 쓰는 중에 밸브 잠그기·전화 안내.
-   금액은 이 화면에서 말하지 않음(대표님 금액표 결정 전).
+   금액: 12/9 대표님 결정 — 콘텐츠·FAQ 에선 설명하지 않고, 접수가 된 뒤 완료 화면에서만 해빙 비용 기준을 보여 줌
+   (집: 라인당 평균 15만원부터~ / 상가: 20~25만원부터~). 밤(21~8시)·일요일 접수는 '영업 시작하면 바로 연락' 안내.
    사진: 지금은 올리는 곳이 없어(저장소 버킷 결정 전) '담당자 연락 때 받음' 안내만. config.js 의 kakaoChannelUrl 이
    채워지면 접수 뒤 '카카오톡으로 사진 보내기' 버튼이 나타남.
    원본: sites/chongpan/static/freeze-lead.js — tools/build_freeze.py 가 bonsa 로 그대로 복사함. bonsa 쪽을 직접 고치지 마세요. */
@@ -51,6 +52,8 @@
     return {
       topic: "동파 접수",
       region: F("region").value,
+      place: one("place"),
+      address: (F("addr") ? F("addr").value.trim().slice(0, 80) : ""),
       cold_water: one("cold"),
       not_working: one("what"),
       leak: leak,
@@ -97,10 +100,16 @@
                    referrer: document.referrer, utm, track: (window.LeadTrack ? window.LeadTrack.get() : {}),
                    data: d, agree: true, urgency: u ? { level: u.level, reasons: u.reasons.map(r => r.key) } : undefined });
       const kakao = ((window.ONLOOP || {}).kakaoChannelUrl || "").trim();
+      const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+      const night = now.getDay() === 0 || now.getHours() >= 21 || now.getHours() < 8;
+      const shop = d.place === "상가·사무실";
+      const price = shop ? "상가 해빙 비용: 평균 <b>20~25만원부터~</b>" : "해빙 비용: 라인당 평균 <b>15만원부터~</b>" + (d.place ? "" : " (상가는 20~25만원부터~)");
       const box = document.createElement("div");
       box.className = "fz-done"; box.setAttribute("role", "status");
       box.innerHTML = "<strong>동파 접수가 되었습니다.</strong>"
-        + (red ? "<p class=\"fz-warn\">물이 새면 수도 밸브를 잠그고 기다리지 말고 바로 전화 주세요: <a href=\"tel:" + phone + "\">" + phone + "</a></p>" : "")
+        + (night ? "<p>지금은 영업시간 밖입니다. <b>영업을 시작하면 바로 순서대로</b> 연락드립니다.</p>" : "<p>담당자가 순서대로 연락드립니다.</p>")
+        + "<p class=\"fz-price\">" + price + "<br><small>보온재·배관·보일러 부품이 필요하면 방문 확인 뒤 먼저 안내드리고, 동의하시기 전에는 진행하지 않습니다.</small></p>"
+        + (red ? "<p class=\"fz-warn\">물이 새면 수도 밸브를 잠그고 기다리지 말고 바로 전화 주세요: <a href=\"tel:" + phone + "\">" + phone + "</a>" + (night ? "<br><small>밤에는 야간 당직이 있으면 출동하고, 없으면 다음 날 첫 순서로 갑니다.</small>" : "") + "</p>" : "")
         + "<p>담당자가 연락드릴 때 <b>사진 3장</b>(보일러 전체 · 보일러 아래 배관 · 언 곳으로 보이는 배관)을 받습니다. 미리 찍어 두시면 방문 전에 원인을 좁혀 드립니다.</p>"
         + (/^https:\/\//.test(kakao) ? "<p><a class=\"btn\" href=\"" + kakao.replace(/"/g, "") + "\" rel=\"noopener\" target=\"_blank\">카카오톡으로 사진 3장 보내기</a></p>" : "")
         + "<p>기다리시는 동안: 끓는 물·불로 녹이지 마시고, 보일러 전원은 켜 두세요.</p>";
