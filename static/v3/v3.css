@@ -253,7 +253,9 @@ body.v3 {
 @media (prefers-reduced-motion: reduce) {
   :root { --heat: 1; }
   @view-transition { navigation: none; }
-  .v3 *, .v3 *::before, .v3 *::after { animation: none !important; transition: none !important; }
+  /* body 가 .v3 가 아닌 v2 쪽에 부품만 넣은 경우(V3~V5 적용)도 멈추게 — v3- 부품과 그 안 전부 */
+  :is(.v3, [class*="v3-"]) *, :is(.v3, [class*="v3-"]) *::before, :is(.v3, [class*="v3-"]) *::after,
+  [class*="v3-"], [class*="v3-"]::before, [class*="v3-"]::after { animation: none !important; transition: none !important; }
   .v3-hero[data-heat] { --heat: 1; }
   .js .v3-reveal { opacity: 1; transform: none; }
   .js .v3-gumap:not(.is-on) .v3-gu[data-on] { background: var(--accent-strong); color: #fff; border-color: transparent; }
