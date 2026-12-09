@@ -43,6 +43,9 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 .nav a { font-size: 16px; font-weight: 550; color: var(--ink); }
 .v2 .nav a:hover { color: var(--accent-ink); }
 .v2 .shoplink { color: var(--accent-ink); }
+/* 3-1) 손가락 누름 칸 44px (12/9 3호기, app_small_check --site: 머리줄 상호·로그인·띠 전화·'더 보기'·바닥 회사 소개가 30~43px) */
+.v2 .top .brand, .v2 .shoplink, .v2 .strip a, .v2 a.more, .v2 .foot .grp a { display: inline-flex; align-items: center; min-height: 44px; }
+.v2 .shoplink { min-width: 44px; justify-content: center; }
 
 /* 4) 버튼 (알약 모양 금지, 반경 10px, 흰 글씨 대비 AA) */
 .v2 .btn, .v2 .x-btn { min-height: 48px; border-radius: var(--r-btn); font: 650 16px/1.2 var(--font); padding: 0 22px; background: var(--accent-strong); color: #fff; border: 1.5px solid transparent; text-decoration: none; }
