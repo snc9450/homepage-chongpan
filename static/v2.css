@@ -278,6 +278,10 @@ body.v2 {
 .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--hdr-bg-scrolled); border-top: 1px solid var(--line); min-height: var(--mbar-h); }
 .mbar .btn { min-height: 48px; padding: 0 12px; font-size: 16px; }
 @media (min-width: 1024px) { .mbar { display: none; } }
+/* 키보드(Tab)로 옮긴 링크·칸이 아래 고정 막대(.mbar 빠른 연락 · .dock 빠른 상담)에 가리지 않게 — 막대가 보이는 폭에서만 아래 스크롤 여백
+   (12/11 SITE-Tab, tools/qa/site_focus_check.js: 375 에서 가려짐 281 → 0. WCAG 2.4.11) */
+@media (max-width: 1023px) { html:has(.mbar) { scroll-padding-bottom: calc(var(--mbar-h) + 24px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 760px) { html:has(.dock) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---------- 등장 효과 (움직임 줄이기 존중) ---------- */
 @media (prefers-reduced-motion: no-preference) {
