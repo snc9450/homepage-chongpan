@@ -139,7 +139,13 @@
         sel.setAttribute("aria-describedby", box.id);
       }
       sel.addEventListener("change", show);
+      sel.addEventListener("input", show);
+      // 뒤로 가기·새로 고침 때 브라우저가 고른 값을 되살려도 change 가 오지 않음 → 몇 번 다시 확인
+      window.addEventListener("pageshow", function () { show(); setTimeout(show, 300); });
+      window.addEventListener("load", function () { setTimeout(show, 300); });
+      if (form) form.addEventListener("reset", function () { setTimeout(show, 0); });
       show();
+      setTimeout(show, 300);
     })(sels[i]);
     if (!document.getElementById("u1a-area-css")) {
       var s = document.createElement("style");
