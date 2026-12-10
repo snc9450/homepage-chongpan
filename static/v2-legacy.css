@@ -30,6 +30,8 @@
 body.v2 { background: var(--bg); color: var(--ink); }
 .v2 .lead { font-size: 1.06em; }
 .v2 .label { font: 600 13px/1.4 var(--font); letter-spacing: .16em; color: var(--accent-ink); }
+/* 표·목록 아래 안내 문장(상표·'점검 후 안내' 등)은 제목 꼬리표가 아니라 작은 회색 글 — 12/10 18시 0-2 */
+.v2 .label.fine { display: block; font: 400 14px/1.6 var(--font); letter-spacing: 0; text-transform: none; color: var(--muted); max-width: 68ch; }
 .v2 .prose p, .v2 .prose li { max-width: 68ch; }
 .v2 h1 { letter-spacing: -.035em; }
 .v2 h2 { letter-spacing: -.025em; }
