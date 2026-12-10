@@ -103,8 +103,56 @@
     }
   }
 
+  // U1a — 지역 칸에서 '그 밖의 지역'(서울·경기·인천 밖)을 고르면 접수 전에 안내 한 줄.
+  // 막지 않는다(신청은 그대로 받음). 가스 냄새는 지역과 상관없이 먼저 할 일. 설정값과 상관없이 늘 붙임.
+  var OUT_AREA = "기타 지역";
+  function areaNote() {
+    var sels = document.querySelectorAll("select");
+    for (var i = 0; i < sels.length; i++) (function (sel) {
+      if (sel.getAttribute("data-area-note") || !sel.querySelector('option[value="' + OUT_AREA + '"]')) return;
+      sel.setAttribute("data-area-note", "1");
+      var form = sel.form || sel.closest("form");
+      var ph = (form && form.getAttribute("data-phone")) || "1577-9450";
+      var box = document.createElement("p");
+      box.className = "area-note";
+      box.id = (sel.id || "area" + i) + "-note";
+      box.setAttribute("role", "status");
+      box.hidden = true;
+      sel.insertAdjacentElement("afterend", box);
+      function show() {
+        var out = sel.value === OUT_AREA;
+        if (out === !box.hidden) return;
+        box.hidden = !out;
+        box.textContent = "";
+        if (!out) { sel.removeAttribute("aria-describedby"); return; }
+        var b = document.createElement("b");
+        b.textContent = "서울·경기·인천 밖이신가요?";
+        box.appendChild(b);
+        box.appendChild(document.createTextNode(" 출장 가능 여부를 먼저 확인해 전화드려요. 신청은 그대로 보내셔도 됩니다. 바로 묻고 싶으면 "));
+        var a = document.createElement("a");
+        a.href = "tel:" + ph; a.textContent = "전화 " + ph;
+        box.appendChild(a);
+        var g = document.createElement("span");
+        g.className = "area-note-gas";
+        g.textContent = "가스 냄새가 나면 지역과 상관없이 밸브를 잠그고 창문을 연 뒤 119·도시가스 회사에 먼저 연락하세요.";
+        box.appendChild(g);
+        sel.setAttribute("aria-describedby", box.id);
+      }
+      sel.addEventListener("change", show);
+      show();
+    })(sels[i]);
+    if (!document.getElementById("u1a-area-css")) {
+      var s = document.createElement("style");
+      s.id = "u1a-area-css";
+      s.textContent = ".area-note{margin:.5rem 0 0;padding:.65rem .8rem;border:1px solid var(--line,#d9d9d9);border-left:4px solid var(--accent,#c2410c);border-radius:10px;background:var(--surface,#fff);color:var(--ink,#1a1a1a);font-size:15px;line-height:1.55}" +
+        ".area-note a{font-weight:700;color:inherit;text-decoration:underline}.area-note-gas{display:block;margin-top:.35rem;color:var(--muted,#555)}";
+      document.head.appendChild(s);
+    }
+  }
+
   function start() {
     booking();
+    areaNote();
     if (window.ONLOOP) { run(); return; }
     var have = document.querySelector('script[src*="static/config.js"]');
     if (have) { have.addEventListener("load", run); setTimeout(run, 1500); return; }
