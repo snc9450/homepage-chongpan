@@ -240,7 +240,8 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .s1-steps b{font-size:1.05rem;color:var(--ink,#0e1a33)}
 .s1-steps span{color:var(--muted,#4a5468);line-height:1.65;font-size:.97rem}
 .s1-steps .s1-more{font-size:.85rem;color:var(--muted,#4a5468);margin:.8rem 0 0}
-.s1-map .s1-tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:30rem}
+.s1-map .s1-tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:30rem}
+@media (max-width:300px){.s1-map .s1-tiles{gap:2px}.s1-map .s1-tiles span{font-size:.625rem;word-break:break-all;padding:1px}}
 .s1-map .s1-tiles span{aspect-ratio:1;display:grid;place-items:center;text-align:center;border-radius:6px;background:var(--card,#fff);border:1px solid var(--line-strong,#bbb);color:var(--ink,#0e1a33);font-size:clamp(.7rem,2.9vw,.8rem);font-weight:600;line-height:1.15;padding:2px;word-break:keep-all}
 .s1-map .s1-tiles span.o{background:var(--band,#0e1a33);color:#fff;border-color:var(--band,#0e1a33)}
 .s1-map .s1-tiles span.o i{display:block;font-style:normal;font-size:max(.85em,.625rem);opacity:.85}

@@ -257,7 +257,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .bk-urgent p{margin:0}
 .bk-urgent .btn{background:#b3261e;width:100%;min-height:56px;font-size:18px}
 .bk-urgent .btn:hover{background:#8a1c14}
-.bk-uopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.bk-uopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 .bk-uopts button{min-height:48px;border:1.5px solid #e3b4af;background:#fdf3f2;color:#5c0d08;border-radius:10px;font:600 15px/1.3 inherit;padding:.4rem .6rem;cursor:pointer;text-align:center}
 .bk-say{border-left:4px solid #b3261e;background:#fdecea;color:#5c0d08;border-radius:var(--r);padding:.9rem 1rem;display:grid;gap:.5rem}
 .bk-say p{margin:0}
@@ -268,7 +268,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .bk-form legend,.bk-form .lb{font-weight:700;display:block;margin-bottom:.5rem;padding:0}
 .bk-form legend b,.bk-form .lb b{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--accent);color:#fff;font-size:.85rem;margin-right:.4rem}
 .bk-form .lb small,.bk-form legend small{font-weight:400;color:var(--muted)}
-.bk-opts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.bk-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 .bk-opts label,.bk-days label,.bk-parts label{position:relative;display:block;cursor:pointer}
 .bk-opts input,.bk-days input,.bk-parts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .bk-opts span,.bk-days span,.bk-parts span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.1rem;min-height:52px;padding:.45rem .5rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#1a1a1a;text-align:center;font-weight:600;line-height:1.3}
@@ -276,7 +276,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .bk-opts input:focus-visible+span,.bk-days input:focus-visible+span,.bk-parts input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 .bk-days{display:grid;grid-auto-flow:column;grid-auto-columns:7.2rem;gap:.5rem;overflow-x:auto;padding:.2rem .1rem .6rem;scroll-snap-type:x mandatory}
 .bk-days label{scroll-snap-align:start}
-.bk-parts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.6rem}
+.bk-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.6rem}
 .bk-parts p{grid-column:1/-1;margin:0}
 .bk-opts label:focus-within,.bk-days label:focus-within,.bk-parts label:focus-within{outline:none}
 .bk-parts small,.bk-days small{font-weight:500;font-size:.8rem;opacity:.85}
@@ -284,7 +284,9 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .bk-note{font-size:.9rem;color:var(--muted);margin:.5rem 0 0}
 .bk-form select,.bk-form input[type=tel],.bk-form textarea{width:100%;min-height:48px;font-size:17px;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:#1a1a1a;box-sizing:border-box}
 .bk-form textarea{min-height:5.5rem;resize:vertical}
-.bk-form input[type=file]{font-size:15px;max-width:100%}
+.bk-form input[type=file]{font-size:15px;width:100%;max-width:100%}
+.bk-form>*{min-width:0}
+.bk-urgent .btn{white-space:normal;text-align:center}
 .bk-form .agree{display:flex;gap:.5rem;align-items:flex-start;margin-top:.7rem;font-size:.92rem}
 .bk-form .agree input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none}
 .bk-send{min-height:56px;font-size:18px;width:100%}
