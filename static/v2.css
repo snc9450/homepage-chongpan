@@ -286,6 +286,14 @@ body.v2 {
    함께 따라와 360px 화면의 55% 를 가리던 것: 머리줄은 맨 위에만 두고 따라오지 않게. '전화'는 아래 막대에 그대로 있음.
    (12/11 SITE-가로, tools/qa/site_landscape_check.js: 가림 쪽 253 → 0) */
 @media (orientation: landscape) and (max-height: 500px) { header.top { position: relative; top: auto; } }
+/* 큰 휴대폰 가로(갤럭시 780x360·아이폰 844x390·프로맥스 932x430): '빠른 상담' 막대(.dock)가 폭 760 기준이라 숨고
+   위 줄도 안 따라와 쪽 중간에서 전화·예약 단추가 하나도 안 보이던 것 — 손가락 화면 가로 모드면 폭과 상관없이 막대를 보임.
+   (12/11 SITE-가로 검사 5호기: 780~932 폭 쪽 중간 전화 0 → 1) */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  html body .dock { display: flex; }
+  html:has(.dock) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  html body:has(.dock) { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* ---------- 등장 효과 (움직임 줄이기 존중) ---------- */
 @media (prefers-reduced-motion: no-preference) {
