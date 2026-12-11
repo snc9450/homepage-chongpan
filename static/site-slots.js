@@ -69,10 +69,34 @@
     }
   }
 
+  // BIZ — 바닥글 '상호 · 대표' 줄 바로 아래 사업자 정보 한 줄(전자상거래 화면 표시용). 값은 config.js 의 bizNo·mailOrderNo(대표님이 채움).
+  //   bizNo: 사업자등록번호 '000-00-00000' 꼴만 / mailOrderNo: 통신판매업 신고번호(예 '제2026-서울금천-0000호' 꼴, 숫자 포함 4~40자)
+  //   꼴이 틀리면 표시하지 않고 콘솔에 안내만. 둘 다 비면 아무것도 안 바꿈(지금 화면 그대로).
+  var BIZ_RX = /^\d{3}-\d{2}-\d{5}$/;
+  var ORDER_RX = /^(?=.*\d)[0-9가-힣A-Za-z\-\s]{4,40}$/;
+  function bizInfo(no, order) {
+    if (no && !BIZ_RX.test(no)) { console.warn("[BIZ] bizNo 는 000-00-00000 꼴이어야 합니다 — 표시 안 함"); no = ""; }
+    if (order && (!ORDER_RX.test(order) || BANNED.test(order))) { console.warn("[BIZ] mailOrderNo 꼴이 맞지 않아 표시 안 함"); order = ""; }
+    if (!no && !order) return;
+    var w = document.querySelector("footer.foot .wrap, footer .wrap");
+    if (!w || w.querySelector(".biz-line")) return;
+    var parts = [];
+    if (no) parts.push("사업자등록번호 " + no);
+    if (order) parts.push("통신판매업 신고 " + order);
+    var s = document.createElement("span");
+    s.className = "biz-line";
+    s.textContent = parts.join(" · ");
+    var spans = w.querySelectorAll("span"), anchor = null;
+    for (var i = 0; i < spans.length; i++) if (/^\s*상호\s/.test(spans[i].textContent)) { anchor = spans[i]; break; }
+    if (anchor) anchor.insertAdjacentElement("afterend", s);
+    else { var grp = w.querySelector(".grp"); if (grp) w.insertBefore(s, grp); else w.appendChild(s); }
+  }
+
   function run() {
     var c = window.ONLOOP || {};
     var k = txt(c.kakaoChannelUrl), dl = txt(c.dealerLabel), op = txt(c.operatorLine);
     if (dl) console.warn("[W9] dealerLabel 은 쓰지 않습니다 — 중앙난방 사이트에는 대리점 표기를 내지 않습니다(대리점은 별도 사업자)");
+    bizInfo(txt(c.bizNo), txt(c.mailOrderNo));
     if (!k && !op) return; // 비어 있으면 지금 화면 그대로
     css();
     if (k) kakao(k);
