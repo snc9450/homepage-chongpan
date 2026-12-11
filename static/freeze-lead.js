@@ -114,7 +114,7 @@
         + "<p class=\"fz-price\">" + price + "<br><small>보온재·배관·보일러 부품이 필요하면 방문 확인 뒤 먼저 안내드리고, 동의하시기 전에는 진행하지 않습니다.</small></p>"
         + (red ? "<p class=\"fz-warn\">물이 새면 수도 밸브를 잠그고 기다리지 말고 바로 전화 주세요: <a href=\"tel:" + phone + "\">" + phone + "</a>" + (night ? "<br><small>밤에는 야간 당직이 있으면 출동하고, 없으면 다음 날 첫 순서로 갑니다.</small>" : "") + "</p>" : "")
         + "<p>담당자가 연락드릴 때 <b>사진 3장</b>(보일러 전체 · 보일러 아래 배관 · 언 곳으로 보이는 배관)을 받습니다. 미리 찍어 두시면 방문 전에 원인을 좁혀 드립니다.</p>"
-        + (/^https:\/\//.test(kakao) ? "<p><a class=\"btn\" href=\"" + kakao.replace(/"/g, "") + "\" rel=\"noopener\" target=\"_blank\">카카오톡으로 사진 3장 보내기</a></p>" : "")
+        + (/^https:\/\//.test(kakao) ? "<p><a class=\"btn\" href=\"" + kakao.replace(/"/g, "") + "\" rel=\"noopener\" target=\"_blank\">카카오톡으로 사진 3장 보내기<span class=\"sr-only\"> (새 창)</span></a></p>" : "")
         + "<p>기다리시는 동안: 끓는 물·불로 녹이지 마시고, 보일러 전원은 켜 두세요.</p>";
       form.replaceWith(box);
       box.scrollIntoView({ block: "center" });

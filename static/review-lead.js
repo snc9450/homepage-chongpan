@@ -83,7 +83,7 @@
       box.innerHTML = "<strong>후기 고맙습니다.</strong>"
         + (low ? "<p>불편을 드려 죄송합니다. 남겨 주신 내용을 보고 <b>담당자가 먼저 연락</b>드리겠습니다. 급하시면 <a href=\"tel:" + phone + "\">" + phone + "</a> 로 전화 주세요.</p>"
                : "<p>사무실이 시공 기록을 확인한 뒤" + (d.publish_ok ? " 대표가 보고 홈페이지에 올립니다(이름은 고르신 대로 가립니다)." : " 내부에서만 참고합니다.") + "</p>")
-        + (/^https:\/\//.test(kakao) ? "<p>시공 사진도 함께 보내 주시려면 <a class=\"btn ghost\" href=\"" + kakao.replace(/"/g, "") + "\" rel=\"noopener\" target=\"_blank\">카카오톡 채널로 사진 보내기</a></p>" : "")
+        + (/^https:\/\//.test(kakao) ? "<p>시공 사진도 함께 보내 주시려면 <a class=\"btn ghost\" href=\"" + kakao.replace(/"/g, "") + "\" rel=\"noopener\" target=\"_blank\">카카오톡 채널로 사진 보내기<span class=\"sr-only\"> (새 창)</span></a></p>" : "")
         + "<p>사용 중 불편한 점은 후기와 상관없이 언제든 <a href=\"tel:" + phone + "\">" + phone + "</a> 로 연락 주세요.</p>";
       form.replaceWith(box);
       box.scrollIntoView({ block: "center" });

@@ -150,7 +150,7 @@ function start() {
       + "<p><b>" + esc(dayLabel(f.day)) + " " + PART[f.part] + "</b> · " + esc(f.symptom) + "</p>"
       + "<p>아직 <b>확정 전</b>입니다. 사무실이 일정을 확인해 전화로 확정해 드립니다. 접수만 받고 결제는 받지 않습니다.</p>"
       + (f.photoCount && /^https:\/\//.test(k)
-        ? "<p>고르신 사진 " + f.photoCount + "장은 카카오톡 채널로 보내 주세요(연락처를 같이 적어 주시면 바로 찾습니다).</p><a class=\"btn\" href=\"" + esc(k) + "\" target=\"_blank\" rel=\"noopener\">카카오톡으로 사진 보내기</a>"
+        ? "<p>고르신 사진 " + f.photoCount + "장은 카카오톡 채널로 보내 주세요(연락처를 같이 적어 주시면 바로 찾습니다).</p><a class=\"btn\" href=\"" + esc(k) + "\" target=\"_blank\" rel=\"noopener\">카카오톡으로 사진 보내기<span class=\"sr-only\"> (새 창)</span></a>"
         : (f.photoCount ? "<p>사진은 확정 전화 때 받는 방법을 알려 드립니다.</p>" : ""))
       + "<p class=\"muted\">급해지면 기다리지 말고 <a href=\"tel:" + esc(PHONE) + "\">" + esc(PHONE) + "</a></p>";
     form.replaceWith(box);
