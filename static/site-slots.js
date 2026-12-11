@@ -32,7 +32,7 @@
       a.className = "sub kakao";
       a.href = url; a.target = "_blank"; a.rel = "noopener";
       a.textContent = "카톡";
-      a.setAttribute("aria-label", "카카오톡 상담(새 창)");
+      a.setAttribute("aria-label", "카톡 — 카카오톡 상담(새 창)"); // 보이는 글자 '카톡'을 이름 앞에(음성 조작 '카톡 누르기' — WCAG 2.5.3)
       var tel = d.querySelector('a[href^="tel:"]');
       if (tel && tel.nextSibling) d.insertBefore(a, tel.nextSibling); else if (tel) d.appendChild(a); else d.insertBefore(a, d.firstChild);
       d.classList.add("dock-3");
