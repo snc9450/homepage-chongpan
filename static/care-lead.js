@@ -4,6 +4,9 @@
    원본: sites/chongpan/static/care-lead.js — tools/build_care.py 가 bonsa 로 그대로 복사함. bonsa 쪽을 직접 고치지 마세요.
    ONLOOP(윤에스엔씨 구독 서비스)와 이름·데이터를 섞지 않음: 여기는 중앙난방 고객용 '정기점검'만. */
 (function () {
+  // 신호 약한 곳에서 접수 서버가 대답을 안 하면 12초 뒤 끊고 전화 안내로(상시④ 4호기 12/11, tools/qa/lead_timeout_check.js)
+  function tfetch(u,o,ms){if(!window.AbortController)return fetch(u,o);var a=new AbortController(),t=setTimeout(function(){a.abort()},ms||12000);o=o||{};o.signal=a.signal;return fetch(u,o).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+
   const form = document.querySelector("form.care-form");
   if (!form) return;
   if (!window.ONLOOP && !document.querySelector('script[src*="static/config.js"]')) {
@@ -24,13 +27,13 @@
     const c = window.ONLOOP || {};
     if (c.url && c.anon) {
       try {
-        const r = await fetch(c.url.replace(/\/$/, "") + "/rest/v1/leads", { method: "POST",
+        const r = await tfetch(c.url.replace(/\/$/, "") + "/rest/v1/leads", { method: "POST",
           headers: { apikey: c.anon, "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({ site: DBSITE, payload: body }) });
         if (r.ok) return "db";
       } catch (e) { /* 아래 /api/lead 로 */ }
     }
-    const r2 = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const r2 = await tfetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r2.ok) throw new Error(String(r2.status));
     return "api";
   }

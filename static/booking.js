@@ -5,6 +5,9 @@
    - 긴급(가스 냄새·일산화탄소·누수·동파)은 예약 대신 '지금 전화'. 자동 문자·결제 없음. 이름·동호수 안 받음. */
 import { URGENT, SYMPTOMS, PART, PART_HINT, wishDays, groupSlots, dayLabel, check, payload } from "/static/booking-lib.js";
 
+  // 신호 약한 곳에서 접수 서버가 대답을 안 하면 12초 뒤 끊고 전화 안내로(상시④ 4호기 12/11, tools/qa/lead_timeout_check.js)
+  function tfetch(u,o,ms){if(!window.AbortController)return fetch(u,o);var a=new AbortController(),t=setTimeout(function(){a.abort()},ms||12000);o=o||{};o.signal=a.signal;return fetch(u,o).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+
 const form = document.querySelector("form.bk-form");
 if (form) start();
 
@@ -64,7 +67,7 @@ function start() {
     const c = window.ONLOOP || {};
     if (c.url && c.anon) {
       try {
-        const r = await fetch(c.url.replace(/\/$/, "") + "/rest/v1/rpc/public_slots", {
+        const r = await tfetch(c.url.replace(/\/$/, "") + "/rest/v1/rpc/public_slots", {
           method: "POST", headers: { apikey: c.anon, "Content-Type": "application/json" },
           body: JSON.stringify({ p_site: SITE })
         });
@@ -97,13 +100,13 @@ function start() {
     const c = window.ONLOOP || {};
     if (c.url && c.anon) {
       try {
-        const r = await fetch(c.url.replace(/\/$/, "") + "/rest/v1/leads", { method: "POST",
+        const r = await tfetch(c.url.replace(/\/$/, "") + "/rest/v1/leads", { method: "POST",
           headers: { apikey: c.anon, "Content-Type": "application/json", Prefer: "return=minimal" },
           body: JSON.stringify({ site: SITE, payload: body }) });
         if (r.ok) return "db";
       } catch (e) { /* 아래 /api/lead */ }
     }
-    const r2 = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const r2 = await tfetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r2.ok) throw new Error(String(r2.status));
     return "api";
   }

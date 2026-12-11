@@ -1,17 +1,22 @@
 /* 다단계 상담 폼 → Supabase leads (공통 설정 chn-heating.pages.dev/static/config.js 의 공개 키로 '추가만')
    설정이 비어 있으면 예전처럼 /api/lead 로 보내고, 그것도 안 되면 전화 안내 */
 (function () {
+  // 신호 약한 곳에서 접수 서버가 대답을 안 하면 12초 뒤 끊고 전화 안내로(상시④ 4호기 12/11, tools/qa/lead_timeout_check.js)
+  function tfetch(u,o,ms){if(!window.AbortController)return fetch(u,o);var a=new AbortController(),t=setTimeout(function(){a.abort()},ms||12000);o=o||{};o.signal=a.signal;return fetch(u,o).then(function(r){clearTimeout(t);return r},function(e){clearTimeout(t);throw e})}
+
   if (!window.ONLOOP) { const sc = document.createElement("script"); sc.src = "https://chn-heating.pages.dev/static/config.js"; document.head.appendChild(sc); }
   const DBSITE = location.hostname.indexOf("chn-boiler") > -1 ? "chongpan" : "bonsa";
   async function save(body) {
     const c = window.ONLOOP || {};
     if (c.url && c.anon) {
-      const r = await fetch(c.url.replace(/\/$/, "") + "/rest/v1/leads", { method: "POST",
+      try {
+      const r = await tfetch(c.url.replace(/\/$/, "") + "/rest/v1/leads", { method: "POST",
         headers: { apikey: c.anon, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify({ site: DBSITE, payload: body }) });
       if (r.ok) return;
+      } catch (e) { /* 끊기거나 늦으면 아래 /api/lead 로 */ }
     }
-    const r2 = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const r2 = await tfetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r2.ok) throw new Error(r2.status);
   }
   // 긴급도(M4): 가스 냄새·일산화탄소·아래층 누수 낱말이 보이면 119·도시가스 신고 안내를 먼저 보여 줌 (분류만, 외부 전송 없음)
