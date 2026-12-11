@@ -1,0 +1,7 @@
+# 보안 머리말(SEC-헤더 12/11 4호기) — Cloudflare Pages 가 이 파일을 읽어 모든 쪽에 붙입니다.
+# 바꾸면 python3 tools/qa/security_headers_check.py 로 확인. 손님 정보·비밀값 넣지 않기.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
