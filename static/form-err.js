@@ -32,7 +32,7 @@
     if (grp) { var lg = grp.querySelector('legend'); if (lg && lg.nextSibling) grp.insertBefore(p, lg.nextSibling); else grp.insertBefore(p, grp.firstChild); }
     else { var w = el.closest('label'); (w && w.contains(el) ? w : el).insertAdjacentElement('afterend', p); }
     if (darkBg(p.parentElement)) p.classList.add('fe-dk');
-    [tgt, el].forEach(function (x) {
+    (tgt === el ? [el] : [tgt, el]).forEach(function (x) { // 같은 칸에 두 번 붙이지 않음(1호기 검사 12/11)
       x.setAttribute('aria-invalid', 'true'); x.setAttribute('data-fe', '1');
       var d = (x.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean); d.unshift(id); x.setAttribute('aria-describedby', d.join(' '));
     });
