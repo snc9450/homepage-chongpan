@@ -293,47 +293,43 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <!-- v2 --><link rel="stylesheet" href="/static/v2.css"><link rel="stylesheet" href="/static/v2-legacy.css">
 
 <link rel="stylesheet" href="/static/v3/v3.css"><script src="/static/v3/v3.js" defer></script><style id="v3-fix">:root{--wrap:1200px}.v3-hero .x-chips{margin-top:20px}.v3-hero .v3-kinetic{font-size:clamp(32px,4.6vw,60px)}.v3-hero{padding:28px 0 40px}.v3-hero .v3-wrap{gap:32px}.v3-pipe{max-width:440px}@media(max-width:1023px){.v3-pipe{max-width:300px}.v3-hero--b .v3-hero-side{padding:16px}}@media(min-width:1024px){.v3-hero{min-height:0;padding:64px 0}}</style>
-<meta name="theme-color" content="#0e1a33">
-</head>
-<body class="v2">
-<a class="skip" href="#main">본문 바로가기</a>
-<!-- fz-band:start (tools/build_freeze.py) -->
-<style id="fz-band-css">
-.fz-band{background:#dcebfa;color:#0e1a33;border-bottom:1px solid #b6cfe9}
-.fz-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .9rem;padding-block:.55rem}
-.fz-band p{margin:0;font-size:.95rem;line-height:1.45;word-break:keep-all}
-.fz-band p b{font-size:1.02rem}
-.fz-band p span{display:block;font-size:.88rem}
-.fz-band .fz-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem 1rem;border-radius:999px;background:#0e1a33;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
-.fz-band .fz-go:hover,.fz-band .fz-go:focus-visible{background:#1d3563}
-@media(max-width:480px){.fz-band .fz-go{width:100%}}
-@media(min-width:760px){.fz-band p span{display:inline;margin-left:.5rem}}
+<style id="s1-css">
+.s1{padding:3.5rem 0 1rem}
+.s1 .s1-in{width:min(var(--wrap,1200px),100% - 2.5rem);margin:0 auto}
+.s1 .s1-lab{display:inline-block;font:700 .8rem/1 var(--font,inherit);letter-spacing:.04em;color:var(--accent-ink,#0f6e66);margin:0 0 .8rem}
+.s1 h2.s1-core{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.4;letter-spacing:-.02em;margin:0 0 1.6rem;color:var(--ink,#0e1a33);max-width:24em;word-break:keep-all}
+.s1-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line,#ddd);border:1px solid var(--line,#ddd);border-radius:var(--r-card,14px);overflow:hidden;margin:0}
+.s1-stats div{background:var(--card,#fff);padding:1.25rem 1.2rem}
+.s1-stats dt{font-size:.9rem;color:var(--muted,#4a5468);margin:0 0 .35rem}
+.s1-stats dd{margin:0;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--ink,#0e1a33);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s1-stats dd small{font-size:.55em;font-weight:700;margin-left:.15em}
+.s1-note{font-size:.82rem;color:var(--muted,#4a5468);margin:.6rem 0 0;line-height:1.6}
+.s1-grid>*{min-width:0}
+.s1-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;margin-top:2.5rem;align-items:start}
+.s1-steps h3,.s1-map h3{font-size:1.15rem;margin:0 0 1rem;color:var(--ink,#0e1a33)}
+.s1-steps ol{list-style:none;margin:0;padding:0;counter-reset:s1}
+.s1-steps li{counter-increment:s1;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.2rem .9rem;padding:.85rem 0;border-top:1px solid var(--line,#ddd)}
+.s1-steps li:last-child{border-bottom:1px solid var(--line,#ddd)}
+.s1-steps li::before{content:counter(s1);grid-row:span 2;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--band,#0e1a33);color:#fff}
+.s1-steps b{font-size:1.05rem;color:var(--ink,#0e1a33)}
+.s1-steps span{color:var(--muted,#4a5468);line-height:1.65;font-size:.97rem}
+.s1-steps .s1-more{font-size:.85rem;color:var(--muted,#4a5468);margin:.8rem 0 0}
+.s1-map .s1-tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:30rem}
+@media (max-width:300px){.s1-map .s1-tiles{gap:2px}.s1-map .s1-tiles span{font-size:.625rem;word-break:break-all;padding:1px}}
+.s1-map .s1-tiles span{aspect-ratio:1;display:grid;place-items:center;text-align:center;border-radius:6px;background:var(--card,#fff);border:1px solid var(--line-strong,#bbb);color:var(--ink,#0e1a33);font-size:clamp(.7rem,2.9vw,.8rem);font-weight:600;line-height:1.15;padding:2px;word-break:keep-all}
+.s1-map .s1-tiles span.o{background:var(--band,#0e1a33);color:#fff;border-color:var(--band,#0e1a33)}
+.s1-map .s1-tiles span.o i{display:block;font-style:normal;font-size:max(.85em,.625rem);opacity:.85}
+.s1-map p{font-size:.88rem;color:var(--muted,#4a5468);margin:.8rem 0 0;line-height:1.6}
+.s1-photos{margin-top:2rem}
+.s1-photos[hidden]{display:none}
+@media (max-width:760px){
+ .s1{padding:2.5rem 0 .5rem}
+ .s1-stats{grid-template-columns:minmax(0,1fr)}
+ .s1-stats div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1rem;padding:1rem 1.1rem}
+ .s1-stats dt{margin:0;min-width:0;overflow-wrap:anywhere}
+ .s1-grid{grid-template-columns:minmax(0,1fr);gap:2rem}
+}
 </style>
-<div id="fz-band" class="fz-band" role="region" aria-label="겨울 동파 접수" data-from="1215" data-to="210" hidden><div class="wrap"><p><b>❄ 배관이 얼었나요?</b><span>끓는 물·불로 녹이지 마시고, 보일러 전원은 켜 두세요.</span></p><a class="fz-go" href="freeze/index.html">동파 접수 · 사진 3장 안내</a></div></div>
-<script src="/static/freeze-band.js" defer></script>
-<!-- fz-band:end -->
-<div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
-<header class="top"><div class="wrap">
-  <a class="brand" href="index.html">중앙난방 보일러총판</a>
-  <nav class="nav" aria-label="주요 메뉴"><a href="products/index.html">제품관</a><a href="replace/index.html">보일러 교체</a><a href="errors/index.html">에러코드</a><a href="services/remodel/index.html">욕실·배관</a><a href="cases/index.html">시공사례</a><a href="wholesale/index.html">업체 공급</a><a href="register/index.html">정품등록</a><a data-enh="blog" href="blog/index.html">현장 일지</a></nav>
-  <a class="shoplink" data-enh="login" href="login/index.html">로그인</a>
-  <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
-  <a class="btn" href="replace/index.html">자세히 견적</a>
-</div></header>
-<main id="main"><!-- v3hero:start b -->
-<section class="v3-hero v3-hero--b" data-heat aria-labelledby="v3-hero-title">
-  <div class="v3-wrap">
-    <div>
-      <span class="v3-eyebrow">보일러·난방자재 인터넷 총판 · 서울·경기·인천 시공</span>
-      <h1 class="v3-kinetic" id="v3-hero-title"><span class="ln"><span style="--i:0">보일러 교체,</span></span><span class="ln"><span style="--i:1">브랜드 비교부터</span></span><span class="ln"><span style="--i:2"><span class="hot">설치까지 한 곳에서</span></span></span></h1>
-      <p class="v3-lead">린나이·경동나비엔·귀뚜라미·대성쎌틱을 한 번에 비교하고, 견적부터 시공·A/S까지 한 팀이 맡습니다. 욕실·배관 공사도 함께 하면 한 번에 끝납니다.</p>
-      <div class="v3-btns"><a class="v3-btn v3-btn--main" href="replace/index.html">자세히 견적 받기</a><a class="v3-btn v3-btn--line" href="tel:1577-9450">전화 1577-9450</a><a class="v3-btn v3-btn--line" href="errors/index.html">에러코드 찾기</a></div><div class="x-chips"><span><b>18년</b> 난방 현장 기술진</span><span><b>당일</b> 교체 상담</span><span>시공 이력·<b>A/S 보증</b> 관리</span></div>
-    </div>
-    <div class="v3-hero-side"><ul class="v3-gumap" role="list" aria-label="서울 25개 구 격자 지도"><li class="v3-gu" style="--c:3;--r:0"><span aria-hidden="true">강북</span><span class="v3-sr">강북구</span></li><li class="v3-gu" style="--c:4;--r:0"><span aria-hidden="true">도봉</span><span class="v3-sr">도봉구</span></li><li class="v3-gu" style="--c:5;--r:0"><span aria-hidden="true">노원</span><span class="v3-sr">노원구</span></li><li class="v3-gu" data-on style="--c:1;--r:1;--i:10"><span aria-hidden="true">은평</span><span class="v3-sr">은평구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:2;--r:1;--i:11"><span aria-hidden="true">서대문</span><span class="v3-sr">서대문구 (켜짐)</span></li><li class="v3-gu" style="--c:3;--r:1"><span aria-hidden="true">종로</span><span class="v3-sr">종로구</span></li><li class="v3-gu" style="--c:4;--r:1"><span aria-hidden="true">성북</span><span class="v3-sr">성북구</span></li><li class="v3-gu" style="--c:5;--r:1"><span aria-hidden="true">동대문</span><span class="v3-sr">동대문구</span></li><li class="v3-gu" style="--c:6;--r:1"><span aria-hidden="true">중랑</span><span class="v3-sr">중랑구</span></li><li class="v3-gu" data-on style="--c:0;--r:2;--i:2"><span aria-hidden="true">강서</span><span class="v3-sr">강서구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:1;--r:2;--i:6"><span aria-hidden="true">마포</span><span class="v3-sr">마포구 (켜짐)</span></li><li class="v3-gu" style="--c:2;--r:2"><span aria-hidden="true">용산</span><span class="v3-sr">용산구</span></li><li class="v3-gu" style="--c:3;--r:2"><span aria-hidden="true">중구</span><span class="v3-sr">중구</span></li><li class="v3-gu" style="--c:4;--r:2"><span aria-hidden="true">성동</span><span class="v3-sr">성동구</span></li><li class="v3-gu" style="--c:5;--r:2"><span aria-hidden="true">광진</span><span class="v3-sr">광진구</span></li><li class="v3-gu" style="--c:6;--r:2"><span aria-hidden="true">강동</span><span class="v3-sr">강동구</span></li><li class="v3-gu" data-on style="--c:0;--r:3;--i:5"><span aria-hidden="true">양천</span><span class="v3-sr">양천구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:1;--r:3;--i:4"><span aria-hidden="true">영등포</span><span class="v3-sr">영등포구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:2;--r:3;--i:7"><span aria-hidden="true">동작</span><span class="v3-sr">동작구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:3;--r:3;--i:1"><span aria-hidden="true">서초</span><span class="v3-sr">서초구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:4;--r:3;--i:0"><span aria-hidden="true">강남</span><span class="v3-sr">강남구 (켜짐)</span></li><li class="v3-gu" style="--c:5;--r:3"><span aria-hidden="true">송파</span><span class="v3-sr">송파구</span></li><li class="v3-gu" data-on style="--c:0;--r:4;--i:8"><span aria-hidden="true">구로</span><span class="v3-sr">구로구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:1;--r:4;--i:9"><span aria-hidden="true">금천</span><span class="v3-sr">금천구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:2;--r:4;--i:3"><span aria-hidden="true">관악</span><span class="v3-sr">관악구 (켜짐)</span></li><li class="river" aria-hidden="true"></li></ul><p class="v3-side-cap">색이 켜진 칸: 회사 현장 기록에 많이 나오는 구 12곳(내부 기록 기준일 2026-12-06). 나머지 구도 모두 갑니다.</p></div>
-  </div>
-</section>
-<!-- v3hero:end -->
-<!-- qk:start -->
 <style id="qk-css">
 .qk{padding:1.5rem 0 .5rem}
 .qk .card{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:1.25rem 1.25rem 1rem;box-shadow:var(--shadow)}
@@ -378,6 +374,47 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
  .qk .sym span{font-size:.95rem}
 }
 </style>
+<style id="fz-band-css">
+.fz-band{background:#dcebfa;color:#0e1a33;border-bottom:1px solid #b6cfe9}
+.fz-band .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .9rem;padding-block:.55rem}
+.fz-band p{margin:0;font-size:.95rem;line-height:1.45;word-break:keep-all}
+.fz-band p b{font-size:1.02rem}
+.fz-band p span{display:block;font-size:.88rem}
+.fz-band .fz-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem 1rem;border-radius:999px;background:#0e1a33;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.fz-band .fz-go:hover,.fz-band .fz-go:focus-visible{background:#1d3563}
+@media(max-width:480px){.fz-band .fz-go{width:100%}}
+@media(min-width:760px){.fz-band p span{display:inline;margin-left:.5rem}}
+</style>
+<meta name="theme-color" content="#0e1a33">
+</head>
+<body class="v2">
+<a class="skip" href="#main">본문 바로가기</a>
+<!-- fz-band:start (tools/build_freeze.py) -->
+<div id="fz-band" class="fz-band" role="region" aria-label="겨울 동파 접수" data-from="1215" data-to="210" hidden><div class="wrap"><p><b>❄ 배관이 얼었나요?</b><span>끓는 물·불로 녹이지 마시고, 보일러 전원은 켜 두세요.</span></p><a class="fz-go" href="freeze/index.html">동파 접수 · 사진 3장 안내</a></div></div>
+<script src="/static/freeze-band.js" defer></script>
+<!-- fz-band:end -->
+<div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">중앙난방 보일러총판</a>
+  <nav class="nav" aria-label="주요 메뉴"><a href="products/index.html">제품관</a><a href="replace/index.html">보일러 교체</a><a href="errors/index.html">에러코드</a><a href="services/remodel/index.html">욕실·배관</a><a href="cases/index.html">시공사례</a><a href="wholesale/index.html">업체 공급</a><a href="register/index.html">정품등록</a><a data-enh="blog" href="blog/index.html">현장 일지</a></nav>
+  <a class="shoplink" data-enh="login" href="login/index.html">로그인</a>
+  <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
+  <a class="btn" href="replace/index.html">자세히 견적</a>
+</div></header>
+<main id="main"><!-- v3hero:start b -->
+<section class="v3-hero v3-hero--b" data-heat aria-labelledby="v3-hero-title">
+  <div class="v3-wrap">
+    <div>
+      <span class="v3-eyebrow">보일러·난방자재 인터넷 총판 · 서울·경기·인천 시공</span>
+      <h1 class="v3-kinetic" id="v3-hero-title"><span class="ln"><span style="--i:0">보일러 교체,</span></span><span class="ln"><span style="--i:1">브랜드 비교부터</span></span><span class="ln"><span style="--i:2"><span class="hot">설치까지 한 곳에서</span></span></span></h1>
+      <p class="v3-lead">린나이·경동나비엔·귀뚜라미·대성쎌틱을 한 번에 비교하고, 견적부터 시공·A/S까지 한 팀이 맡습니다. 욕실·배관 공사도 함께 하면 한 번에 끝납니다.</p>
+      <div class="v3-btns"><a class="v3-btn v3-btn--main" href="replace/index.html">자세히 견적 받기</a><a class="v3-btn v3-btn--line" href="tel:1577-9450">전화 1577-9450</a><a class="v3-btn v3-btn--line" href="errors/index.html">에러코드 찾기</a></div><div class="x-chips"><span><b>18년</b> 난방 현장 기술진</span><span><b>당일</b> 교체 상담</span><span>시공 이력·<b>A/S 보증</b> 관리</span></div>
+    </div>
+    <div class="v3-hero-side"><ul class="v3-gumap" role="list" aria-label="서울 25개 구 격자 지도"><li class="v3-gu" style="--c:3;--r:0"><span aria-hidden="true">강북</span><span class="v3-sr">강북구</span></li><li class="v3-gu" style="--c:4;--r:0"><span aria-hidden="true">도봉</span><span class="v3-sr">도봉구</span></li><li class="v3-gu" style="--c:5;--r:0"><span aria-hidden="true">노원</span><span class="v3-sr">노원구</span></li><li class="v3-gu" data-on style="--c:1;--r:1;--i:10"><span aria-hidden="true">은평</span><span class="v3-sr">은평구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:2;--r:1;--i:11"><span aria-hidden="true">서대문</span><span class="v3-sr">서대문구 (켜짐)</span></li><li class="v3-gu" style="--c:3;--r:1"><span aria-hidden="true">종로</span><span class="v3-sr">종로구</span></li><li class="v3-gu" style="--c:4;--r:1"><span aria-hidden="true">성북</span><span class="v3-sr">성북구</span></li><li class="v3-gu" style="--c:5;--r:1"><span aria-hidden="true">동대문</span><span class="v3-sr">동대문구</span></li><li class="v3-gu" style="--c:6;--r:1"><span aria-hidden="true">중랑</span><span class="v3-sr">중랑구</span></li><li class="v3-gu" data-on style="--c:0;--r:2;--i:2"><span aria-hidden="true">강서</span><span class="v3-sr">강서구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:1;--r:2;--i:6"><span aria-hidden="true">마포</span><span class="v3-sr">마포구 (켜짐)</span></li><li class="v3-gu" style="--c:2;--r:2"><span aria-hidden="true">용산</span><span class="v3-sr">용산구</span></li><li class="v3-gu" style="--c:3;--r:2"><span aria-hidden="true">중구</span><span class="v3-sr">중구</span></li><li class="v3-gu" style="--c:4;--r:2"><span aria-hidden="true">성동</span><span class="v3-sr">성동구</span></li><li class="v3-gu" style="--c:5;--r:2"><span aria-hidden="true">광진</span><span class="v3-sr">광진구</span></li><li class="v3-gu" style="--c:6;--r:2"><span aria-hidden="true">강동</span><span class="v3-sr">강동구</span></li><li class="v3-gu" data-on style="--c:0;--r:3;--i:5"><span aria-hidden="true">양천</span><span class="v3-sr">양천구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:1;--r:3;--i:4"><span aria-hidden="true">영등포</span><span class="v3-sr">영등포구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:2;--r:3;--i:7"><span aria-hidden="true">동작</span><span class="v3-sr">동작구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:3;--r:3;--i:1"><span aria-hidden="true">서초</span><span class="v3-sr">서초구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:4;--r:3;--i:0"><span aria-hidden="true">강남</span><span class="v3-sr">강남구 (켜짐)</span></li><li class="v3-gu" style="--c:5;--r:3"><span aria-hidden="true">송파</span><span class="v3-sr">송파구</span></li><li class="v3-gu" data-on style="--c:0;--r:4;--i:8"><span aria-hidden="true">구로</span><span class="v3-sr">구로구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:1;--r:4;--i:9"><span aria-hidden="true">금천</span><span class="v3-sr">금천구 (켜짐)</span></li><li class="v3-gu" data-on style="--c:2;--r:4;--i:3"><span aria-hidden="true">관악</span><span class="v3-sr">관악구 (켜짐)</span></li><li class="river" aria-hidden="true"></li></ul><p class="v3-side-cap">색이 켜진 칸: 회사 현장 기록에 많이 나오는 구 12곳(내부 기록 기준일 2026-12-06). 나머지 구도 모두 갑니다.</p></div>
+  </div>
+</section>
+<!-- v3hero:end -->
+<!-- qk:start -->
 <div class="wrap"><section class="qk" aria-labelledby="qk-h"><div class="card">
 <h2 id="qk-h">빠른 접수 — 3칸이면 끝</h2>
 <p class="sub">지역·증상·연락처만 남기시면 담당자가 전화드립니다. 자세한 견적은 <a href="replace/index.html">자세히 견적 →</a></p>
@@ -399,43 +436,6 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <div class="wrap"><section class="x-sec svc4-sec" aria-labelledby="svc4-h"><div class="h"><div><p class="lab">서비스</p><h2 id="svc4-h">무엇을 도와드릴까요?</h2></div></div><ul class="svc4"><li><a class="svc" href="services/replace/index.html"><svg class="ic" aria-hidden="true"><use href="/static/icons.svg#i-boiler"/></svg><h3>설치·교체</h3><p>브랜드·모델 비교부터 철거, 설치, 연통 마감, 시운전까지</p><span class="more">교체 안내 →</span></a></li><li><a class="svc" href="services/repair/index.html"><svg class="ic" aria-hidden="true"><use href="/static/icons.svg#i-wrench"/></svg><h3>A/S</h3><p>에러코드·소음 출동 점검과 수리</p><span class="more">수리·A/S 안내 →</span></a></li><li><a class="svc" href="services/repair/index.html"><svg class="ic" aria-hidden="true"><use href="/static/icons.svg#i-drop"/></svg><h3>누수 탐지</h3><p>보일러 밑에 물이 샐 때 — 누수 점검과 수리</p><span class="more">수리 상담 →</span></a></li><li><a class="svc" href="guide/repair-or-replace/index.html"><svg class="ic" aria-hidden="true"><use href="/static/icons.svg#i-check-circle"/></svg><h3>정기점검</h3><p>수리할까 교체할까, 점검 순서로 먼저 확인</p><span class="more">점검 순서 보기 →</span></a></li></ul></section></div>
 <!-- svc4:end -->
 <!-- s1:start -->
-<style id="s1-css">
-.s1{padding:3.5rem 0 1rem}
-.s1 .s1-in{width:min(var(--wrap,1200px),100% - 2.5rem);margin:0 auto}
-.s1 .s1-lab{display:inline-block;font:700 .8rem/1 var(--font,inherit);letter-spacing:.04em;color:var(--accent-ink,#0f6e66);margin:0 0 .8rem}
-.s1 h2.s1-core{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.4;letter-spacing:-.02em;margin:0 0 1.6rem;color:var(--ink,#0e1a33);max-width:24em;word-break:keep-all}
-.s1-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line,#ddd);border:1px solid var(--line,#ddd);border-radius:var(--r-card,14px);overflow:hidden;margin:0}
-.s1-stats div{background:var(--card,#fff);padding:1.25rem 1.2rem}
-.s1-stats dt{font-size:.9rem;color:var(--muted,#4a5468);margin:0 0 .35rem}
-.s1-stats dd{margin:0;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--ink,#0e1a33);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.s1-stats dd small{font-size:.55em;font-weight:700;margin-left:.15em}
-.s1-note{font-size:.82rem;color:var(--muted,#4a5468);margin:.6rem 0 0;line-height:1.6}
-.s1-grid>*{min-width:0}
-.s1-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:2rem;margin-top:2.5rem;align-items:start}
-.s1-steps h3,.s1-map h3{font-size:1.15rem;margin:0 0 1rem;color:var(--ink,#0e1a33)}
-.s1-steps ol{list-style:none;margin:0;padding:0;counter-reset:s1}
-.s1-steps li{counter-increment:s1;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.2rem .9rem;padding:.85rem 0;border-top:1px solid var(--line,#ddd)}
-.s1-steps li:last-child{border-bottom:1px solid var(--line,#ddd)}
-.s1-steps li::before{content:counter(s1);grid-row:span 2;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--band,#0e1a33);color:#fff}
-.s1-steps b{font-size:1.05rem;color:var(--ink,#0e1a33)}
-.s1-steps span{color:var(--muted,#4a5468);line-height:1.65;font-size:.97rem}
-.s1-steps .s1-more{font-size:.85rem;color:var(--muted,#4a5468);margin:.8rem 0 0}
-.s1-map .s1-tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:30rem}
-@media (max-width:300px){.s1-map .s1-tiles{gap:2px}.s1-map .s1-tiles span{font-size:.625rem;word-break:break-all;padding:1px}}
-.s1-map .s1-tiles span{aspect-ratio:1;display:grid;place-items:center;text-align:center;border-radius:6px;background:var(--card,#fff);border:1px solid var(--line-strong,#bbb);color:var(--ink,#0e1a33);font-size:clamp(.7rem,2.9vw,.8rem);font-weight:600;line-height:1.15;padding:2px;word-break:keep-all}
-.s1-map .s1-tiles span.o{background:var(--band,#0e1a33);color:#fff;border-color:var(--band,#0e1a33)}
-.s1-map .s1-tiles span.o i{display:block;font-style:normal;font-size:max(.85em,.625rem);opacity:.85}
-.s1-map p{font-size:.88rem;color:var(--muted,#4a5468);margin:.8rem 0 0;line-height:1.6}
-.s1-photos{margin-top:2rem}
-.s1-photos[hidden]{display:none}
-@media (max-width:760px){
- .s1{padding:2.5rem 0 .5rem}
- .s1-stats{grid-template-columns:minmax(0,1fr)}
- .s1-stats div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1rem;padding:1rem 1.1rem}
- .s1-stats dt{margin:0;min-width:0;overflow-wrap:anywhere}
- .s1-grid{grid-template-columns:minmax(0,1fr);gap:2rem}
-}
-</style>
 <section class="s1" aria-labelledby="s1-core"><div class="s1-in">
   <p class="s1-lab">원인을 찾는 회사</p>
   <h2 class="s1-core" id="s1-core">다른 업체·관리소에서 해결하지 못한 난방 안 됨·온수 안 나옴·누수, 근본 원인을 찾아 오래 쓰게 고칩니다</h2>
