@@ -141,6 +141,8 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 ul.check { display: grid; gap: .5rem; font-size: inherit; min-height: 0; }   /* 자가진단 목록 (v2 .check 는 체크박스 줄) */
 .v2 .crumb { display: block; margin-bottom: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
 .v2 .crumb a { color: var(--muted); }
+/* 12/11 12시 0-2: 휴대폰에서 경로 링크(홈 › 제품관 …) 누름 칸 16px → 40px. 바깥 여백을 같은 만큼 빼서 줄 높이·배치는 그대로 */
+@media (max-width: 760px) { .v2 nav[aria-label="경로"] a { display: inline-block; padding: 12px 4px; margin: -12px -4px; } }
 
 /* 14) 태블릿·작은 PC 폭(761~1279px) 헤더 — 메뉴가 여러 줄로 접히지 않게 메뉴를 아래 한 줄(옆으로 밀기)로
    (12/9 6호기 TAP2: 1024·1100px 에서도 bonsa 9개·chongpan 8개 메뉴가 두 줄로 접혀 1279px 까지 넓힘) */
