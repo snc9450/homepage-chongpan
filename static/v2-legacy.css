@@ -174,3 +174,5 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 .row:has(> a.chip) > .chip { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 /* 12/9 TAP4: 현장 일지 목록 — 제목이 한 줄이면 30px → 누름 칸 44px */
 .v2 li.card > a:first-child { display: inline-flex; align-items: center; min-height: 44px; }
+/* 12/15 18시 0-2: 본문 문장 속 전화 링크(개인정보처리방침 등) 휴대폰 누름 칸 17px → 41px. 바깥 여백을 같은 만큼 빼서 줄 높이·배치는 그대로 */
+@media (max-width: 760px) { .v2 main p a.tel-auto, .v2 main li a.tel-auto { display: inline-block; padding: 12px 4px; margin: -12px -4px; } }
