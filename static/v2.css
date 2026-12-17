@@ -272,6 +272,7 @@ body.v2 {
 .ftr dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; }
 .ftr dt { color: var(--ftr-ink); opacity: .85; }
 .ftr dd { margin: 0; }
+@media (max-width: 760px) { .ftr dd a, .ftr .ftr-rel a, label.check span a { display: inline-block; padding: 12px 4px; margin: -12px -4px; } }  /* 12/18 0시 [반복 0-2]: 본사·윤에스엔씨 바닥글 전화·관련 회사·동의 문구 링크 누름 칸(16~19px) 키움, 바깥 여백을 같은 만큼 빼 줄 높이 그대로 */
 .ftr .copy { margin-top: var(--s3); }
 
 /* ---------- 모바일 하단 고정 바 ---------- */
