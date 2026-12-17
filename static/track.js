@@ -71,5 +71,27 @@
   // 폼 스크립트보다 먼저(캡처 단계) 한 번 더 채움 — 나중에 생긴 폼·reset 된 폼도 포함
   document.addEventListener("submit", function (e) { if (e.target && e.target.tagName === "FORM") fill(e.target); }, true);
 
+  // 전화·카톡 누름 = 광고 전환(B13 ③). 전화번호 칸·고객 정보는 읽지 않고 '무엇을 눌렀는지·어느 페이지인지'만 dataLayer 에 넣는다.
+  // 구글 태그(GA4·구글 애즈)나 네이버 프리미엄 로그분석이 붙으면 이 이벤트를 그대로 전환으로 쓴다(지금은 태그가 없어도 오류 없음).
+  function kindOf(a) {
+    var h = (a.getAttribute("href") || "").toLowerCase();
+    if (h.indexOf("tel:") === 0) return "phone_click";
+    if (h.indexOf("pf.kakao.com") > -1 || h.indexOf("open.kakao.com") > -1 || h.indexOf("talk.kakao") > -1) return "kakao_click";
+    if (h.indexOf("sms:") === 0) return "sms_click";
+    return "";
+  }
+  document.addEventListener("click", function (e) {
+    try {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      var kind = kindOf(a);
+      if (!kind) return;
+      var t = get();
+      var ev = { event: kind, page: location.pathname, utm_source: t.utm_source || "", utm_campaign: t.utm_campaign || "", utm_term: t.utm_term || "" };
+      (window.dataLayer = window.dataLayer || []).push(ev);
+      try { document.dispatchEvent(new CustomEvent("chn:conversion", { detail: ev })); } catch (x) {}
+    } catch (err) {}
+  }, true);
+
   window.LeadTrack = { get: get };
 })();
