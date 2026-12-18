@@ -179,3 +179,5 @@ body.v2 { background: var(--bg); color: var(--ink); }
 /* 12/17 18시 0-2: 상담 폼 동의 문구 속 '개인정보처리방침' 링크 휴대폰 누름 칸 17px → 41px. 바깥 여백을 같은 만큼 빼서 줄 높이·배치는 그대로 */
 @media (max-width: 760px) { .v2 .agree span a, .v2 label.consent span a { display: inline-block; padding: 12px 4px; margin: -12px -4px; } }
 @media (max-width: 760px) { .v2 p.label > a { display: inline-block; padding: 12px 4px; margin: -12px -4px; } }  /* 12/18 6시: 에러코드 쪽 '다른 브랜드: 경동나비엔 · 린나이 · 귀뚜라미' 링크 누름 높이 18→42px (줄 높이·배치 그대로) */
+
+@media (max-width: 760px) { .v2 span[style*="font-size:.92rem"] > a, .v2 p.fz-src a, .v2 p > a[href$="replace/index.html"] { display: inline-block; padding: 12px 4px; margin: -12px -4px; } }
