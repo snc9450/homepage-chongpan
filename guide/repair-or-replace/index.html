@@ -29,46 +29,46 @@
 <style>
 /* Layout: 현장 기록표 — 좁은 본문 칼럼, 단계 칩, 고정 상담 바. 사이트별 강조색 하나 */
 :root{
-  --bg:#f2f4f6;
-  --surface:#ffffff;
-  --ink:#16202a;
-  --muted:#56626e;
-  --line:#d3d9df;
-  --accent:#1f3f73;
-  --accent-ink:#19345e;
-  --accent-soft:#e4e8ee;
-  --warm:#1f3f73;
-  --ok:#2c7653;
-  --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --display-w:700;
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --w:70rem; --text:42rem; --r:6px;
+ --bg:#f2f4f6;
+ --surface:#ffffff;
+ --ink:#16202a;
+ --muted:#56626e;
+ --line:#d3d9df;
+ --accent:#1f3f73;
+ --accent-ink:#19345e;
+ --accent-soft:#e4e8ee;
+ --warm:#1f3f73;
+ --ok:#2c7653;
+ --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --display-w:700;
+ --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+ --w:70rem; --text:42rem; --r:6px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f151b;
-  --surface:#17202a;
-  --ink:#e7ecf0;
-  --muted:#9ba8b4;
-  --line:#2a3642;
-  --accent:#86a8de;
-  --accent-ink:#aac2e8;
-  --accent-soft:#242f3e;
-  --warm:#86a8de;
-  --ok:#5cc08f;
-  color-scheme:dark}}
+ --bg:#0f151b;
+ --surface:#17202a;
+ --ink:#e7ecf0;
+ --muted:#9ba8b4;
+ --line:#2a3642;
+ --accent:#86a8de;
+ --accent-ink:#aac2e8;
+ --accent-soft:#242f3e;
+ --warm:#86a8de;
+ --ok:#5cc08f;
+ color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f151b;
-  --surface:#17202a;
-  --ink:#e7ecf0;
-  --muted:#9ba8b4;
-  --line:#2a3642;
-  --accent:#86a8de;
-  --accent-ink:#aac2e8;
-  --accent-soft:#242f3e;
-  --warm:#86a8de;
-  --ok:#5cc08f;
-  color-scheme:dark}
+ --bg:#0f151b;
+ --surface:#17202a;
+ --ink:#e7ecf0;
+ --muted:#9ba8b4;
+ --line:#2a3642;
+ --accent:#86a8de;
+ --accent-ink:#aac2e8;
+ --accent-soft:#242f3e;
+ --warm:#86a8de;
+ --ok:#5cc08f;
+ color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 .grid4{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
@@ -90,7 +90,7 @@ h3{font-size:1.125rem;font-weight:600}
 .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding-block:.65rem;display:inline-block}
 .nav a:hover{color:var(--accent-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer;
-  font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
+ font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
 .btn:hover{background:var(--accent-ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
@@ -117,7 +117,7 @@ a.card:hover,.card a:hover h3{color:var(--accent-ink)}
 .foot .wrap{display:grid;gap:.5rem}
 .foot a{color:var(--muted)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:.5rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));
-  background:var(--surface);border-top:1px solid var(--line)}
+ background:var(--surface);border-top:1px solid var(--line)}
 .dock a{flex:1;text-align:center;padding:.9rem .4rem;min-height:3.25rem;display:flex;align-items:center;justify-content:center;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem}
 .dock .main{background:var(--accent);color:#fff}
 .dock .sub{border:1px solid var(--line);color:var(--ink)}
@@ -252,61 +252,61 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="../../index.html">중앙난방 보일러총판</a>
-  <nav class="nav" aria-label="주요 메뉴"><a href="../../products/index.html">제품관</a><a href="../../replace/index.html">보일러 교체</a><a href="../../errors/index.html">에러코드</a><a href="../../services/remodel/index.html">욕실·배관</a><a href="../../cases/index.html">시공사례</a><a href="../../wholesale/index.html">업체 공급</a><a href="../../register/index.html">정품등록</a><a data-enh="blog" href="../../blog/index.html">현장 일지</a></nav>
-  <a class="shoplink" data-enh="login" href="../../login/index.html">로그인</a>
-  <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
-  <a class="btn" href="../../replace/index.html">3분 견적</a>
+ <a class="brand" href="../../index.html">중앙난방 보일러총판</a>
+ <nav class="nav" aria-label="주요 메뉴"><a href="../../products/index.html">제품관</a><a href="../../replace/index.html">보일러 교체</a><a href="../../errors/index.html">에러코드</a><a href="../../services/remodel/index.html">욕실·배관</a><a href="../../cases/index.html">시공사례</a><a href="../../wholesale/index.html">업체 공급</a><a href="../../register/index.html">정품등록</a><a data-enh="blog" href="../../blog/index.html">현장 일지</a></nav>
+ <a class="shoplink" data-enh="login" href="../../login/index.html">로그인</a>
+ <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
+ <a class="btn" href="../../replace/index.html">3분 견적</a>
 </div></header>
 <main id="main"><nav class="wrap label crumb" aria-label="경로" style="text-transform:none;letter-spacing:0;padding-bottom:.5rem"><a href="../../index.html">홈</a> / <span aria-current="page">수리할까 교체할까</span></nav>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chn-boiler.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "수리할까 교체할까", "item": "https://chn-boiler.pages.dev/guide/repair-or-replace/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "보일러 수리와 교체, 무엇을 보고 정하나요?", "acceptedAnswer": {"@type": "Answer", "text": "사용 연수, 고장 난 부위, 최근 수리 횟수, 앞으로 그 집에 사실 기간 네 가지를 함께 봅니다. 사용 기간이 짧고 처음 고장이라면 수리 쪽, 10년이 넘었거나 최근 2년 안에 여러 번 고쳤고 오래 사실 예정이라면 교체 쪽 근거가 많아집니다. 최종 판단은 기사가 직접 점검한 뒤에 하세요."}}, {"@type": "Question", "name": "10년 넘은 보일러는 무조건 바꿔야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 고장 부위가 간단하고 부품을 구할 수 있으면 수리로 더 쓰기도 합니다. 다만 부품 수급이 어렵거나 다른 부품이 이어서 고장 나는 경우가 생기므로, 수리안과 교체안을 함께 받아 비교하는 것을 권합니다."}}, {"@type": "Question", "name": "가스 냄새가 나는데 수리와 교체 중 무엇부터 해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "둘 다 아닙니다. 먼저 가스 밸브를 잠그고 창문을 연 뒤, 전기 스위치나 불을 쓰지 말고 밖으로 나가 도시가스 회사나 119에 연락하세요. 안전이 확인된 다음에 점검을 받으시면 됩니다."}}, {"@type": "Question", "name": "친환경 보일러 지원금은 어디서 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "지원 대상·금액·기간은 해마다, 지역마다 달라집니다. 서울은 서울시 환경분야 누리집의 친환경 보일러 공고를, 경기·인천은 사시는 시·군·구청 누리집 공고를 확인하세요. 이 페이지에는 금액을 적지 않습니다."}}]}</script>
 <div class="wrap stack" style="gap:1.25rem;max-width:56rem">
-  <div class="stack" style="gap:.5rem"><p class="label">비교 도우미</p><h1>보일러 고장, 수리할까 교체할까?</h1>
-    <p class="lead">네 가지만 고르면 '수리 쪽 근거'와 '교체 쪽 근거'를 나란히 보여 드립니다. 금액이 아니라 판단 기준만 안내합니다. 최종 결정은 기사 점검 뒤에 하세요.</p>
-    <p class="checked-on">내용 확인일 2026-12-08</p></div>
-  <div class="warnbox"><p><b>가스 냄새가 나거나 일산화탄소 경보기가 울리면 수리·교체 고민보다 대피가 먼저입니다.</b> 가스 밸브를 잠그고 창문을 열고, 전기 스위치·불꽃을 쓰지 말고 밖으로 나가 도시가스 회사나 119에 연락하세요.</p></div>
-  <div class="ror" id="ror">
-    <fieldset class="gasq"><legend>먼저, 지금 가스 냄새가 나거나 일산화탄소 경보기가 울리나요?</legend><div class="opts"><label><input type="radio" name="gas" value="no"><span>아니요</span></label><label><input type="radio" name="gas" value="yes"><span>예, 그렇습니다</span></label></div></fieldset>
-    <div class="emerg" id="ror-emerg" role="alert" hidden><h2>지금 바로 대피하세요</h2>
-      <ol><li>가스 밸브를 잠그고 창문을 엽니다.</li><li>전기 스위치·콘센트·라이터 등 불꽃이 날 수 있는 것은 쓰지 않습니다.</li><li>집 밖으로 나가서 도시가스 회사 또는 <a href="tel:119">119</a>에 연락합니다.</li><li>몸이 어지럽거나 머리가 아프면 바로 119에 알리세요.</li></ol>
-      <p style="margin:0">보일러 덮개를 열거나 직접 고치려 하지 마세요. 안전이 확인된 뒤 점검을 받으시면 됩니다.</p></div>
-    <fieldset><legend><span class="q-no">1</span>보일러를 쓴 지 얼마나 됐나요?</legend><div class="opts"><label><input type="radio" name="age" value="lt5"><span>5년 미만</span></label><label><input type="radio" name="age" value="5to9"><span>5~9년</span></label><label><input type="radio" name="age" value="10p"><span>10년 이상</span></label><label><input type="radio" name="age" value="unk"><span>모름</span></label></div></fieldset>
-    <fieldset><legend><span class="q-no">2</span>어디가 문제인가요?</legend><div class="opts"><label><input type="radio" name="part" value="hotwater"><span>온수만 문제</span></label><label><input type="radio" name="part" value="error"><span>에러코드가 반복</span></label><label><input type="radio" name="part" value="leak"><span>물이 샘</span></label><label><input type="radio" name="part" value="ignite"><span>소음·불붙음 불량</span></label><label><input type="radio" name="part" value="core"><span>열교환기 등 핵심 부품이라고 들음</span></label><label><input type="radio" name="part" value="unk"><span>잘 모르겠음</span></label></div></fieldset>
-    <fieldset><legend><span class="q-no">3</span>최근 2년 안에 고친 적이 있나요?</legend><div class="opts"><label><input type="radio" name="fix" value="0"><span>없음</span></label><label><input type="radio" name="fix" value="1"><span>1번</span></label><label><input type="radio" name="fix" value="2p"><span>2번 이상</span></label></div></fieldset>
-    <fieldset><legend><span class="q-no">4</span>이 집에 앞으로 얼마나 더 사실 예정인가요?</legend><div class="opts"><label><input type="radio" name="stay" value="lt1"><span>1년 미만</span></label><label><input type="radio" name="stay" value="1to3"><span>1~3년</span></label><label><input type="radio" name="stay" value="3p"><span>3년 이상</span></label></div></fieldset>
-  </div>
-  <section class="ror-out" id="ror-out" aria-live="polite" style="padding:0;border:0"></section>
-  <form class="rlead" id="ror-lead" hidden novalidate>
-    <h2 style="font-size:1.3rem">이 결과로 점검·견적 상담 받기</h2>
-    <p class="ror-note" style="margin:0">고르신 네 가지 답이 함께 전달되어 다시 설명하실 필요가 없습니다. 수리안과 교체안을 함께 안내드립니다.</p>
-    <label class="f"><span>성함</span><input type="text" name="name" autocomplete="name" placeholder="예) 홍길동"></label>
-    <label class="f"><span>연락처 *</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></label>
-    <label class="f"><span>지역(구·동까지)</span><input type="text" name="area" autocomplete="address-level2" placeholder="예) 금천구 독산동"></label>
-    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;color:var(--muted)"><input type="checkbox" name="agree" value="동의" style="margin-top:.3rem;width:1.1rem;height:1.1rem">
-      <span>상담을 위한 개인정보(성함·연락처·지역·선택 내용) 수집·이용에 동의합니다. <a href="../../privacy/index.html" target="_blank" rel="noopener">개인정보처리방침<span class="sr-only"> (새 창)</span></a></span></label>
-    <div class="row"><button class="btn" type="submit">상담 접수</button><a class="btn ghost" href="tel:1577-9450">전화 1577-9450</a></div>
-    <p class="msg" id="ror-msg" role="status"></p>
-  </form>
-  <div class="subs card"><h3 aria-level="2">친환경 보일러 지원금은 공식 공고에서 확인하세요</h3>
-    <p style="margin:0">지원 대상·금액·기간은 해마다, 지역마다 달라서 이 페이지에는 금액을 적지 않습니다.</p>
-    <ul><li>서울: <a href="https://news.seoul.go.kr/env/archives/tag/%ec%b9%9c%ed%99%98%ea%b2%bd%eb%b3%b4%ec%9d%bc%eb%9f%ac" rel="noopener" target="_blank">서울시 환경분야 누리집 · 친환경 보일러 공고 모음<span class="sr-only"> (새 창)</span></a></li>
-    <li>경기·인천: 사시는 시·군·구청 누리집의 '친환경 보일러 설치 지원' 공고</li></ul></div>
-  <section style="padding-block:1.5rem 0"><h2 style="margin-bottom:.75rem">자주 묻는 질문</h2><div><details><summary>보일러 수리와 교체, 무엇을 보고 정하나요?</summary><p>사용 연수, 고장 난 부위, 최근 수리 횟수, 앞으로 그 집에 사실 기간 네 가지를 함께 봅니다. 사용 기간이 짧고 처음 고장이라면 수리 쪽, 10년이 넘었거나 최근 2년 안에 여러 번 고쳤고 오래 사실 예정이라면 교체 쪽 근거가 많아집니다. 최종 판단은 기사가 직접 점검한 뒤에 하세요.</p></details><details><summary>10년 넘은 보일러는 무조건 바꿔야 하나요?</summary><p>아닙니다. 고장 부위가 간단하고 부품을 구할 수 있으면 수리로 더 쓰기도 합니다. 다만 부품 수급이 어렵거나 다른 부품이 이어서 고장 나는 경우가 생기므로, 수리안과 교체안을 함께 받아 비교하는 것을 권합니다.</p></details><details><summary>가스 냄새가 나는데 수리와 교체 중 무엇부터 해야 하나요?</summary><p>둘 다 아닙니다. 먼저 가스 밸브를 잠그고 창문을 연 뒤, 전기 스위치나 불을 쓰지 말고 밖으로 나가 도시가스 회사나 119에 연락하세요. 안전이 확인된 다음에 점검을 받으시면 됩니다.</p></details><details><summary>친환경 보일러 지원금은 어디서 확인하나요?</summary><p>지원 대상·금액·기간은 해마다, 지역마다 달라집니다. 서울은 서울시 환경분야 누리집의 친환경 보일러 공고를, 경기·인천은 사시는 시·군·구청 누리집 공고를 확인하세요. 이 페이지에는 금액을 적지 않습니다.</p></details></div></section>
-  <div class="cross"><span>화면에 숫자가 떠 있나요?</span><a class="btn ghost" href="../../errors/index.html">에러코드 뜻 먼저 보기</a></div>
+ <div class="stack" style="gap:.5rem"><p class="label">비교 도우미</p><h1>보일러 고장, 수리할까 교체할까?</h1>
+  <p class="lead">네 가지만 고르면 '수리 쪽 근거'와 '교체 쪽 근거'를 나란히 보여 드립니다. 금액이 아니라 판단 기준만 안내합니다. 최종 결정은 기사 점검 뒤에 하세요.</p>
+  <p class="checked-on">최근 확인한 내용</p></div>
+ <div class="warnbox"><p><b>가스 냄새가 나거나 일산화탄소 경보기가 울리면 수리·교체 고민보다 대피가 먼저입니다.</b> 가스 밸브를 잠그고 창문을 열고, 전기 스위치·불꽃을 쓰지 말고 밖으로 나가 도시가스 회사나 119에 연락하세요.</p></div>
+ <div class="ror" id="ror">
+  <fieldset class="gasq"><legend>먼저, 지금 가스 냄새가 나거나 일산화탄소 경보기가 울리나요?</legend><div class="opts"><label><input type="radio" name="gas" value="no"><span>아니요</span></label><label><input type="radio" name="gas" value="yes"><span>예, 그렇습니다</span></label></div></fieldset>
+  <div class="emerg" id="ror-emerg" role="alert" hidden><h2>지금 바로 대피하세요</h2>
+   <ol><li>가스 밸브를 잠그고 창문을 엽니다.</li><li>전기 스위치·콘센트·라이터 등 불꽃이 날 수 있는 것은 쓰지 않습니다.</li><li>집 밖으로 나가서 도시가스 회사 또는 <a href="tel:119">119</a>에 연락합니다.</li><li>몸이 어지럽거나 머리가 아프면 바로 119에 알리세요.</li></ol>
+   <p style="margin:0">보일러 덮개를 열거나 직접 고치려 하지 마세요. 안전이 확인된 뒤 점검을 받으시면 됩니다.</p></div>
+  <fieldset><legend><span class="q-no">1</span>보일러를 쓴 지 얼마나 됐나요?</legend><div class="opts"><label><input type="radio" name="age" value="lt5"><span>5년 미만</span></label><label><input type="radio" name="age" value="5to9"><span>5~9년</span></label><label><input type="radio" name="age" value="10p"><span>10년 이상</span></label><label><input type="radio" name="age" value="unk"><span>모름</span></label></div></fieldset>
+  <fieldset><legend><span class="q-no">2</span>어디가 문제인가요?</legend><div class="opts"><label><input type="radio" name="part" value="hotwater"><span>온수만 문제</span></label><label><input type="radio" name="part" value="error"><span>에러코드가 반복</span></label><label><input type="radio" name="part" value="leak"><span>물이 샘</span></label><label><input type="radio" name="part" value="ignite"><span>소음·불붙음 불량</span></label><label><input type="radio" name="part" value="core"><span>열교환기 등 핵심 부품이라고 들음</span></label><label><input type="radio" name="part" value="unk"><span>잘 모르겠음</span></label></div></fieldset>
+  <fieldset><legend><span class="q-no">3</span>최근 2년 안에 고친 적이 있나요?</legend><div class="opts"><label><input type="radio" name="fix" value="0"><span>없음</span></label><label><input type="radio" name="fix" value="1"><span>1번</span></label><label><input type="radio" name="fix" value="2p"><span>2번 이상</span></label></div></fieldset>
+  <fieldset><legend><span class="q-no">4</span>이 집에 앞으로 얼마나 더 사실 예정인가요?</legend><div class="opts"><label><input type="radio" name="stay" value="lt1"><span>1년 미만</span></label><label><input type="radio" name="stay" value="1to3"><span>1~3년</span></label><label><input type="radio" name="stay" value="3p"><span>3년 이상</span></label></div></fieldset>
+ </div>
+ <section class="ror-out" id="ror-out" aria-live="polite" style="padding:0;border:0"></section>
+ <form class="rlead" id="ror-lead" hidden novalidate>
+  <h2 style="font-size:1.3rem">이 결과로 점검·견적 상담 받기</h2>
+  <p class="ror-note" style="margin:0">고르신 네 가지 답이 함께 전달되어 다시 설명하실 필요가 없습니다. 수리안과 교체안을 함께 안내드립니다.</p>
+  <label class="f"><span>성함</span><input type="text" name="name" autocomplete="name" placeholder="예) 홍길동"></label>
+  <label class="f"><span>연락처 *</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" required></label>
+  <label class="f"><span>지역(구·동까지)</span><input type="text" name="area" autocomplete="address-level2" placeholder="예) 금천구 독산동"></label>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label style="display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem;color:var(--muted)"><input type="checkbox" name="agree" value="동의" style="margin-top:.3rem;width:1.1rem;height:1.1rem">
+   <span>상담을 위한 개인정보(성함·연락처·지역·선택 내용) 수집·이용에 동의합니다. <a href="../../privacy/index.html" target="_blank" rel="noopener">개인정보처리방침<span class="sr-only"> (새 창)</span></a></span></label>
+  <div class="row"><button class="btn" type="submit">상담 접수</button><a class="btn ghost" href="tel:1577-9450">전화 1577-9450</a></div>
+  <p class="msg" id="ror-msg" role="status"></p>
+ </form>
+ <div class="subs card"><h3 aria-level="2">친환경 보일러 지원금은 공식 공고에서 확인하세요</h3>
+  <p style="margin:0">지원 대상·금액·기간은 해마다, 지역마다 달라서 이 페이지에는 금액을 적지 않습니다.</p>
+  <ul><li>서울: <a href="https://news.seoul.go.kr/env/archives/tag/%ec%b9%9c%ed%99%98%ea%b2%bd%eb%b3%b4%ec%9d%bc%eb%9f%ac" rel="noopener" target="_blank">서울시 환경분야 누리집 · 친환경 보일러 공고 모음<span class="sr-only"> (새 창)</span></a></li>
+  <li>경기·인천: 사시는 시·군·구청 누리집의 '친환경 보일러 설치 지원' 공고</li></ul></div>
+ <section style="padding-block:1.5rem 0"><h2 style="margin-bottom:.75rem">자주 묻는 질문</h2><div><details><summary>보일러 수리와 교체, 무엇을 보고 정하나요?</summary><p>사용 연수, 고장 난 부위, 최근 수리 횟수, 앞으로 그 집에 사실 기간 네 가지를 함께 봅니다. 사용 기간이 짧고 처음 고장이라면 수리 쪽, 10년이 넘었거나 최근 2년 안에 여러 번 고쳤고 오래 사실 예정이라면 교체 쪽 근거가 많아집니다. 최종 판단은 기사가 직접 점검한 뒤에 하세요.</p></details><details><summary>10년 넘은 보일러는 무조건 바꿔야 하나요?</summary><p>아닙니다. 고장 부위가 간단하고 부품을 구할 수 있으면 수리로 더 쓰기도 합니다. 다만 부품 수급이 어렵거나 다른 부품이 이어서 고장 나는 경우가 생기므로, 수리안과 교체안을 함께 받아 비교하는 것을 권합니다.</p></details><details><summary>가스 냄새가 나는데 수리와 교체 중 무엇부터 해야 하나요?</summary><p>둘 다 아닙니다. 먼저 가스 밸브를 잠그고 창문을 연 뒤, 전기 스위치나 불을 쓰지 말고 밖으로 나가 도시가스 회사나 119에 연락하세요. 안전이 확인된 다음에 점검을 받으시면 됩니다.</p></details><details><summary>친환경 보일러 지원금은 어디서 확인하나요?</summary><p>지원 대상·금액·기간은 해마다, 지역마다 달라집니다. 서울은 서울시 환경분야 누리집의 친환경 보일러 공고를, 경기·인천은 사시는 시·군·구청 누리집 공고를 확인하세요. 이 페이지에는 금액을 적지 않습니다.</p></details></div></section>
+ <div class="cross"><span>화면에 숫자가 떠 있나요?</span><a class="btn ghost" href="../../errors/index.html">에러코드 뜻 먼저 보기</a></div>
 </div>
 <script src="ror.js" defer></script>
 </main>
 <footer class="foot"><div class="wrap">
-  <strong>중앙난방 보일러총판</strong>
-  
-  <span>상호 중앙난방시설관리 · 대표 송보랑</span>
-  <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
-  <span>대표번호 <a href="tel:1577-9450" class="tel-auto" style="white-space:nowrap;color:inherit;text-decoration:underline">1577-9450</a> · 출동 서울·경기·인천 전 지역</span>
-  <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
-  <span><a href="../../about/index.html">회사소개</a> · <a href="../../faq/index.html">자주 묻는 질문</a> · <a href="../../privacy/index.html"><b>개인정보처리방침</b></a> · <a href="../../cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
-  <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
+ <strong>중앙난방 보일러총판</strong>
+ 
+ <span>상호 중앙난방시설관리 · 대표 송보랑</span>
+ <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
+ <span>대표번호 <a href="tel:1577-9450" class="tel-auto" style="white-space:nowrap;color:inherit;text-decoration:underline">1577-9450</a> · 출동 서울·경기·인천 전 지역</span>
+ <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
+ <span><a href="../../about/index.html">회사소개</a> · <a href="../../faq/index.html">자주 묻는 질문</a> · <a href="../../privacy/index.html"><b>개인정보처리방침</b></a> · <a href="../../cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
+ <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
 </div></footer>
 <div class="dock" role="navigation" aria-label="빠른 상담"><a class="sub" href="tel:1577-9450">전화</a><a class="main" href="#ror">비교해 보기</a></div>
 

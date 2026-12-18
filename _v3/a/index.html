@@ -89,46 +89,46 @@
 <style>
 /* Layout: 현장 기록표 — 좁은 본문 칼럼, 단계 칩, 고정 상담 바. 사이트별 강조색 하나 */
 :root{
-  --bg:#f2f4f6;
-  --surface:#ffffff;
-  --ink:#16202a;
-  --muted:#56626e;
-  --line:#d3d9df;
-  --accent:#1f3f73;
-  --accent-ink:#19345e;
-  --accent-soft:#e4e8ee;
-  --warm:#1f3f73;
-  --ok:#2c7653;
-  --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --display-w:700;
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --w:70rem; --text:42rem; --r:6px;
+ --bg:#f2f4f6;
+ --surface:#ffffff;
+ --ink:#16202a;
+ --muted:#56626e;
+ --line:#d3d9df;
+ --accent:#1f3f73;
+ --accent-ink:#19345e;
+ --accent-soft:#e4e8ee;
+ --warm:#1f3f73;
+ --ok:#2c7653;
+ --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --display-w:700;
+ --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+ --w:70rem; --text:42rem; --r:6px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f151b;
-  --surface:#17202a;
-  --ink:#e7ecf0;
-  --muted:#9ba8b4;
-  --line:#2a3642;
-  --accent:#86a8de;
-  --accent-ink:#aac2e8;
-  --accent-soft:#242f3e;
-  --warm:#86a8de;
-  --ok:#5cc08f;
-  color-scheme:dark}}
+ --bg:#0f151b;
+ --surface:#17202a;
+ --ink:#e7ecf0;
+ --muted:#9ba8b4;
+ --line:#2a3642;
+ --accent:#86a8de;
+ --accent-ink:#aac2e8;
+ --accent-soft:#242f3e;
+ --warm:#86a8de;
+ --ok:#5cc08f;
+ color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f151b;
-  --surface:#17202a;
-  --ink:#e7ecf0;
-  --muted:#9ba8b4;
-  --line:#2a3642;
-  --accent:#86a8de;
-  --accent-ink:#aac2e8;
-  --accent-soft:#242f3e;
-  --warm:#86a8de;
-  --ok:#5cc08f;
-  color-scheme:dark}
+ --bg:#0f151b;
+ --surface:#17202a;
+ --ink:#e7ecf0;
+ --muted:#9ba8b4;
+ --line:#2a3642;
+ --accent:#86a8de;
+ --accent-ink:#aac2e8;
+ --accent-soft:#242f3e;
+ --warm:#86a8de;
+ --ok:#5cc08f;
+ color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 .grid4{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
@@ -150,7 +150,7 @@ h3{font-size:1.125rem;font-weight:600}
 .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding-block:.65rem;display:inline-block}
 .nav a:hover{color:var(--accent-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer;
-  font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
+ font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
 .btn:hover{background:var(--accent-ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
@@ -177,7 +177,7 @@ a.card:hover,.card a:hover h3{color:var(--accent-ink)}
 .foot .wrap{display:grid;gap:.5rem}
 .foot a{color:var(--muted)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:.5rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));
-  background:var(--surface);border-top:1px solid var(--line)}
+ background:var(--surface);border-top:1px solid var(--line)}
 .dock a{flex:1;text-align:center;padding:.9rem .4rem;min-height:3.25rem;display:flex;align-items:center;justify-content:center;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem}
 .dock .main{background:var(--accent);color:#fff}
 .dock .sub{border:1px solid var(--line);color:var(--ink)}
@@ -264,7 +264,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .hero .lead{margin-top:1.1rem}
 .quick{display:grid;gap:.5rem}
 .quick a{display:flex;justify-content:space-between;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--r);padding:1rem 1.1rem;text-decoration:none;color:var(--ink);font-weight:600}
+ border-radius:var(--r);padding:1rem 1.1rem;text-decoration:none;color:var(--ink);font-weight:600}
 .quick a:hover{border-color:var(--accent)}
 .quick span{font:500 .75rem var(--mono);color:var(--accent-ink)}
 .brands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
@@ -307,32 +307,32 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <!-- fz-band:end -->
 <div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/index.html">중앙난방 보일러총판</a>
-  <nav class="nav" aria-label="주요 메뉴"><a href="/products/index.html">제품관</a><a href="/replace/index.html">보일러 교체</a><a href="/errors/index.html">에러코드</a><a href="/services/remodel/index.html">욕실·배관</a><a href="/cases/index.html">시공사례</a><a href="/wholesale/index.html">업체 공급</a><a href="/register/index.html">정품등록</a><a data-enh="blog" href="/blog/index.html">현장 일지</a></nav>
-  <a class="shoplink" data-enh="login" href="/login/index.html">로그인</a>
-  <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
-  <a class="btn" href="/replace/index.html">자세히 견적</a>
+ <a class="brand" href="/index.html">중앙난방 보일러총판</a>
+ <nav class="nav" aria-label="주요 메뉴"><a href="/products/index.html">제품관</a><a href="/replace/index.html">보일러 교체</a><a href="/errors/index.html">에러코드</a><a href="/services/remodel/index.html">욕실·배관</a><a href="/cases/index.html">시공사례</a><a href="/wholesale/index.html">업체 공급</a><a href="/register/index.html">정품등록</a><a data-enh="blog" href="/blog/index.html">현장 일지</a></nav>
+ <a class="shoplink" data-enh="login" href="/login/index.html">로그인</a>
+ <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
+ <a class="btn" href="/replace/index.html">자세히 견적</a>
 </div></header>
 <main><!-- v3hero:start a -->
 <section class="v3-hero v3-hero--a" data-heat aria-labelledby="v3-hero-title">
-  <div class="v3-wrap">
-    <div>
-      <span class="v3-eyebrow">보일러·난방자재 인터넷 총판 · 서울·경기·인천 시공</span>
-      <h1 class="v3-kinetic" id="v3-hero-title"><span class="ln"><span style="--i:0">보일러 교체,</span></span><span class="ln"><span style="--i:1">브랜드 비교부터</span></span><span class="ln"><span style="--i:2"><span class="hot">설치까지 한 곳에서</span></span></span></h1>
-      <p class="v3-lead">린나이·경동나비엔·귀뚜라미·대성쎌틱을 한 번에 비교하고, 견적부터 시공·A/S까지 한 팀이 맡습니다. 욕실·배관 공사도 함께 하면 한 번에 끝납니다.</p>
-      <div class="v3-btns"><a class="v3-btn v3-btn--main" href="/replace/index.html">자세히 견적 받기</a><a class="v3-btn v3-btn--line" href="tel:1577-9450">전화 1577-9450</a><a class="v3-btn v3-btn--line" href="/errors/index.html">에러코드 찾기</a></div><div class="x-chips"><span><b>18년</b> 난방 현장 기술진</span><span><b>당일</b> 교체 상담</span><span>시공 이력·<b>A/S 보증</b> 관리</span></div>
-    </div>
-    <div class="v3-pipe" aria-hidden="true">
-      <svg viewBox="0 0 560 480" focusable="false">
-        <rect class="boiler" x="40" y="30" width="104" height="150" rx="12"/>
-        <circle class="gauge" cx="92" cy="96" r="28"/>
-        <line class="needle" x1="92" y1="96" x2="92" y2="74"/>
-        <path class="cold" pathLength="1" d="M144 110 H470 A30 30 0 0 1 500 140 V170 A30 30 0 0 1 470 200 H150 A30 30 0 0 0 120 230 V240 A30 30 0 0 0 150 270 H470 A30 30 0 0 1 500 300 V310 A30 30 0 0 1 470 340 H150 A30 30 0 0 0 120 370 V380 A30 30 0 0 0 150 410 H470 A30 30 0 0 1 500 440 A30 30 0 0 1 470 470 H92 V180"/>
-        <path class="hot" pathLength="1" d="M144 110 H470 A30 30 0 0 1 500 140 V170 A30 30 0 0 1 470 200 H150 A30 30 0 0 0 120 230 V240 A30 30 0 0 0 150 270 H470 A30 30 0 0 1 500 300 V310 A30 30 0 0 1 470 340 H150 A30 30 0 0 0 120 370 V380 A30 30 0 0 0 150 410 H470 A30 30 0 0 1 500 440 A30 30 0 0 1 470 470 H92 V180"/>
-        <path class="flow" pathLength="1" d="M144 110 H470 A30 30 0 0 1 500 140 V170 A30 30 0 0 1 470 200 H150 A30 30 0 0 0 120 230 V240 A30 30 0 0 0 150 270 H470 A30 30 0 0 1 500 300 V310 A30 30 0 0 1 470 340 H150 A30 30 0 0 0 120 370 V380 A30 30 0 0 0 150 410 H470 A30 30 0 0 1 500 440 A30 30 0 0 1 470 470 H92 V180"/>
-      </svg>
-    </div>
+ <div class="v3-wrap">
+  <div>
+   <span class="v3-eyebrow">보일러·난방자재 인터넷 총판 · 서울·경기·인천 시공</span>
+   <h1 class="v3-kinetic" id="v3-hero-title"><span class="ln"><span style="--i:0">보일러 교체,</span></span><span class="ln"><span style="--i:1">브랜드 비교부터</span></span><span class="ln"><span style="--i:2"><span class="hot">설치까지 한 곳에서</span></span></span></h1>
+   <p class="v3-lead">린나이·경동나비엔·귀뚜라미·대성쎌틱을 한 번에 비교하고, 견적부터 시공·A/S까지 한 팀이 맡습니다. 욕실·배관 공사도 함께 하면 한 번에 끝납니다.</p>
+   <div class="v3-btns"><a class="v3-btn v3-btn--main" href="/replace/index.html">자세히 견적 받기</a><a class="v3-btn v3-btn--line" href="tel:1577-9450">전화 1577-9450</a><a class="v3-btn v3-btn--line" href="/errors/index.html">에러코드 찾기</a></div><div class="x-chips"><span><b>18년</b> 난방 현장 기술진</span><span><b>당일</b> 교체 상담</span><span>시공 이력·<b>A/S 보증</b> 관리</span></div>
   </div>
+  <div class="v3-pipe" aria-hidden="true">
+   <svg viewBox="0 0 560 480" focusable="false">
+    <rect class="boiler" x="40" y="30" width="104" height="150" rx="12"/>
+    <circle class="gauge" cx="92" cy="96" r="28"/>
+    <line class="needle" x1="92" y1="96" x2="92" y2="74"/>
+    <path class="cold" pathLength="1" d="M144 110 H470 A30 30 0 0 1 500 140 V170 A30 30 0 0 1 470 200 H150 A30 30 0 0 0 120 230 V240 A30 30 0 0 0 150 270 H470 A30 30 0 0 1 500 300 V310 A30 30 0 0 1 470 340 H150 A30 30 0 0 0 120 370 V380 A30 30 0 0 0 150 410 H470 A30 30 0 0 1 500 440 A30 30 0 0 1 470 470 H92 V180"/>
+    <path class="hot" pathLength="1" d="M144 110 H470 A30 30 0 0 1 500 140 V170 A30 30 0 0 1 470 200 H150 A30 30 0 0 0 120 230 V240 A30 30 0 0 0 150 270 H470 A30 30 0 0 1 500 300 V310 A30 30 0 0 1 470 340 H150 A30 30 0 0 0 120 370 V380 A30 30 0 0 0 150 410 H470 A30 30 0 0 1 500 440 A30 30 0 0 1 470 470 H92 V180"/>
+    <path class="flow" pathLength="1" d="M144 110 H470 A30 30 0 0 1 500 140 V170 A30 30 0 0 1 470 200 H150 A30 30 0 0 0 120 230 V240 A30 30 0 0 0 150 270 H470 A30 30 0 0 1 500 300 V310 A30 30 0 0 1 470 340 H150 A30 30 0 0 0 120 370 V380 A30 30 0 0 0 150 410 H470 A30 30 0 0 1 500 440 A30 30 0 0 1 470 470 H92 V180"/>
+   </svg>
+  </div>
+ </div>
 </section>
 <!-- v3hero:end -->
 <!-- qk:start -->
@@ -438,47 +438,47 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 }
 </style>
 <section class="s1" aria-labelledby="s1-core"><div class="s1-in">
-  <p class="s1-lab">원인을 찾는 회사</p>
-  <h2 class="s1-core" id="s1-core">다른 업체·관리소에서 해결하지 못한 난방 안 됨·온수 안 나옴·누수, 근본 원인을 찾아 오래 쓰게 고칩니다</h2>
-  <dl class="s1-stats"><div><dt>2016년부터 현장 기록</dt><dd>27,000<small>건+</small></dd></div><div><dt>현장 사진 기록</dt><dd>11만<small>장+</small></dd></div><div><dt>상담 통화 기록 분석</dt><dd>2만<small>건+</small></dd></div></dl>
-  <p class="s1-note">회사 안에 쌓인 현장 기록·사진·상담 통화 기록을 센 숫자입니다(2026-12-06 기준). 시공 건수가 아닙니다.</p>
-  <div class="s1-grid">
-    <div class="s1-steps"><h3>원인 찾는 순서</h3><ol><li><b>증상</b><span>언제, 어느 방·어느 수전에서, 어떻게 문제가 생기는지 먼저 듣고 직접 확인합니다.</span></li><li><b>측정</b><span>눈에 보이는 증상과 실제 설비 상태를 구분하기 위해 필요한 곳을 재고 살핍니다.</span></li><li><b>근본 원인</b><span>부품 하나만 바꾸고 끝내지 않고, 문제가 시작된 지점을 찾습니다.</span></li><li><b>재발 방지</b><span>같은 문제가 다시 생기지 않도록 원인 쪽을 고치고, 필요한 작업만 설명드립니다.</span></li><li><b>사후 확인</b><span>작업 뒤 정상 가동을 다시 확인하고 기록으로 남깁니다.</span></li></ol>
-      <p class="s1-more">현장마다 확인하는 자세한 방법은 방문했을 때 직접 설명드립니다.</p></div>
-    <div class="s1-map"><h3>서울 전 지역</h3>
-      <div class="s1-tiles" role="img" aria-label="서울 25개 구 지도. 금천구 본사, 서초구 지사"><span style="grid-column:3;grid-row:1">은평</span><span style="grid-column:5;grid-row:1">강북</span><span style="grid-column:6;grid-row:1">도봉</span><span style="grid-column:3;grid-row:2">서대문</span><span style="grid-column:4;grid-row:2">종로</span><span style="grid-column:5;grid-row:2">성북</span><span style="grid-column:6;grid-row:2">노원</span><span style="grid-column:1;grid-row:4">강서</span><span style="grid-column:3;grid-row:3">마포</span><span style="grid-column:4;grid-row:3">중구</span><span style="grid-column:5;grid-row:3">동대문</span><span style="grid-column:6;grid-row:3">중랑</span><span style="grid-column:2;grid-row:4">양천</span><span style="grid-column:3;grid-row:4">영등포</span><span style="grid-column:4;grid-row:4">용산</span><span style="grid-column:5;grid-row:4">성동</span><span style="grid-column:6;grid-row:4">광진</span><span style="grid-column:7;grid-row:4">강동</span><span style="grid-column:2;grid-row:5">구로</span><span style="grid-column:3;grid-row:5">동작</span><span class="o" style="grid-column:4;grid-row:5">서초<i>지사</i></span><span style="grid-column:5;grid-row:5">강남</span><span style="grid-column:6;grid-row:5">송파</span><span class="o" style="grid-column:2;grid-row:6">금천<i>본사</i></span><span style="grid-column:3;grid-row:6">관악</span></div>
-      <p>서울 25개 구 어디든 갑니다. 경기·인천도 출동합니다.</p></div>
-  </div>
-  <!--p1a--><div class="s1-photos" data-work-photos="보일러교체,지역난방_분배기,배관청소,누수탐지,온수기,온도조절기,연통" hidden aria-label="현장 사진 (작업 종류만 표시)"></div><!--/p1a-->
+ <p class="s1-lab">원인을 찾는 회사</p>
+ <h2 class="s1-core" id="s1-core">다른 업체·관리소에서 해결하지 못한 난방 안 됨·온수 안 나옴·누수, 근본 원인을 찾아 오래 쓰게 고칩니다</h2>
+ <dl class="s1-stats"><div><dt>쌓인 현장 기록</dt><dd>27,000<small>건+</small></dd></div><div><dt>현장 사진 기록</dt><dd>11만<small>장+</small></dd></div><div><dt>상담 통화 기록 분석</dt><dd>2만<small>건+</small></dd></div></dl>
+ <p class="s1-note">회사 안에 쌓인 현장 기록·사진·상담 통화 기록을 센 숫자입니다(최근 집계 기준). 시공 건수가 아닙니다.</p>
+ <div class="s1-grid">
+  <div class="s1-steps"><h3>원인 찾는 순서</h3><ol><li><b>증상</b><span>언제, 어느 방·어느 수전에서, 어떻게 문제가 생기는지 먼저 듣고 직접 확인합니다.</span></li><li><b>측정</b><span>눈에 보이는 증상과 실제 설비 상태를 구분하기 위해 필요한 곳을 재고 살핍니다.</span></li><li><b>근본 원인</b><span>부품 하나만 바꾸고 끝내지 않고, 문제가 시작된 지점을 찾습니다.</span></li><li><b>재발 방지</b><span>같은 문제가 다시 생기지 않도록 원인 쪽을 고치고, 필요한 작업만 설명드립니다.</span></li><li><b>사후 확인</b><span>작업 뒤 정상 가동을 다시 확인하고 기록으로 남깁니다.</span></li></ol>
+   <p class="s1-more">현장마다 확인하는 자세한 방법은 방문했을 때 직접 설명드립니다.</p></div>
+  <div class="s1-map"><h3>서울 전 지역</h3>
+   <div class="s1-tiles" role="img" aria-label="서울 25개 구 지도. 금천구 본사, 서초구 지사"><span style="grid-column:3;grid-row:1">은평</span><span style="grid-column:5;grid-row:1">강북</span><span style="grid-column:6;grid-row:1">도봉</span><span style="grid-column:3;grid-row:2">서대문</span><span style="grid-column:4;grid-row:2">종로</span><span style="grid-column:5;grid-row:2">성북</span><span style="grid-column:6;grid-row:2">노원</span><span style="grid-column:1;grid-row:4">강서</span><span style="grid-column:3;grid-row:3">마포</span><span style="grid-column:4;grid-row:3">중구</span><span style="grid-column:5;grid-row:3">동대문</span><span style="grid-column:6;grid-row:3">중랑</span><span style="grid-column:2;grid-row:4">양천</span><span style="grid-column:3;grid-row:4">영등포</span><span style="grid-column:4;grid-row:4">용산</span><span style="grid-column:5;grid-row:4">성동</span><span style="grid-column:6;grid-row:4">광진</span><span style="grid-column:7;grid-row:4">강동</span><span style="grid-column:2;grid-row:5">구로</span><span style="grid-column:3;grid-row:5">동작</span><span class="o" style="grid-column:4;grid-row:5">서초<i>지사</i></span><span style="grid-column:5;grid-row:5">강남</span><span style="grid-column:6;grid-row:5">송파</span><span class="o" style="grid-column:2;grid-row:6">금천<i>본사</i></span><span style="grid-column:3;grid-row:6">관악</span></div>
+   <p>서울 25개 구 어디든 갑니다. 경기·인천도 출동합니다.</p></div>
+ </div>
+ <!--p1a--><div class="s1-photos" data-work-photos="보일러교체,지역난방_분배기,배관청소,누수탐지,온수기,온도조절기,연통" hidden aria-label="현장 사진 (작업 종류만 표시)"></div><!--/p1a-->
 </div></section>
 <!-- s1:end -->
 <div class="wrap">
-  <section class="x-sec"><div class="h"><div><p class="lab">지금 상황</p><h2>어떤 일로 오셨나요?</h2></div></div><div class="x-tiles"><a class="x-tile" href="/replace/index.html"><img src="/products/rinnai-r331s/rinnai-r331s-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>온수가 안 나오거나 에러가 반복된다</b><small>교체 견적 →</small></div></a><a class="x-tile" href="/services/repair/index.html"><img src="/products/rinnai-rw/rinnai-rw-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>보일러 밑에 물이 샌다</b><small>수리 상담 →</small></div></a><a class="x-tile" href="/services/remodel/index.html"><img src="/products/rinnai-electric-water-heater-down/rinnai-electric-water-heater-down-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>욕실 공사하면서 보일러도</b><small>원스톱 시공 →</small></div></a><a class="x-tile" href="/register/index.html"><img src="/products/rinnai-iot-zone/rinnai-iot-zone-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>온라인으로 샀는데 설치가 필요하다</b><small>설치 예약 →</small></div></a></div></section>
-  <section class="x-sec"><div class="h"><div><p class="lab">제품관</p><h2>지금 공급·시공 중인 제품</h2></div><a class="more" href="/products/index.html">제품 전체 보기 →</a></div><div class="x-tiles"><a class="x-tile" href="/products/rinnai-rc620/index.html"><img src="/products/rinnai-rc620/rinnai-rc620-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 콘덴싱 보일러 RC620</b><small>친환경 콘덴싱, 교체 수요 1순위</small></div></a><a class="x-tile" href="/products/rinnai-r331s/index.html"><img src="/products/rinnai-r331s/rinnai-r331s-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 일반형 보일러 R331S</b><small>설치 공간이 좁은 현장</small></div></a><a class="x-tile" href="/products/rinnai-rw/index.html"><img src="/products/rinnai-rw/rinnai-rw-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 가스온수기 RW</b><small>상가·주방 온수</small></div></a><a class="x-tile" href="/products/rinnai-electric-water-heater-up/index.html"><img src="/products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 전기온수기</b><small>15~100L, 상향·하향식</small></div></a><a class="x-tile" href="/products/navien-cascade/index.html"><img src="/products/navien-cascade/navien-cascade-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>경동나비엔 캐스케이드</b><small>상업·대용량 연결 설치</small></div></a><a class="x-tile" href="/products/rinnai-iot-zone/index.html"><img src="/products/rinnai-iot-zone/rinnai-iot-zone-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 IoT 유선 각방</b><small>방마다 온도, 휴대폰으로</small></div></a><a class="x-tile" href="/products/honeywell-zone-lighting/index.html"><img src="/products/honeywell-zone-lighting/honeywell-zone-lighting-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>하니웰 조명제어 각방</b><small>조명·난방 함께 제어</small></div></a><a class="x-tile" href="/products/valcon-thermostat/index.html"><img src="/products/valcon-thermostat/valcon-thermostat-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>밸콘 각방 온도조절기</b><small>방별 온도 조절</small></div></a></div></section>
-  <section class="x-sec"><div class="h"><div><p class="lab">브랜드관</p><h2>주요 브랜드를 한곳에서 비교</h2></div></div><div class="x-brands"><a href="/brands/rinnai/index.html">린나이</a><a href="/brands/navien/index.html">경동나비엔</a><a href="/brands/kiturami/index.html">귀뚜라미</a><a href="/brands/daesung/index.html">대성쎌틱</a><a href="/brands/honeywell/index.html">하니웰</a><a href="/brands/seyoung/index.html">세영하이텍</a><a href="/brands/valcon/index.html">밸콘</a><a href="/brands/dmpower/index.html">디엠파워</a></div></section>
-  <section class="x-sec"><div class="h"><div><p class="lab">보일러 교체</p><h2>견적부터 A/S까지 4단계</h2></div></div>
-    <ol class="x-steps"><li><b>3분 견적</b><span>평형·현재 보일러·설치 위치만 입력합니다.</span></li><li><b>추천 모델 안내</b><span>집에 맞는 모델 2~3개와 설치 조건을 설명드립니다.</span></li><li><b>당일 교체</b><span>대부분 철거부터 시운전까지 하루에 끝납니다.</span></li><li><b>보증 등록</b><span>시공 이력과 A/S 보증을 등록해 관리합니다.</span></li></ol></section>
+ <section class="x-sec"><div class="h"><div><p class="lab">지금 상황</p><h2>어떤 일로 오셨나요?</h2></div></div><div class="x-tiles"><a class="x-tile" href="/replace/index.html"><img src="/products/rinnai-r331s/rinnai-r331s-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>온수가 안 나오거나 에러가 반복된다</b><small>교체 견적 →</small></div></a><a class="x-tile" href="/services/repair/index.html"><img src="/products/rinnai-rw/rinnai-rw-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>보일러 밑에 물이 샌다</b><small>수리 상담 →</small></div></a><a class="x-tile" href="/services/remodel/index.html"><img src="/products/rinnai-electric-water-heater-down/rinnai-electric-water-heater-down-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>욕실 공사하면서 보일러도</b><small>원스톱 시공 →</small></div></a><a class="x-tile" href="/register/index.html"><img src="/products/rinnai-iot-zone/rinnai-iot-zone-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>온라인으로 샀는데 설치가 필요하다</b><small>설치 예약 →</small></div></a></div></section>
+ <section class="x-sec"><div class="h"><div><p class="lab">제품관</p><h2>지금 공급·시공 중인 제품</h2></div><a class="more" href="/products/index.html">제품 전체 보기 →</a></div><div class="x-tiles"><a class="x-tile" href="/products/rinnai-rc620/index.html"><img src="/products/rinnai-rc620/rinnai-rc620-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 콘덴싱 보일러 RC620</b><small>친환경 콘덴싱, 교체 수요 1순위</small></div></a><a class="x-tile" href="/products/rinnai-r331s/index.html"><img src="/products/rinnai-r331s/rinnai-r331s-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 일반형 보일러 R331S</b><small>설치 공간이 좁은 현장</small></div></a><a class="x-tile" href="/products/rinnai-rw/index.html"><img src="/products/rinnai-rw/rinnai-rw-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 가스온수기 RW</b><small>상가·주방 온수</small></div></a><a class="x-tile" href="/products/rinnai-electric-water-heater-up/index.html"><img src="/products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 전기온수기</b><small>15~100L, 상향·하향식</small></div></a><a class="x-tile" href="/products/navien-cascade/index.html"><img src="/products/navien-cascade/navien-cascade-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>경동나비엔 캐스케이드</b><small>상업·대용량 연결 설치</small></div></a><a class="x-tile" href="/products/rinnai-iot-zone/index.html"><img src="/products/rinnai-iot-zone/rinnai-iot-zone-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>린나이 IoT 유선 각방</b><small>방마다 온도, 휴대폰으로</small></div></a><a class="x-tile" href="/products/honeywell-zone-lighting/index.html"><img src="/products/honeywell-zone-lighting/honeywell-zone-lighting-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>하니웰 조명제어 각방</b><small>조명·난방 함께 제어</small></div></a><a class="x-tile" href="/products/valcon-thermostat/index.html"><img src="/products/valcon-thermostat/valcon-thermostat-640.webp" alt="" loading="lazy" width="640" height="480" decoding="async"><div class="t"><b>밸콘 각방 온도조절기</b><small>방별 온도 조절</small></div></a></div></section>
+ <section class="x-sec"><div class="h"><div><p class="lab">브랜드관</p><h2>주요 브랜드를 한곳에서 비교</h2></div></div><div class="x-brands"><a href="/brands/rinnai/index.html">린나이</a><a href="/brands/navien/index.html">경동나비엔</a><a href="/brands/kiturami/index.html">귀뚜라미</a><a href="/brands/daesung/index.html">대성쎌틱</a><a href="/brands/honeywell/index.html">하니웰</a><a href="/brands/seyoung/index.html">세영하이텍</a><a href="/brands/valcon/index.html">밸콘</a><a href="/brands/dmpower/index.html">디엠파워</a></div></section>
+ <section class="x-sec"><div class="h"><div><p class="lab">보일러 교체</p><h2>견적부터 A/S까지 4단계</h2></div></div>
+  <ol class="x-steps"><li><b>3분 견적</b><span>평형·현재 보일러·설치 위치만 입력합니다.</span></li><li><b>추천 모델 안내</b><span>집에 맞는 모델 2~3개와 설치 조건을 설명드립니다.</span></li><li><b>당일 교체</b><span>대부분 철거부터 시운전까지 하루에 끝납니다.</span></li><li><b>보증 등록</b><span>시공 이력과 A/S 보증을 등록해 관리합니다.</span></li></ol></section>
 </div>
 <section class="x-band" aria-label="믿고 맡기실 수 있는 이유"><div class="in">
-  <div class="c"><small>시공 면허</small><b>가스시설시공업 2종<br>난방시공업 2종</b></div>
-  <div class="c"><small>배상책임보험</small><b>영업배상 1억 원<br>가스사고 배상 3억 원</b></div>
-  <div class="c"><small>업력</small><b>대표·기술진<br>난방 현장 18년</b></div>
-  <div class="c"><small>보증</small><b>제품 제조사 3년 · 각방 1년<br>시공 서비스 6개월</b></div>
+ <div class="c"><small>시공 면허</small><b>가스시설시공업 2종<br>난방시공업 2종</b></div>
+ <div class="c"><small>배상책임보험</small><b>영업배상 1억 원<br>가스사고 배상 3억 원</b></div>
+ <div class="c"><small>업력</small><b>대표·기술진<br>난방 현장 18년</b></div>
+ <div class="c"><small>보증</small><b>제품 제조사 3년 · 각방 1년<br>시공 서비스 6개월</b></div>
 </div></section>
 <div class="wrap">
-  <section class="x-sec"><div class="x-split"><img src="/products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-1200.webp" alt="욕실·온수 공사" loading="lazy" width="1200" height="432" srcset="/products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-640.webp 640w, /products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-1200.webp 1200w" sizes="(max-width:760px) 100vw, 50vw" decoding="async"><div class="t"><p class="lab">원스톱 리모델링</p><h2>욕실 공사할 때 보일러까지,<br>한 번에 끝내세요</h2><ul><li>욕실·방수·타일·배관 공사와 보일러 교체를 한 팀이</li><li>업체를 따로 찾을 필요 없이 일정 한 번에</li></ul><div class="x-cta"><a class="x-btn" href="/services/remodel/index.html">원스톱 상담</a><a class="x-btn w" href="/wholesale/index.html">설비·인테리어 업체 공급</a></div></div></div></section>
-  <section class="x-sec x-faq"><div class="h"><div><p class="lab">FAQ</p><h2>자주 묻는 질문</h2></div></div><details open><summary>보일러 교체는 하루면 끝나나요?</summary><p>일반 가정용 교체는 대부분 당일에 철거부터 시운전까지 마칩니다. 설치 위치나 배관 상태에 따라 달라질 수 있어 견적 때 미리 안내드립니다.</p></details><details><summary>어떤 브랜드가 우리 집에 맞나요?</summary><p>평형, 온수 사용량, 설치 공간, 예산에 따라 다릅니다. 3분 견적에 답해 주시면 맞는 모델 2~3개를 비교해 드립니다.</p></details><details><summary>스마트스토어에서 산 보일러도 설치해 주나요?</summary><p>네. 정품 등록 페이지에서 구매 정보를 남기시면 설치 일정과 보증을 함께 안내드립니다.</p></details><details><summary>친환경 콘덴싱 보일러 지원금을 받을 수 있나요?</summary><p>지자체별 지원 사업이 있는 경우가 많습니다. 거주 지역의 지원 대상 여부와 신청 방법을 견적 때 함께 안내드립니다.</p></details></section>
-  <div style="height:4rem"></div>
+ <section class="x-sec"><div class="x-split"><img src="/products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-1200.webp" alt="욕실·온수 공사" loading="lazy" width="1200" height="432" srcset="/products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-640.webp 640w, /products/rinnai-electric-water-heater-up/rinnai-electric-water-heater-up-1200.webp 1200w" sizes="(max-width:760px) 100vw, 50vw" decoding="async"><div class="t"><p class="lab">원스톱 리모델링</p><h2>욕실 공사할 때 보일러까지,<br>한 번에 끝내세요</h2><ul><li>욕실·방수·타일·배관 공사와 보일러 교체를 한 팀이</li><li>업체를 따로 찾을 필요 없이 일정 한 번에</li></ul><div class="x-cta"><a class="x-btn" href="/services/remodel/index.html">원스톱 상담</a><a class="x-btn w" href="/wholesale/index.html">설비·인테리어 업체 공급</a></div></div></div></section>
+ <section class="x-sec x-faq"><div class="h"><div><p class="lab">FAQ</p><h2>자주 묻는 질문</h2></div></div><details open><summary>보일러 교체는 하루면 끝나나요?</summary><p>일반 가정용 교체는 대부분 당일에 철거부터 시운전까지 마칩니다. 설치 위치나 배관 상태에 따라 달라질 수 있어 견적 때 미리 안내드립니다.</p></details><details><summary>어떤 브랜드가 우리 집에 맞나요?</summary><p>평형, 온수 사용량, 설치 공간, 예산에 따라 다릅니다. 3분 견적에 답해 주시면 맞는 모델 2~3개를 비교해 드립니다.</p></details><details><summary>스마트스토어에서 산 보일러도 설치해 주나요?</summary><p>네. 정품 등록 페이지에서 구매 정보를 남기시면 설치 일정과 보증을 함께 안내드립니다.</p></details><details><summary>친환경 콘덴싱 보일러 지원금을 받을 수 있나요?</summary><p>지자체별 지원 사업이 있는 경우가 많습니다. 거주 지역의 지원 대상 여부와 신청 방법을 견적 때 함께 안내드립니다.</p></details></section>
+ <div style="height:4rem"></div>
 </div></main>
 <footer class="foot"><div class="wrap">
-  <strong>중앙난방 보일러총판</strong>
-  
-  <span>상호 중앙난방시설관리 · 대표 송보랑</span>
-  <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
-  <span>대표번호 1577-9450 · 출동 서울·경기·인천 전 지역</span>
-  <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
-  <span><a href="/about/index.html">회사소개</a> · <a href="/faq/index.html">자주 묻는 질문</a> · <a href="/privacy/index.html"><b>개인정보처리방침</b></a> · <a href="/cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
-  <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
+ <strong>중앙난방 보일러총판</strong>
+ 
+ <span>상호 중앙난방시설관리 · 대표 송보랑</span>
+ <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
+ <span>대표번호 1577-9450 · 출동 서울·경기·인천 전 지역</span>
+ <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
+ <span><a href="/about/index.html">회사소개</a> · <a href="/faq/index.html">자주 묻는 질문</a> · <a href="/privacy/index.html"><b>개인정보처리방침</b></a> · <a href="/cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
+ <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
 </div></footer>
 <div class="dock" role="navigation" aria-label="빠른 상담"><a class="sub" href="tel:1577-9450">전화</a><a class="main" href="/replace/index.html">자세히 견적</a></div>
 

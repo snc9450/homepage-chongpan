@@ -29,46 +29,46 @@
 <style>
 /* Layout: 현장 기록표 — 좁은 본문 칼럼, 단계 칩, 고정 상담 바. 사이트별 강조색 하나 */
 :root{
-  --bg:#f2f4f6;
-  --surface:#ffffff;
-  --ink:#16202a;
-  --muted:#56626e;
-  --line:#d3d9df;
-  --accent:#1f3f73;
-  --accent-ink:#19345e;
-  --accent-soft:#e4e8ee;
-  --warm:#1f3f73;
-  --ok:#2c7653;
-  --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --display-w:700;
-  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --w:70rem; --text:42rem; --r:6px;
+ --bg:#f2f4f6;
+ --surface:#ffffff;
+ --ink:#16202a;
+ --muted:#56626e;
+ --line:#d3d9df;
+ --accent:#1f3f73;
+ --accent-ink:#19345e;
+ --accent-soft:#e4e8ee;
+ --warm:#1f3f73;
+ --ok:#2c7653;
+ --display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ --display-w:700;
+ --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+ --w:70rem; --text:42rem; --r:6px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f151b;
-  --surface:#17202a;
-  --ink:#e7ecf0;
-  --muted:#9ba8b4;
-  --line:#2a3642;
-  --accent:#86a8de;
-  --accent-ink:#aac2e8;
-  --accent-soft:#242f3e;
-  --warm:#86a8de;
-  --ok:#5cc08f;
-  color-scheme:dark}}
+ --bg:#0f151b;
+ --surface:#17202a;
+ --ink:#e7ecf0;
+ --muted:#9ba8b4;
+ --line:#2a3642;
+ --accent:#86a8de;
+ --accent-ink:#aac2e8;
+ --accent-soft:#242f3e;
+ --warm:#86a8de;
+ --ok:#5cc08f;
+ color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f151b;
-  --surface:#17202a;
-  --ink:#e7ecf0;
-  --muted:#9ba8b4;
-  --line:#2a3642;
-  --accent:#86a8de;
-  --accent-ink:#aac2e8;
-  --accent-soft:#242f3e;
-  --warm:#86a8de;
-  --ok:#5cc08f;
-  color-scheme:dark}
+ --bg:#0f151b;
+ --surface:#17202a;
+ --ink:#e7ecf0;
+ --muted:#9ba8b4;
+ --line:#2a3642;
+ --accent:#86a8de;
+ --accent-ink:#aac2e8;
+ --accent-soft:#242f3e;
+ --warm:#86a8de;
+ --ok:#5cc08f;
+ color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 .grid4{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
@@ -90,7 +90,7 @@ h3{font-size:1.125rem;font-weight:600}
 .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;padding-block:.65rem;display:inline-block}
 .nav a:hover{color:var(--accent-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer;
-  font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
+ font:600 1rem var(--body);padding:.75rem 1.25rem;min-height:3rem;border-radius:var(--r);white-space:nowrap}
 .btn:hover{background:var(--accent-ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
@@ -117,7 +117,7 @@ a.card:hover,.card a:hover h3{color:var(--accent-ink)}
 .foot .wrap{display:grid;gap:.5rem}
 .foot a{color:var(--muted)}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:.5rem;padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px));
-  background:var(--surface);border-top:1px solid var(--line)}
+ background:var(--surface);border-top:1px solid var(--line)}
 .dock a{flex:1;text-align:center;padding:.9rem .4rem;min-height:3.25rem;display:flex;align-items:center;justify-content:center;border-radius:var(--r);font-weight:600;text-decoration:none;font-size:.95rem}
 .dock .main{background:var(--accent);color:#fff}
 .dock .sub{border:1px solid var(--line);color:var(--ink)}
@@ -228,17 +228,17 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="../../index.html">중앙난방 보일러총판</a>
-  <nav class="nav" aria-label="주요 메뉴"><a href="../../products/index.html">제품관</a><a href="../../replace/index.html">보일러 교체</a><a href="../../errors/index.html">에러코드</a><a href="../../services/remodel/index.html">욕실·배관</a><a href="../../cases/index.html">시공사례</a><a href="../../wholesale/index.html">업체 공급</a><a href="../../register/index.html">정품등록</a><a data-enh="blog" href="../../blog/index.html">현장 일지</a></nav>
-  <a class="shoplink" data-enh="login" href="../../login/index.html">로그인</a>
-  <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
-  <a class="btn" href="../../replace/index.html">3분 견적</a>
+ <a class="brand" href="../../index.html">중앙난방 보일러총판</a>
+ <nav class="nav" aria-label="주요 메뉴"><a href="../../products/index.html">제품관</a><a href="../../replace/index.html">보일러 교체</a><a href="../../errors/index.html">에러코드</a><a href="../../services/remodel/index.html">욕실·배관</a><a href="../../cases/index.html">시공사례</a><a href="../../wholesale/index.html">업체 공급</a><a href="../../register/index.html">정품등록</a><a data-enh="blog" href="../../blog/index.html">현장 일지</a></nav>
+ <a class="shoplink" data-enh="login" href="../../login/index.html">로그인</a>
+ <a class="shoplink" href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=header" rel="noopener">자사몰 ↗</a>
+ <a class="btn" href="../../replace/index.html">3분 견적</a>
 </div></header>
 <main id="main"><nav class="wrap label crumb" aria-label="경로" style="text-transform:none;letter-spacing:0;padding-bottom:.5rem"><a href="../../index.html">홈</a> / <span aria-current="page">온수 안 나올 때</span></nav>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://chn-boiler.pages.dev/"}, {"@type": "ListItem", "position": 2, "name": "온수 안 나올 때", "item": "https://chn-boiler.pages.dev/guide/no-hot-water/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "보일러 온수가 갑자기 안 나오면 무엇부터 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "가스 밸브가 열려 있는지와 보일러 전원이 켜져 있는지부터 보세요. 그다음 다른 수도꼭지도 안 나오는지, 보일러 화면에 에러코드가 떠 있는지, 온수 설정이 외출·절약 모드인지 확인합니다."}}, {"@type": "Question", "name": "난방은 되는데 온수만 안 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "온수 쪽 부품이나 수도꼭지 문제일 수 있습니다. 한 수도꼭지만 그렇다면 그 수도꼭지를, 모두 그렇다면 보일러 점검이 필요합니다. 화면 에러코드와 명판 사진을 함께 보내 주시면 빨리 안내드립니다."}}, {"@type": "Question", "name": "겨울에 배관이 얼어 온수가 안 나오면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "보일러 아래 물 배관에 미지근한 수건을 감싸 천천히 녹이세요. 불을 대거나 끓는 물을 부으면 배관이 상할 수 있습니다. 녹지 않거나 물이 새면 상담을 요청하세요."}}, {"@type": "Question", "name": "온수가 미지근하게만 나와요.", "acceptedAnswer": {"@type": "Answer", "text": "물을 너무 적게 틀지 않았는지(설명서 기준 분당 2리터 넘게), 온수 온도 설정, 혼합 꼭지가 찬물 쪽인지, 다른 곳에서 같이 쓰는지 먼저 보세요. 이것을 바꿔도 같으면 점검이 필요합니다."}}]}</script>
 <div class="wrap stack g44" style="gap:1.25rem;max-width:52rem">
-<div class="stack" style="gap:.5rem"><p class="label">온수 안 나올 때</p><h1>보일러 온수가 안 나오거나 미지근할 때, 먼저 확인할 5가지</h1><p class="checked-on">내용 확인일 2026-12-09</p></div>
+<div class="stack" style="gap:.5rem"><p class="label">온수 안 나올 때</p><h1>보일러 온수가 안 나오거나 미지근할 때, 먼저 확인할 5가지</h1><p class="checked-on">최근 확인한 내용</p></div>
 <div class="g44-ans"><span class="label">먼저 결론</span><p><b>가스 밸브·전원 → 다른 수도꼭지 → 화면 에러코드 → 온수 설정 → 배관 얼음</b> 순서로 보세요.</p><p>이 다섯 가지가 정상인데도 온수가 안 나오면 부품 점검이 필요합니다. 보일러 덮개는 열지 마세요.</p></div>
 <div class="g44-warn"><p><b>가스 냄새가 나거나 일산화탄소 경보기가 울리면 다른 것보다 대피가 먼저입니다.</b> 가스 밸브를 잠그고 창문을 연 뒤, 전기 스위치·불꽃을 쓰지 말고 밖으로 나가 도시가스 회사나 119에 연락하세요.</p></div><div class="g44-cta"><a class="btn" href="../../replace/index.html">3분 견적 접수</a><a class="btn ghost" href="tel:1577-9450">전화 1577-9450</a></div>
 <section><h2>집에서 먼저 볼 순서</h2>
@@ -270,7 +270,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <li><b>명판 사진</b>모델명 스티커</li>
 <li><b>언제부터, 어떻게</b>전혀 안 나오는지, 미지근한지, 나오다 끊기는지</li>
 </ol></section>
-<section><h2>참고한 곳 (확인일 2026-12-09)</h2>
+<section><h2>참고한 곳 (최근 확인)</h2>
 <ul class="sym">
 <li><a href="https://static.navienhouse.com/data/navienhouse/bbsupload/20260930/eq54xQGvV.pdf" rel="noopener">경동나비엔 · 콘덴싱 가스보일러 NCB311 사용설명서(PDF)</a> — 25쪽 '온수가 나오지 않아요'(유량 분당 2리터 이하, 온수 꼭지 적게 염, 온수 온도 설정 낮음, 혼합 시 찬물 쪽, 동시 사용, 배관 동결)</li>
 </ul></section>
@@ -279,14 +279,14 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 </div>
 </main>
 <footer class="foot"><div class="wrap">
-  <strong>중앙난방 보일러총판</strong>
-  
-  <span>상호 중앙난방시설관리 · 대표 송보랑</span>
-  <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
-  <span>대표번호 <a href="tel:1577-9450" class="tel-auto" style="white-space:nowrap;color:inherit;text-decoration:underline">1577-9450</a> · 출동 서울·경기·인천 전 지역</span>
-  <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
-  <span><a href="../../about/index.html">회사소개</a> · <a href="../../faq/index.html">자주 묻는 질문</a> · <a href="../../privacy/index.html"><b>개인정보처리방침</b></a> · <a href="../../cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
-  <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
+ <strong>중앙난방 보일러총판</strong>
+ 
+ <span>상호 중앙난방시설관리 · 대표 송보랑</span>
+ <span>서울 금천구 시흥대로 50 (금천본사) · 서울 서초구 강남대로23길 23 (강남지사)</span>
+ <span>대표번호 <a href="tel:1577-9450" class="tel-auto" style="white-space:nowrap;color:inherit;text-decoration:underline">1577-9450</a> · 출동 서울·경기·인천 전 지역</span>
+ <span>보증: 제품 제조사 3년 · 각방 온도조절기 제조사 1년 · 시공 서비스 6개월</span>
+ <span><a href="../../about/index.html">회사소개</a> · <a href="../../faq/index.html">자주 묻는 질문</a> · <a href="../../privacy/index.html"><b>개인정보처리방침</b></a> · <a href="../../cases/index.html">시공사례</a> · <a href="https://snc9450.clickn.co.kr/?utm_source=boiler-site&amp;utm_medium=referral&amp;utm_campaign=shop_link&amp;utm_content=footer">중앙난방 자사몰</a></span>
+ <span class="grp"><a data-enh="group" href="https://chn-group.pages.dev">중앙난방시설관리 회사 소개</a></span>
 </div></footer>
 <div class="dock" role="navigation" aria-label="빠른 상담"><a class="sub" href="tel:1577-9450">전화</a><a class="main" href="../../replace/index.html">3분 견적</a></div>
 
