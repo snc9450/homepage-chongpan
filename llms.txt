@@ -123,3 +123,6 @@
 
 ### naver48bae15a63db3a2e2eca3721367b8079
 - [](https://chn-boiler.pages.dev/naver48bae15a63db3a2e2eca3721367b8079.html)
+
+### thermostat-finder
+- [우리 집 각방 조절기 찾기](https://chn-boiler.pages.dev/thermostat-finder/): 난방 방식·방 개수·원하는 기능 3가지만 고르면 맞는 각방 온도조절기 제품 페이지를 안내합니다. 입력 내용은 저장되지 않습니다.
