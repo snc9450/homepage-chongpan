@@ -256,7 +256,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .promise-list li::before{content:counter(p);grid-row:span 2;width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:600 .95rem var(--mono)}
 .promise-list span{color:var(--muted)}
 .refs{margin:0;color:var(--muted);font-size:.95rem}
-@media (max-width:760px){.strip span{display:none}.strip .wrap{justify-content:space-between;padding-block:0}.strip .wrap::before{content:attr(data-m)}}
+@media (max-width:760px){.strip{display:none}}
 
 .eband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.5rem;align-items:center;background:var(--accent-soft);border-radius:var(--r);padding:1.75rem}
 .eform{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
@@ -382,7 +382,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .fz-band p span{display:block;font-size:.88rem}
 .fz-band .fz-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.35rem 1rem;border-radius:999px;background:#0e1a33;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
 .fz-band .fz-go:hover,.fz-band .fz-go:focus-visible{background:#1d3563}
-@media(max-width:480px){.fz-band .fz-go{width:100%}}
+@media(max-width:480px){.fz-band .wrap{flex-wrap:nowrap;gap:.5rem;padding-block:.3rem}.fz-band p{flex:1;font-size:.82rem;line-height:1.3}.fz-band p b{font-size:.9rem}.fz-band p span{font-size:.78rem}.fz-band .fz-go{flex:none;padding:.35rem .8rem;font-size:.88rem}.fz-band .fz-x{display:none}}
 @media(min-width:760px){.fz-band p span{display:inline;margin-left:.5rem}}
 </style>
 <script src="/static/ads-config.js"></script>
@@ -392,7 +392,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <body class="v2">
 <a class="skip" href="#main">본문 바로가기</a>
 <!-- fz-band:start (tools/build_freeze.py) -->
-<div id="fz-band" class="fz-band" role="region" aria-label="겨울 동파 접수" data-from="1215" data-to="210" hidden><div class="wrap"><p><b>❄ 배관이 얼었나요?</b><span>끓는 물·불로 녹이지 마시고, 보일러 전원은 켜 두세요.</span></p><a class="fz-go" href="freeze/index.html">동파 접수 · 사진 3장 안내</a></div></div>
+<div id="fz-band" class="fz-band" role="region" aria-label="겨울 동파 접수" data-from="1215" data-to="210" hidden><div class="wrap"><p><b>❄ 배관이 얼었나요?</b><span>끓는 물·불로 녹이지 마시고, 보일러 전원은 켜 두세요.</span></p><a class="fz-go" href="freeze/index.html">동파 접수<span class="fz-x"> · 사진 3장 안내</span></a></div></div>
 <script src="/static/freeze-band.js" defer></script>
 <!-- fz-band:end -->
 <div class="strip" role="region" aria-label="출동 지역·대표번호"><div class="wrap" data-m="서울·경기·인천 출동"><span>중앙난방 보일러총판</span><span>서울·경기·인천 출동</span><span>접수 확인 후 담당자가 순서대로 연락드립니다</span><a href="tel:1577-9450">대표번호 1577-9450</a></div></div>
