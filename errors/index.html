@@ -196,10 +196,10 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .eform select,.eform input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:.6rem .75rem;min-height:2.9rem;min-width:8rem}
 .eform input{width:7rem;font-family:var(--mono);text-transform:uppercase}
 .elist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.elist li a{display:grid;grid-template-columns:6rem 5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:baseline}
+.elist li>a{display:grid;grid-template-columns:6rem 5rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);align-items:baseline}
 .elist code{font:600 1.05rem var(--mono);color:var(--accent-ink)}
 .elist small{color:var(--muted)}
-@media (max-width:760px){.elist li a{grid-template-columns:4.5rem 1fr}.elist li a .br{display:none}}
+@media (max-width:760px){.elist li>a{grid-template-columns:4.5rem 1fr}.elist li>a .br{display:none}}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
