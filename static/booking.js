@@ -91,9 +91,8 @@ function start() {
   // ③ 사진(선택) — 「이렇게 찍어 주세요」 카드 + 휴대폰에서 줄여 두었다가 접수 뒤 비공개 보관함에 올림(F35)
   const ICON = {
     front: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="4" width="20" height="28" rx="3"/><rect x="14" y="9" width="12" height="6" rx="1"/><path d="M15 32v4M25 32v4M6 2v6M6 2h6M34 38v-6M34 38h-6"/></svg>',
-    thermostat: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="6" width="26" height="28" rx="4"/><rect x="12" y="11" width="16" height="9" rx="1"/><path d="M15 15h3M22 15h3M14 27h4M22 27h4"/></svg>',
-    problem: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 5 36 33H4z"/><path d="M20 15v9M20 28v1"/></svg>',
-    leak: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 5c6 9 10 14 10 20a10 10 0 0 1-20 0c0-6 4-11 10-20z"/><path d="M15 26a5 5 0 0 0 5 5"/></svg>'
+    screen: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="9" width="28" height="18" rx="2"/><path d="M12 18h4M19 18h2M24 18h4M14 33h12"/></svg>',
+    plate: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="10" width="26" height="20" rx="2"/><path d="M11 16h18M11 21h12M11 26h8"/></svg>'
   };
   const gl = $("#bk-guide");
   if (gl) gl.innerHTML = GUIDE.map(g => "<li>" + (ICON[g.key] || "") + "<b>" + esc(g.label) + "</b><span>" + esc(g.tip) + "</span></li>").join("");

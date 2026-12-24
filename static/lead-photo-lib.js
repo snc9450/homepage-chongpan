@@ -7,13 +7,14 @@ export const MAX_BYTES = 3 * 1024 * 1024;
 export const BUCKET = "lead-photos";
 export const OK_TYPES = { "image/jpeg": "jpg", "image/webp": "webp" };
 
-// 「이렇게 찍어 주세요」 — 접수 화면 그림 카드 4장 (누수는 해당될 때만)
-export const GUIDE = [
+// 「이렇게 찍어 주세요」 — 접수 화면 그림 카드. 12/23 16:11 대표님 결정 「사진은 어디서든 3장(보일러 전체·화면·명판)」
+// → /photo/ 와 같은 SHOTS3 3장을 그대로 씀(따로 두지 않음). 고르는 사진은 그대로 최대 5장.
+export const SHOTS3 = [
   { key: "front", label: "보일러 전체", tip: "기기 전체가 한 장에 나오게, 한 걸음 떨어져서 찍어 주세요." },
-  { key: "thermostat", label: "온도조절기", tip: "화면에 글자(에러코드·설정온도)가 읽히게 가까이 찍어 주세요." },
-  { key: "problem", label: "지금 문제", tip: "에러코드가 뜬 화면, 소리 나는 곳, 얼룩이 있는 곳을 찍어 주세요." },
-  { key: "leak", label: "물이 새는 곳(있을 때만)", tip: "물이 맺히거나 고인 곳을 찍어 주세요. 전기 부분에는 손대지 마세요." }
+  { key: "screen", label: "보일러 화면", tip: "에러코드·숫자가 읽히게 가까이 찍어 주세요." },
+  { key: "plate", label: "명판", tip: "기기 옆·아래의 모델명이 적힌 스티커를 찍어 주세요." }
 ];
+export const GUIDE = SHOTS3;
 
 // 접수 번호표: 영문·숫자 32자(소문자 16진). rnd = crypto.getRandomValues 처럼 Uint8Array 를 채우는 함수
 export function newTicket(rnd) {
@@ -67,11 +68,7 @@ export function resultLine(okCount, failCount) {
 // ---------- F35 ③ 문자 링크로 사진 받기 (/photo/#번호표) ----------
 // 1577 은 문자를 못 받으므로, 사무실이 만든 '사진 받기 문자 초안'의 링크로 고객이 올림. 번호표는 주소의 # 뒤에만(서버 기록에 안 남음).
 // 사진 안내는 「어디서든 3장(보일러 전체·화면·명판)」(12/23 16:11 대표님).
-export const SHOTS3 = [
-  { key: "front", label: "보일러 전체", tip: "기기 전체가 한 장에 나오게, 한 걸음 떨어져서 찍어 주세요." },
-  { key: "screen", label: "보일러 화면", tip: "에러코드·숫자가 읽히게 가까이 찍어 주세요." },
-  { key: "plate", label: "명판", tip: "기기 옆·아래의 모델명이 적힌 스티커를 찍어 주세요." }
-];
+// SHOTS3 는 위(GUIDE 옆)에 있음 — 접수 화면과 /photo/ 가 같은 3장을 씀.
 // 주소의 # 뒤 → 번호표(아니면 "")
 export function ticketFromHash(h) {
   const t = String(h || "").replace(/^#/, "").replace(/^t=/, "").trim().toLowerCase();
