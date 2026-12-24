@@ -63,3 +63,21 @@ export function resultLine(okCount, failCount) {
   if (okCount === 0) return "사진은 올라가지 못했지만 접수는 그대로 들어갔어요. 담당자가 문자로 사진을 요청드릴게요.";
   return `사진 ${okCount}장을 보냈고 ${failCount}장은 올라가지 못했어요. 접수는 그대로 들어갔어요.`;
 }
+
+// ---------- F35 ③ 문자 링크로 사진 받기 (/photo/#번호표) ----------
+// 1577 은 문자를 못 받으므로, 사무실이 만든 '사진 받기 문자 초안'의 링크로 고객이 올림. 번호표는 주소의 # 뒤에만(서버 기록에 안 남음).
+// 사진 안내는 「어디서든 3장(보일러 전체·화면·명판)」(12/23 16:11 대표님).
+export const SHOTS3 = [
+  { key: "front", label: "보일러 전체", tip: "기기 전체가 한 장에 나오게, 한 걸음 떨어져서 찍어 주세요." },
+  { key: "screen", label: "보일러 화면", tip: "에러코드·숫자가 읽히게 가까이 찍어 주세요." },
+  { key: "plate", label: "명판", tip: "기기 옆·아래의 모델명이 적힌 스티커를 찍어 주세요." }
+];
+// 주소의 # 뒤 → 번호표(아니면 "")
+export function ticketFromHash(h) {
+  const t = String(h || "").replace(/^#/, "").replace(/^t=/, "").trim().toLowerCase();
+  return isTicket(t) ? t : "";
+}
+// 올리기 응답이 '그 번호 자리는 이미 찼음'인지(같은 이름 덮어쓰기는 막혀 있음 → 다음 번호로)
+export function isTaken(status, text) {
+  return status === 409 || (status === 400 && /exists|duplicate/i.test(String(text || "")));
+}
