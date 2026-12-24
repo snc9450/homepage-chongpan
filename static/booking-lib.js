@@ -79,7 +79,8 @@ export function check(f) {
   return null;
 }
 
-/* leads.payload — 이름·주소(동호수)는 받지 않는다. 사진은 저장하지 않고 장수만(접수 뒤 카톡으로 받음). */
+/* leads.payload — 이름·주소(동호수)는 받지 않는다. 사진 자체는 넣지 않고 장수와 번호표만
+   (F35: 사진은 비공개 보관함 lead-photos/<번호표>/<1~5>.jpg, db/schema_lead_photos.sql). */
 export function payload(f, meta = {}) {
   return {
     type: "booking", source: "booking", form: "booking",
@@ -89,7 +90,8 @@ export function payload(f, meta = {}) {
       topic: "방문 예약: " + f.symptom,
       symptoms: [f.symptom], region: f.region, phone: String(f.phone).trim(),
       message: String(f.message || "").slice(0, 300),
-      photo_count: Number(f.photoCount) || 0
+      photo_count: Number(f.photoCount) || 0,
+      ...(/^[0-9a-f]{32}$/.test(f.photoTicket || "") ? { photo_ticket: f.photoTicket } : {})
     },
     booking: f.slotId
       ? { slot_id: f.slotId, day: f.day, part: f.part }
