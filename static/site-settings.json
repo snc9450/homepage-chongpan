@@ -1,0 +1,31 @@
+{
+  "closed_days": {
+    "dates": []
+  },
+  "freeze_band": {
+    "from": "1215",
+    "to": "210"
+  },
+  "hours": {
+    "text": null
+  },
+  "notice_band": {
+    "on": false,
+    "text": null
+  },
+  "phone": {
+    "allowed_other": {
+      "all": [
+        "1833-6972"
+      ],
+      "ysnc": [
+        "010-9776-9450"
+      ]
+    },
+    "main": "1577-9450",
+    "main_tel": "tel:1577-9450"
+  },
+  "special": {
+    "text": null
+  }
+}
