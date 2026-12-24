@@ -302,6 +302,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 .bk-msg.bad{color:#b3261e;font-weight:600}
 .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* F35 사진 같이 받기 — 「이렇게 찍어 주세요」 카드 */
+#bk-photo-box{scroll-margin-top:72px}
 .bk-guide{list-style:none;margin:.4rem 0 .8rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
 .bk-guide li{border:1px solid var(--line);border-radius:10px;padding:.6rem;background:#fff;display:grid;gap:.25rem;font-size:.9rem;color:#1a1a1a}
 .bk-guide svg{width:2.4rem;height:2.4rem;color:var(--accent)}
@@ -346,7 +347,7 @@ details p{margin:.75rem 0 0;color:var(--muted);max-width:var(--text)}
 <div><label class="lb" for="bk-phone"><b>4</b>연락처</label><input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
 <label class="agree"><input type="checkbox" data-consent><span>연락처 수집·이용 동의(이 예약 연락에만 씀) · <a href="../privacy/index.html">개인정보처리방침</a></span></label></div>
 <div><label class="lb" for="bk-msg">더 알려 주실 것 <small>(선택 — 에러코드, 언제부터 등. 이름·동호수는 적지 마세요)</small></label><textarea id="bk-msg" name="message" maxlength="300"></textarea></div>
-<div class="bk-photo"><label class="lb" for="bk-photo">사진 <small>(선택 — 최대 5장, 없어도 접수됩니다)</small></label><p class="bk-note" id="bk-photo-h">이렇게 찍어 주세요</p><ul class="bk-guide" id="bk-guide" aria-labelledby="bk-photo-h"></ul><input id="bk-photo" type="file" accept="image/jpeg,image/webp,image/*" multiple aria-describedby="bk-photo-h bk-photo-n"><p class="bk-note" id="bk-photo-n" aria-live="polite"></p><p class="bk-note">사진은 담당 사무실만 봅니다(공개되지 않음). 가스 냄새·누수처럼 급하면 사진보다 전화가 먼저예요.</p></div>
+<div class="bk-photo" id="bk-photo-box"><label class="lb" for="bk-photo">사진 <small>(선택 — 최대 5장, 없어도 접수됩니다)</small></label><p class="bk-note" id="bk-photo-h">이렇게 찍어 주세요</p><ul class="bk-guide" id="bk-guide" aria-labelledby="bk-photo-h"></ul><input id="bk-photo" type="file" accept="image/jpeg,image/webp,image/*" multiple aria-describedby="bk-photo-h bk-photo-n"><p class="bk-note" id="bk-photo-n" aria-live="polite"></p><p class="bk-note">사진은 담당 사무실만 봅니다(공개되지 않음). 가스 냄새·누수처럼 급하면 사진보다 전화가 먼저예요.</p></div>
 <div class="bk-hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn bk-send" type="submit">예약 요청 보내기</button><p class="bk-msg" aria-live="polite"></p>
 <a class="btn ghost bk-fallcall" href="tel:1577-9450" hidden>전화 1577-9450</a></form>
