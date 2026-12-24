@@ -327,3 +327,9 @@ html { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 @media (orientation: landscape) {
   :root body .dock, :root body .mbar, :root body .v3-callbar { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
 }
+/* brand-ci 1218 */
+.v2 .top .brand::before,.v2 .foot .brand::before{content:"";flex:none;width:29px;height:28px;margin-right:9px;background:url(/static/brand/chn-mark.svg) center/contain no-repeat}
+.hdr-logo .mark{display:inline-block!important;flex:none;width:30px!important;height:28px!important;border-radius:0!important;font-size:0!important;background:url(/static/brand/chn-mark.svg) center/contain no-repeat!important}
+.hdr.band .hdr-logo .mark{background-image:url(/static/brand/chn-mark-white.svg)!important}
+/* 마크가 38px 늘려 PC 메뉴가 넘침(마지막 '현장 일지' 잘림) → 간격만 좁힘 */
+@media (min-width:1280px){.v2 .top .wrap .nav{gap:10px}}
