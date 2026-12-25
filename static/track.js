@@ -28,6 +28,14 @@
   });
   var page = cut(location.pathname, 200), ref = refHost(), at = new Date().toISOString();
 
+  // 4) 알게 된 경로 표시(F57): 주소 뒤 ?from=withhome 처럼 짧은 영문 이름이 붙어 들어오면 30일 동안 기억 → 상담 접수 track.from 으로 감.
+  //    영문 소문자·숫자·_- 1~30자만 받는다(그 밖의 글자는 버림). 광고(utm)와 별개이고, 개인정보는 다루지 않는다.
+  var FROMK = "chn_track_from", fromNow = "";
+  try { var fv = (qs.get("from") || "").toLowerCase(); if (/^[a-z0-9_-]{1,30}$/.test(fv)) fromNow = fv; } catch (e) {}
+  var fromRec = rd("localStorage", FROMK);
+  if (fromNow) { fromRec = { v: fromNow, at: at }; wr("localStorage", FROMK, fromRec); }
+  if (fromRec && (!fromRec.at || Date.now() - Date.parse(fromRec.at) > DAYS30)) fromRec = null;
+
   // 1) 처음 들어온 기록(지우기 전까지 그대로)
   var first = rd("localStorage", FIRST);
   if (!first) { first = { page: page, ref: ref, at: at, utm: hasUtm ? now : {} }; wr("localStorage", FIRST, first); }
@@ -49,6 +57,7 @@
     o.landing_page = landing.page;
     o.landing_ref = landing.ref || "";
     o.form_page = page;
+    if (fromRec && fromRec.v) o.from = fromRec.v;
     return o;
   }
 
