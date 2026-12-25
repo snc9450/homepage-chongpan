@@ -75,6 +75,8 @@ export const CALLS = {
   2: ['궁금한 점이 남았다면 전화로 편하게 물어보세요.', '전화 상담'],
   3: ['견적은 집마다 다릅니다. 지금 쓰는 제품과 상황을 전화로 말씀해 주세요.', '견적 전화']
 };
+// 고객에게 보일 본문: '참고한 곳' 묶음과 바깥 출처 링크를 뺌(12/25 대표님) — blog_calls.py public_md 와 같은 규칙
+export const publicMd = md => String(md || '').replace(/\r\n?/g, '\n').replace(/^## 참고한 곳[\s\S]*?(?=^## |$(?![\s\S]))/gm, '').replace(/(?<IMG>!?)\[([^\]]+)\]\(https?:\/\/(?!(?:chn-heating|chn-boiler|chn-group|yoon-snc)\.pages\.dev)[^)]+\)/g, (m, i, t) => i ? m : t).trim();
 export function placeCalls(md) {
   const heads = [...String(md || '').matchAll(/^## (.+)$/gm)].map(m => m[1]), body = heads.map((h, i) => i).filter(i => !END.test(heads[i]));
   if (/가스 냄새가 나면|냄새가 나면 바로/.test(heads.join(' '))) { const i = body.find(i => heads[i].includes('안전 확인을 받은')); return i === undefined ? [] : [[i, '2']]; }
@@ -101,7 +103,7 @@ export function postMain(p, cfg, media) {
   ${band(p.urgent, cfg.phone)}
   <h1>${esc(p.title)}</h1>
   ${p.summary ? `<p class="card lead" style="padding:1.25rem 1.5rem">${inline(p.summary)}</p>` : ''}
-  ${mdToHtml(markCalls(p.body_md), media).replace(/<p>@@CALL(\d)@@<\/p>/g, (m, k) => callBox(k, esc(cfg.phone)))}
+  ${mdToHtml(markCalls(publicMd(p.body_md)), media).replace(/<p>@@CALL(\d)@@<\/p>/g, (m, k) => callBox(k, esc(cfg.phone)))}
   <div class="row"><a class="btn btn-primary" href="tel:${esc(cfg.phone)}">전화 ${esc(cfg.phone)}</a> <a class="btn ghost btn-ghost" href="${esc(cfg.cta[0])}">${esc(cfg.cta[1])}</a></div>
 </article>`;
 }
