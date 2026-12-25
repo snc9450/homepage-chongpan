@@ -4,6 +4,7 @@
 // 원본: sites/_shared/functions/ — 각 사이트 복사본은 tools/blog_shell.py 가 만듦
 import { fullPage, listItem, SLUG_RE } from '../_blog/blog-render.js';
 import { conf, rpc } from '../_blog/blog-api.js';
+import { COVERS } from '../_blog/covers.js';
 
 const html = (body, status, cache) => new Response(body, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' } });
 
@@ -20,7 +21,7 @@ export async function onRequestGet(ctx) {
       const rows = await rpc(c, 'blog_live', { p_site: c.site });
       if (!rows.length) return res;
       let s = await res.clone().text();
-      const add = rows.filter(r => SLUG_RE.test(r.slug) && !s.includes(`${r.slug}/`)).map(listItem).join('\n');
+      const add = rows.filter(r => SLUG_RE.test(r.slug) && !s.includes(`${r.slug}/`)).map(r => listItem(r, COVERS.includes(r.slug))).join('\n');
       if (!add) return res;
       s = s.replace(/(<ul\b[^>]*\bdata-blog-list\b[^>]*>)/, (m) => m + add)
         .replace(/<!--blog-empty-->[\s\S]*?<!--\/blog-empty-->/, '').replace('<meta name="robots" content="noindex">', '');
@@ -35,7 +36,7 @@ export async function onRequestGet(ctx) {
   try {
     const c = await conf(ctx);
     const rows = await rpc(c, 'blog_live_post', { p_site: c.site, p_slug: parts[0] });
-    return rows[0] ? html(fullPage(rows[0], c), 200, 'public, max-age=60') : res;
+    return rows[0] ? html(fullPage(rows[0], { ...c, covers: COVERS }), 200, 'public, max-age=60') : res;
   } catch (e) {
     return new Response('잠시 연결이 고르지 않습니다. 1분 뒤 다시 열어 주세요. 급하시면 1577-9450', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '60', 'Cache-Control': 'no-store' } });
   }

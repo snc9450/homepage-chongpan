@@ -105,10 +105,12 @@ export function postMain(p, cfg, media) {
   <div class="row"><a class="btn btn-primary" href="tel:${esc(cfg.phone)}">전화 ${esc(cfg.phone)}</a> <a class="btn ghost btn-ghost" href="${esc(cfg.cta[0])}">${esc(cfg.cta[1])}</a></div>
 </article>`;
 }
-export const listItem = p => `<li class="card" style="padding:1.25rem"><a href="/blog/${esc(p.slug)}/"><strong>${esc(p.title)}</strong></a><br><span class="label" style="text-transform:none;letter-spacing:0">${esc(p.post_date)} · ${esc(p.area)}</span><p style="margin:.5rem 0 0">${esc(p.description)}</p></li>`;
+// 목록 한 칸. pic = 그 글의 목록 그림(blog/img/<글>/thumb.jpg)이 저장소에 있으면 true — 정적 목록(tools/enhance.py list_item)과 같은 모양
+export const listItem = (p, pic) => `<li class="card" style="padding:1.25rem;display:grid;grid-template-columns:${pic ? '5.5rem ' : ''}minmax(0,1fr);gap:.75rem 1rem;align-items:center">${pic ? `<img src="/blog/img/${esc(p.slug)}/thumb.jpg" alt="" width="88" height="88" loading="lazy" style="width:5.5rem;height:5.5rem;border-radius:.75rem">` : ''}<div><a href="/blog/${esc(p.slug)}/"><strong>${esc(p.title)}</strong></a><br><span class="label" style="text-transform:none;letter-spacing:0">${esc(p.post_date)} · ${esc(p.area)}</span></div><p style="margin:0;grid-column:1/-1">${esc(p.description)}</p></li>`;
 
 const abs = (u, base) => /^https?:/i.test(u) ? u : base + u;
 export function ogImage(p, cfg) {
+  if ((cfg.covers || []).includes(p.slug)) return `${cfg.url}/blog/img/${p.slug}/cover.jpg`;   // 공유 그림(1200x630)이 있으면 그것부터
   const m = String(p.body_md || '').match(/^!\[.*?\]\((\S+?\.(?:jpe?g|png|webp))\)/im);
   return m && safeUrl(m[1]) ? abs(m[1], cfg.url) : cfg.og;
 }
