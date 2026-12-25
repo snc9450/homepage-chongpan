@@ -1,14 +1,14 @@
 /* F35 상담 접수에 사진 같이 받기 — 화면 없는 계산만 (node 시험: node tools/test_lead_photo_lib.mjs)
-   저장 규칙은 db/schema_lead_photos.sql: 비공개 보관함 'lead-photos', 번호표 32자 폴더, 1~5번, jpg·webp, 3MB.
+   저장 규칙은 db/schema_lead_photos.sql: 비공개 보관함 'lead-photos', 번호표 32자 폴더, 1~10번, jpg·webp, 3MB.
    고객 화면 원칙: 사진은 '선택'(없어도 접수), 자동 발송 없음, 긴급(가스 냄새 등)은 사진보다 '지금 전화'가 먼저. */
 
-export const MAX_PHOTOS = 5;
+export const MAX_PHOTOS = 10;   // 기본 3장 + 더 보여 주고 싶은 사진(12/25 16:41 대표님)
 export const MAX_BYTES = 3 * 1024 * 1024;
 export const BUCKET = "lead-photos";
 export const OK_TYPES = { "image/jpeg": "jpg", "image/webp": "webp" };
 
 // 「이렇게 찍어 주세요」 — 접수 화면 그림 카드. 12/23 16:11 대표님 결정 「사진은 어디서든 3장(보일러 전체·화면·명판)」
-// → /photo/ 와 같은 SHOTS3 3장을 그대로 씀(따로 두지 않음). 고르는 사진은 그대로 최대 5장.
+// → /photo/ 와 같은 SHOTS3 3장을 그대로 씀(따로 두지 않음). 고르는 사진은 그대로 최대 10장.
 export const SHOTS3 = [
   { key: "front", label: "보일러 전체", tip: "기기 전체가 한 장에 나오게, 한 걸음 떨어져서 찍어 주세요." },
   { key: "screen", label: "보일러 화면", tip: "에러코드·숫자가 읽히게 가까이 찍어 주세요." },
@@ -26,7 +26,7 @@ export const isTicket = t => typeof t === "string" && /^[0-9a-f]{32}$/.test(t);
 
 export function pathFor(ticket, slot, ext) {
   if (!isTicket(ticket)) throw new Error("번호표가 올바르지 않아요");
-  if (!Number.isInteger(slot) || slot < 1 || slot > MAX_PHOTOS) throw new Error("사진은 1~5번까지예요");
+  if (!Number.isInteger(slot) || slot < 1 || slot > MAX_PHOTOS) throw new Error("사진은 1~10번까지예요");
   if (ext !== "jpg" && ext !== "webp") throw new Error("jpg·webp 만 올릴 수 있어요");
   return `${ticket}/${slot}.${ext}`;
 }
@@ -39,7 +39,7 @@ export function checkFile(file) {
   return { ok: true, ext: OK_TYPES[file.type] };
 }
 
-// 고른 사진들 → 올릴 계획. 점검을 통과한 것만 1번부터 차례로, 5장 넘으면 나머지는 안내만.
+// 고른 사진들 → 올릴 계획. 점검을 통과한 것만 1번부터 차례로, 10장 넘으면 나머지는 안내만.
 export function planUpload(ticket, files) {
   const list = Array.from(files || []);
   const plan = [], notes = [];
