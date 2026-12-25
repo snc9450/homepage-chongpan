@@ -167,6 +167,8 @@ function scan(raw, ctx = {}) {
     else if (!GAS_BENIGN.test(around(t, m, 6)) || /가스냄새/.test(m[2])) keys.add('gas');
   if (HISS.test(t) && NEARGAS.test(t)) keys.add('gas');
   if (GASPIPE.test(t) || GASODOR.test(t) || /(검침|도시가스|안전점검).{0,24}(누출|누설|샌다|샌대|새는)/.test(t) || (/라이터|성냥/.test(t) && /냄새|새는/.test(t)) || (GASLEAK.test(t) && !/물|누수|온수|안새|새(는|지)(데|곳)?(는)?없/.test(t))) keys.add('gas');
+  // 배기구·연통에 그을음 — 불완전 연소 의심
+  if (/(배기구|배기통|배기|연통|굴뚝|보일러(주변|옆|위|벽|겉|본체|윗)).{0,10}(까만|까맣|시커|시꺼|검은|검댕|그을|숯)|(그을음|검댕|검은가루|까만가루).{0,12}(배기|연통|보일러)/.test(t) && !/(까만|검은|검정)(색)?(보일러|제품|커버|테이프|선)|색(상)?(이|은)?(까만|검)/.test(t)) keys.add('co');
   if (METER.test(t) && METER_IDLE.test(t) && !/수도계량기/.test(t)) keys.add('gas');
   if (BUBBLE.test(t) && NEARGAS.test(t)) keys.add('gas');
   { const m = t.match(SMELL_BOILER); if (m && !keys.size && !negAfter(t, m.index + m[0].length) && !GAS_BENIGN.test(t)) keys.add('gas'); }   // 보일러·밸브 쪽 정체 모를 냄새 — 가스로 보고 안전 먼저
