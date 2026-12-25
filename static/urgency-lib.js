@@ -151,7 +151,9 @@ function scan(raw, ctx = {}) {
   for (const m of hits(FLAME)) if (!FLAME_NO.test(t.slice(Math.max(0, m[0] - 5), m[1] + (/불났/.test(m[2]) ? 9 : 3)))) keys.add('fire');
   for (const m of hits(BANG)) if (!BANG_NO.test(around(t, m, 3)) && (APPLIANCE.test(around(t, m)) || ctx.heating || /폭발|폭팔/.test(m[2]))) keys.add('fire');
   // 가스
-  for (const m of hits(SMELLG)) if (/냄새(가|는|도)?(안나는|없는)/.test(m[2])) continue; else if (!GAS_BENIGN.test(around(t, m, 6)) || /가스냄새/.test(m[2])) keys.add('gas');
+  for (const m of hits(SMELLG)) if (/냄새(가|는|도)?(안나는|없는)/.test(m[2])) continue;
+    else if (/[가-힣]세[요는고나]$/.test(m[2]) && !/냄새?/.test(m[2]) && /[주하보오가되계시드으우추리치기]세[요는고나]$/.test(m[2]) && !/가스가세[요는고나]$/.test(m[2])) continue;   // '가스보일러 고쳐 주세요'의 '세요'는 '새요' 오타가 아니라 부탁 말(12/25 눈 가린 시험)
+    else if (!GAS_BENIGN.test(around(t, m, 6)) || /가스냄새/.test(m[2])) keys.add('gas');
   if (HISS.test(t) && NEARGAS.test(t)) keys.add('gas');
   if (GASPIPE.test(t) || GASODOR.test(t) || /(검침|도시가스|안전점검).{0,24}(누출|누설|샌다|샌대|새는)/.test(t) || (/라이터|성냥/.test(t) && /냄새|새는/.test(t)) || (GASLEAK.test(t) && !/물|누수|온수|안새|새(는|지)(데|곳)?(는)?없/.test(t))) keys.add('gas');
   if (METER.test(t) && METER_IDLE.test(t) && !/수도계량기/.test(t)) keys.add('gas');
@@ -168,7 +170,7 @@ function scan(raw, ctx = {}) {
   for (const m of hits(CO_WORD)) { const w = around(t, m, 18); if (CO_ACT.test(t.slice(m[1], m[1] + 16)) && !(ALARM_BUY.test(w) && /경보|감지/.test(w)) && !/예방|때문에.{0,6}(설치|달)/.test(w)) keys.add('co'); else if (/^일산화탄소(의심)?$/.test(t)) keys.add('co'); }
   // 일산화탄소 — 연통·배기가스
   for (const m of all(t, FLUE)) { const w = t.slice(Math.max(0, m[0] - 8), m[1] + 18); if (FLUE_BAD.test(w) && !FLUE_NO.test(w) && !/(빠진|빠질|떨어진)데(는)?없|이상없|안(빠|떨|막)/.test(w)) keys.add('co'); }
-  for (const m of hits(FUME)) if (!/새로/.test(m[2])) keys.add('co');
+  for (const m of hits(FUME)) if (!/새로/.test(m[2]) && !(m[2].startsWith('배기') && t[m[0] - 1] === '분')) keys.add('co');   // '분배기에서 물이 새요'의 '배기'는 배기가스가 아님
   // 일산화탄소 — 몸이 이상함 + 보일러·집
   const place = w => HOME.test(w) || RUNS.test(w) || ctx.heating;
   for (const m of hits(BODY)) {
