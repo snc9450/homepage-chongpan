@@ -133,6 +133,15 @@ body.v2 { background: var(--bg); color: var(--ink); }
 .v2 .dock a { min-height: 48px; border-radius: var(--r-btn); font-weight: 650; font-size: 17px; } /* 어르신 기준 17px 이상(D3) */
 .v2 .dock .main { background: var(--accent-strong); color: #fff; }
 .v2 .dock .sub { border-color: var(--line-strong); color: var(--ink); background: var(--card); }
+/* CALL-전화먼저(12/25 대표님 "결국 전화연결이 되야 매출"): 블로그 글에만 있던 '전화가 색 채운 큰 단추'를 모든 쪽에.
+   쪽 HTML 은 그대로 두고 색·폭·순서만 바꿈 — 쪽을 다시 만들어도 풀리지 않게. 견적·점검 신청은 테두리 단추로 남음.
+   우리 번호(1577)일 때만 걸리므로 윤에스엔씨 사이트는 안 바뀜. 확인: node tools/qa/call_first_check.js */
+.v2 .dock a[href^="tel:1577"] { order: -1; flex: 1.6; background: var(--accent-strong); color: #fff; border-color: transparent; }
+.v2 .dock:has(a[href^="tel:1577"]) a.main:not([href^="tel:"]) { background: var(--card); color: var(--ink); border: 1.5px solid var(--line-strong); }
+.v2 .call-in .btn { padding-inline: 10px; white-space: normal; }   /* 320px 폭에서 글 속 전화 단추 때문에 옆으로 11px 밀리던 것 */
+.v2 :is(.row, .x-cta, .g44-cta) > a:is(.ghost, .w)[href^="tel:1577"] { order: -1; background: var(--accent-strong); color: #fff; border-color: transparent; }
+.v2 :is(.row, .x-cta, .g44-cta) > a:is(.ghost, .w)[href^="tel:1577"]:hover { background: var(--accent-hover); color: #fff; }
+.v2 :is(.row, .x-cta, .g44-cta):has(> a:is(.ghost, .w)[href^="tel:1577"]) > a:is(.btn, .x-btn):not([href^="tel:"]) { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .v2 .mcall a { border-radius: var(--r-btn); }
 .v2 .mcall .call { background: var(--ink); color: var(--bg); }
 .v2 .mcall .web { background: var(--accent-strong); }

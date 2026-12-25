@@ -91,6 +91,10 @@ body.v3 {
 .v3-btn--line:hover { border-color: var(--ink); }
 .v3-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s4); }
 @media (max-width: 479px) { .v3-btns .v3-btn { flex: 1 1 100%; } }
+/* CALL-전화먼저(12/25): 첫 화면 큰 단추도 전화가 맨 앞·색 채움(1577 번호만, HTML 그대로) */
+.v3-btns > .v3-btn--line[href^="tel:1577"] { order: -1; background: var(--accent-strong); color: #fff !important; border-color: transparent; }
+.v3-btns > .v3-btn--line[href^="tel:1577"]:hover { background: var(--accent-hover); }
+.v3-btns:has(> .v3-btn--line[href^="tel:1577"]) > .v3-btn--main { background: transparent; color: var(--ink) !important; border-color: var(--line-strong); }
 .v3-ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- 1. 헤더 .v3-hdr ---------- */
