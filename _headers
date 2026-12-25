@@ -5,3 +5,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  # CSP 는 '보고 전용'(F71①) — 막지 않고 브라우저 콘솔에만 기록. 막는 판으로 바꾸기 전 대표 OK.
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://wcs.naver.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.google-analytics.com https://wcs.naver.net; frame-src https://www.youtube-nocookie.com https://map.naver.com https://map.kakao.com; object-src 'none'; base-uri 'self'; form-action 'self'
