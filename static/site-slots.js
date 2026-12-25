@@ -115,7 +115,7 @@
       a.href = "/booking/";
       a.textContent = "예약";
       a.setAttribute("aria-label", "방문 예약");
-      var main = d.querySelector("a.main");
+      var main = d.querySelector('a.main:not([href^="tel:"])');  // 블로그 글은 전화가 맨 앞 큰 단추(12/25) — 그때는 예약을 맨 뒤에
       if (main) d.insertBefore(a, main); else d.appendChild(a);
       d.classList.add("dock-book");
     }

@@ -51,3 +51,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://chn-boiler.pages.dev/sitemap.xml
+Sitemap: https://chn-boiler.pages.dev/sitemap-blog.xml
