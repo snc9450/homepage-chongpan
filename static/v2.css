@@ -330,6 +330,14 @@ html { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 @media (orientation: landscape) {
   :root body .dock, :root body .mbar, :root body .v3-callbar { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
 }
+
+/* 12/25 4호기 D4 ③ 네 사이트 전수 점검: 경로 줄('홈 / 난방정보')과 글 속 전화번호 자동 링크의 누름 칸이 15~17px →
+   위아래 안쪽 여백을 넓히고 같은 만큼 바깥 여백을 빼서 줄 모양·간격은 그대로, 손가락 닿는 칸만 44px 로. */
+nav[aria-label="경로"] a, nav.label a, nav.crumb a, a.tel-auto { display: inline-block; min-width: 24px; text-align: center; padding: 14px 4px; margin: -14px -4px; }
+/* 같은 점검: 첫 화면 빠른 접수 동의 칸(라벨이 누름 칸)·후기 단추(PC 35px) */
+label.agree { min-height: 44px; }
+.x-btn { min-height: 44px; }
+.rv-row a { min-height: 44px; } /* 바닥 '시공 후기 남기기' PC 35px */
 /* brand-ci 1218 */
 .v2 .top .brand::before,.v2 .foot .brand::before{content:"";flex:none;width:29px;height:28px;margin-right:9px;background:url(/static/brand/chn-mark.svg) center/contain no-repeat}
 .hdr-logo .mark{display:inline-block!important;flex:none;width:30px!important;height:28px!important;border-radius:0!important;font-size:0!important;background:url(/static/brand/chn-mark.svg) center/contain no-repeat!important}

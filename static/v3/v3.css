@@ -250,7 +250,7 @@ body.v3 {
 @media (min-width: 1024px) { .v3-ftr-top { grid-template-columns: 1.2fr 2fr; } }
 .v3-ftr-name { color: var(--ftr-strong); font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
 .v3-ftr-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.v3-ftr-links a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; font-weight: 600; }
+.v3-ftr-links a { display: inline-flex; align-items: center; min-height: 44px; /* 12/25 4호기 D4 ③: 40→44 */ text-decoration: none; font-weight: 600; }
 .v3-ftr-links a:hover { text-decoration: underline; }
 .v3-ftr dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: var(--s4) 0 0; }
 .v3-ftr dt { color: var(--ftr-strong); font-weight: 600; }
