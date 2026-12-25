@@ -23,9 +23,8 @@ export const RULES = [
   ] },
   { level: 'red', key: 'co', label: '일산화탄소 의심', words: [
     /일산화\s*탄소/, /\bCO\s*(경보|알람|감지|수치)/i, /(가스\s*)?경보기.{0,6}(울|삐|소리|깜빡)/,
-    /(보일러|가스|연통).{0,12}(두통|어지럽|어지러|메스꺼|구역질|졸려)/, /(두통|어지럽|어지러|메스꺼).{0,12}(보일러|가스|연통)/,
     /배기\s*가스.{0,6}(역류|새|들어)/, /연통.{0,8}(빠졌|빠짐|빠져|분리|떨어|벌어)/
-  ] },
+  ], test: t => coSuspect(t) },   // 몸 증상(두통·어지러움·메스꺼움…) + 보일러·가스 맥락은 아래 coSuspect 가 봄
   { level: 'red', key: 'leak_down', label: '누수(아래층 피해)', words: [
     /(아랫\s*집|아래\s*층|아래\s*집|밑\s*집|아랫\s*층|밑\s*층).{0,14}(누수|물|새|젖|떨어|천장|얼룩)/,
     /(누수|물\s*이?\s*새|물\s*이?\s*떨어).{0,14}(아랫\s*집|아래\s*층|아래\s*집|밑\s*집|아랫\s*층)/,
@@ -39,6 +38,36 @@ export const RULES = [
     /온수.{0,6}(안\s*(나|돼|됨|와)|안나|안돼|안됨|미지근|차가|찬물|끊|약)/, /찬물만/, /뜨거운\s*물.{0,4}(안|이\s*안)/
   ] }
 ];
+
+// ── 일산화탄소 의심: 몸 증상 + 보일러·가스 맥락 (12/25 — '보일러 틀고 나서 머리가 아프고 어지러워요'를 놓쳐서 넓힘)
+//   · 센 증상(두통·어지러움·메스꺼움·구토·숨참·쓰러짐)은 맥락 낱말에서 30글자 안이면 🔴
+//   · '머리가 아프다'·'졸리다'만 있으면 비유('고장 때문에 머리 아파요')일 수 있어, 켜면·틀고 나서·때문인지 같은 말이 같이 있을 때만 🔴
+//   · '어지럽지는 않아요'·'두통은 없어요' 같은 부정은 세지 않음 · 가스비·난방비는 맥락으로 치지 않음
+const CO_CTX = /보일러|연통|온수기|배기|가스(?!\s*(비|요금|값|레인지|렌지|검침))|난방(?!\s*(비|요금|값))/;
+const CO_STRONG = /두통|어지럽|어지러|어질\s*어질|메스껍|메스꺼|메슥|울렁|구역질|구토|헛구역|토할\s*것|토했|몽롱|숨이?\s*(차|막히|가쁘)|가슴이?\s*답답|쓰러(지|졌|질)|의식(이|을)?\s*(없|잃|흐)/;
+const CO_WEAK = /머리\s*(가|도|까지)?\s*(너무\s*|자꾸\s*|계속\s*|좀\s*|막\s*)?(아프|아파|아픈|아팠|띵|지끈|깨질)|졸려|졸리|졸음/;
+const CO_USE = /틀|켜|켠|켰|돌리|돌렸|때면|때고|땔\s*때|가동|쓰고|쓰면|쓸\s*때|사용하|사용할|나서부터|하고\s*나|한\s*뒤|한\s*후|때문인지|때문인가|때문일|탓인지|탓인가|냄새|환기|밀폐/;
+const CO_NOT = /^\s*(지\s*(는|도)?\s*않|진\s*않|은\s*없|는\s*없|도\s*없|이\s*없|가\s*없|없)/;
+function marks(text, re) {   // 부정이 아닌 자리만 [시작, 끝]
+  const out = []; const g = new RegExp(re.source, 'g'); let m;
+  while ((m = g.exec(text))) {
+    if (!CO_NOT.test(text.slice(m.index + m[0].length, m.index + m[0].length + 8))) out.push([m.index, m.index + m[0].length]);
+    if (!m[0].length) g.lastIndex++;
+  }
+  return out;
+}
+// 몸 증상 말의 수 — 상담원 두뇌가 '고장 확인 중' 맥락과 함께 씀(보일러 낱말이 같은 말에 없어도)
+export function coSigns(text) {
+  const t = String(text || '').replace(/\s+/g, ' ');
+  return { strong: marks(t, CO_STRONG).length, weak: marks(t, CO_WEAK).length };
+}
+export function coSuspect(text) {
+  const t = String(text || '').replace(/\s+/g, ' ');
+  const ctx = marks(t, CO_CTX); if (!ctx.length) return false;
+  const near = a => ctx.some(c => Math.max(c[0] - a[1], a[0] - c[1]) <= 30);
+  if (marks(t, CO_STRONG).some(near)) return true;
+  return marks(t, CO_WEAK).some(a => near(a) && CO_USE.test(t.slice(Math.max(0, a[0] - 34), a[1] + 34)));
+}
 
 // '가스 냄새는 안 나요' · '누수 없음' 같은 부정은 건너뜀 (낱말 바로 뒤 5글자 안)
 const NEG = /^.{0,5}?(안\s*나|안\s*남|안나|없(어|음|습|고|는|다)|없$|아니|아닌|X\b)/;
@@ -73,7 +102,7 @@ export function classify(input) {
   const text = (typeof input === 'string' ? input : textOf(input)).replace(/\s+/g, ' ').slice(0, 4000);
   const reasons = [];
   for (const r of RULES) {
-    if (r.words.some(re => hit(text, re))) reasons.push({ key: r.key, label: r.label, level: r.level });
+    if (r.words.some(re => hit(text, re)) || (r.test && r.test(text))) reasons.push({ key: r.key, label: r.label, level: r.level });
   }
   const level = reasons.some(r => r.level === 'red') ? 'red' : reasons.some(r => r.level === 'orange') ? 'orange' : 'green';
   const L = LEVELS[level];
