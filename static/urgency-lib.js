@@ -161,7 +161,8 @@ function scan(raw, ctx = {}) {
   if (/불씨(가|이|도)?(막|좀)?(보|튀|날|떨어|남)/.test(t) && !/불씨(가|이|도)?(안|없)|점화/.test(t)) keys.add('fire');
   // 가스
   if (/비눗?물|거품칠|세제(물|를)/.test(t) && /(배관|이음|연결|밸브|호스|접속)/.test(t) && /(거품|방울|부글|보글)(이|도)?.{0,6}(올라|생|나[와오]|일어|커|부글|보글)/.test(t) && !/(거품|방울)(이|도)?(전혀|하나도)?(안|없)|세탁|설거지|누수/.test(t)) keys.add('gas');
-  for (const m of hits(SMELLG)) if (/냄새(가|는|도)?(안나는|없는)/.test(m[2])) continue;
+  for (const m of hits(SMELLG)) if (/계량기/.test(m[2]) && !/냄/.test(t) && /(안|못)(올라|돌아|움직)/.test(t)) continue;   // '가스 계량기 숫자가 안 올라가요' — 새는 말이 아님
+    else if (/냄새(가|는|도)?(안나는|없는)/.test(m[2])) continue;
     else if (/[가-힣]세[요는고나]$/.test(m[2]) && !/냄새?/.test(m[2]) && /[주하보오가되계시드으우추리치기]세[요는고나]$/.test(m[2]) && !/가스가세[요는고나]$/.test(m[2])) continue;   // '가스보일러 고쳐 주세요'의 '세요'는 '새요' 오타가 아니라 부탁 말(12/25 눈 가린 시험)
     else if (!GAS_BENIGN.test(around(t, m, 6)) || /가스냄새/.test(m[2])) keys.add('gas');
   if (HISS.test(t) && NEARGAS.test(t)) keys.add('gas');
